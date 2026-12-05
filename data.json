@@ -1,41 +1,55 @@
 {
- "updated": "2026-12-05T21:11:00Z",
+ "updated": "2026-12-05T21:32:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3081.72,
- "cash_gbp": 1191.75,
+ "total_gbp": 3092.32,
+ "cash_gbp": 996.55,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33439.59,
-   "value_gbp": 751.11
+   "price_gbp": 33621.04,
+   "value_gbp": 755.18
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1024.07,
-   "value_gbp": 753.6
+   "price_gbp": 1030.95,
+   "value_gbp": 758.67
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 43.66,
-   "value_gbp": 385.26
+   "price_gbp": 43.87,
+   "value_gbp": 387.11
+  },
+  {
+   "asset": "HYPE",
+   "qty": 4.24,
+   "price_gbp": 45.95,
+   "value_gbp": 194.81
+  },
+  {
+   "asset": "USDC",
+   "qty": 253.6493,
+   "price_gbp": 0.7718,
+   "value_gbp": 195.77
   },
   {
    "asset": "GBP",
-   "qty": 1191.75,
+   "qty": 800.78,
    "price_gbp": 1,
-   "value_gbp": 1191.75
+   "value_gbp": 800.78
   }
  ],
  "prices": {
-  "BTC": 33439.59,
-  "ETH": 1024.07,
-  "SOL": 43.66
+  "BTC": 33621.04,
+  "ETH": 1030.95,
+  "SOL": 43.87,
+  "HYPE": 45.95,
+  "USDC": 0.7718
  },
  "orders": [
   {
@@ -63,20 +77,22 @@
    "tp": null
   },
   {
-   "pair": "BTC-GBP",
-   "side": "BUY",
-   "qty": 0.0127658,
-   "price": 31475.9,
-   "gbp": 402.82,
-   "tp": 34797.04
+   "pair": "HYPE-USDC",
+   "side": "SELL",
+   "qty": 4.24,
+   "price": 50.77,
+   "gbp": 214.72,
+   "tp": null,
+   "quote": "USDC",
+   "price_quote": 65.78
   },
   {
-   "pair": "ETH-GBP",
+   "pair": "BTC-GBP",
    "side": "BUY",
-   "qty": 0.27718874,
-   "price": 946.05,
-   "gbp": 262.89,
-   "tp": 1045.87
+   "qty": 0.00871506,
+   "price": 31475.9,
+   "gbp": 275.0,
+   "tp": 34797.04
   },
   {
    "pair": "ETH-GBP",
@@ -85,6 +101,17 @@
    "price": 885.54,
    "gbp": 525.75,
    "tp": 978.98
+  },
+  {
+   "pair": "HYPE-USDC",
+   "side": "BUY",
+   "qty": 4.62,
+   "price": 42.06,
+   "gbp": 194.82,
+   "tp": 46.5,
+   "quote": "USDC",
+   "price_quote": 54.5,
+   "tp_quote": 60.25
   }
  ],
  "trades": [
@@ -123,12 +150,31 @@
    "price": 43.62,
    "fee": 0.96,
    "net": 385.91
+  },
+  {
+   "time": "2026-12-05T21:28:00Z",
+   "pair": "USDC-GBP",
+   "side": "BUY",
+   "qty": 506.56,
+   "price": 0.7718,
+   "fee": 0.0,
+   "net": 390.97
+  },
+  {
+   "time": "2026-12-05T21:30:00Z",
+   "pair": "HYPE-USDC",
+   "side": "BUY",
+   "qty": 4.24,
+   "price": 45.92,
+   "fee": 0.49,
+   "net": 195.2
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. A take-profit sell waits at {\u00a337035.92}. One buy of {\u00a3402.82} sits below the market at {\u00a331475.90}; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees. Buys move up at most once a day if the 4-hour trend turns up.",
-  "ETH": "Ether now sits alongside Bitcoin as a main holding, because the owner sees it as the better opportunity. 0.7359 ETH was bought at {\u00a31006.30}, with a take-profit sell at {\u00a31112.48}, about 10% higher after fees. Two more buys wait lower: {\u00a3262.89} at {\u00a3946.05} and {\u00a3525.75} at {\u00a3885.54}. Each lot that fills gets its own sell about 10% higher. Confirmed major bad news would cancel the top buy rather than trigger any selling.",
-  "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a348.22}, about 10% higher after fees. Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio."
+  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. A take-profit sell waits at {\u00a337035.92}. One buy of {\u00a3275} sits below the market at {\u00a331475.90}, trimmed on 5 Dec to fund the Hyperliquid position; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees.",
+  "ETH": "Ether sits alongside Bitcoin as a main holding. 0.7359 ETH was bought at {\u00a31006.30}, with a take-profit sell at {\u00a31112.48}, about 10% higher after fees. One more buy of {\u00a3525.75} waits lower at {\u00a3885.54}; a smaller buy at {\u00a3946.05} was cancelled on 5 Dec to fund Hyperliquid. Confirmed major bad news would cancel the buy rather than trigger any selling.",
+  "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a348.22}, about 10% higher after fees. Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
+  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $65.78, about 10% higher after fees. A second buy of about {\u00a3195} waits at $54.50 because a monthly team token unlock is due around 6 December and could push the price down. No stop-loss; capped under 20% of the portfolio."
  },
  "history": [
   {
@@ -154,22 +200,30 @@
   {
    "t": "2026-12-05T21:11:00Z",
    "v": 3081.72
+  },
+  {
+   "t": "2026-12-05T21:32:00Z",
+   "v": 3092.32
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29584,
-  "at": "2026-12-05T21:11:00Z",
+  "usd_per_gbp": 1.29567,
+  "at": "2026-12-05T21:32:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T21:11:00Z",
-  "rebalanced_at": "2026-12-05T21:01:00Z",
+  "checked_at": "2026-12-05T21:32:00Z",
+  "rebalanced_at": "2026-12-05T21:32:00Z",
   "next_at": "2026-12-05T22:10:00Z",
-  "made": [],
+  "made": [
+   "Owner allowed any coin, routed through USDC. Swapped {\u00a3390.97} of pounds into 506.56 USDC at almost no cost.",
+   "Bought 4.24 HYPE at $59.50 (about {\u00a3195.20} incl. fee) with a take-profit sell at $65.78; second HYPE buy at $54.50.",
+   "Funded by cancelling the Ether buy at {\u00a3946.05} ({\u00a3262.89}) and trimming the Bitcoin buy from {\u00a3402.82} to {\u00a3275}."
+  ],
   "considered": [
-   "No fills since 21:02. All four buy rungs and three take-profits still resting.",
-   "4h trends still below their 20-period averages, so no rung moves (rule 5).",
-   "News: no confirmed major negative in the last few hours; most search results stale."
+   "Zcash: very liquid but swings 20-30% a day; Sui, Bittensor, NEAR: weaker trends. Not bought.",
+   "No swap of existing Bitcoin, Ether or Solana: the extra fees buy no clear edge.",
+   "4h trends still below their 20-period averages, so no rung moves."
   ]
  },
  "cost": {
@@ -188,6 +242,23 @@
    "qty": 8.825,
    "basis_gbp": 385.91,
    "realised_gbp": 0
+  },
+  "HYPE": {
+   "qty": 4.24,
+   "basis_gbp": 195.2,
+   "realised_gbp": 0
+  },
+  "USDC": {
+   "qty": 253.6493,
+   "basis_gbp": 195.77,
+   "realised_gbp": 0
   }
+ },
+ "coingecko": {
+  "BTC": "bitcoin",
+  "ETH": "ethereum",
+  "SOL": "solana",
+  "HYPE": "hyperliquid",
+  "USDC": "usd-coin"
  }
 }
