@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-05T22:11:00Z",
+ "updated": "2026-12-05T23:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3103.56,
- "cash_gbp": 996.53,
+ "total_gbp": 3073.32,
+ "cash_gbp": 996.43,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33746.43,
-   "value_gbp": 758.0
+   "price_gbp": 33241.79,
+   "value_gbp": 746.66
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1036.3,
-   "value_gbp": 762.6
+   "price_gbp": 1023.71,
+   "value_gbp": 753.34
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 44.19,
-   "value_gbp": 389.93
+   "price_gbp": 43.45,
+   "value_gbp": 383.49
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 46.34,
-   "value_gbp": 196.5
+   "price_gbp": 45.61,
+   "value_gbp": 193.4
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7718,
-   "value_gbp": 195.75
+   "price_gbp": 0.7713,
+   "value_gbp": 195.65
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 33746.43,
-  "ETH": 1036.3,
-  "SOL": 44.19,
-  "HYPE": 46.34,
-  "USDC": 0.7718
+  "BTC": 33241.79,
+  "ETH": 1023.71,
+  "SOL": 43.45,
+  "HYPE": 45.61,
+  "USDC": 0.7713
  },
  "orders": [
   {
@@ -80,7 +80,7 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 50.77,
+   "price": 50.74,
    "gbp": 214.72,
    "tp": null,
    "quote": "USDC",
@@ -106,9 +106,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.62,
-   "price": 42.06,
+   "price": 42.04,
    "gbp": 194.82,
-   "tp": 46.5,
+   "tp": 46.47,
    "quote": "USDC",
    "price_quote": 54.5,
    "tp_quote": 60.25
@@ -208,17 +208,21 @@
   {
    "t": "2026-12-05T22:11:00Z",
    "v": 3103.56
+  },
+  {
+   "t": "2026-12-05T23:11:00Z",
+   "v": 3073.32
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29576,
-  "at": "2026-12-05T22:11:00Z",
+  "usd_per_gbp": 1.29643,
+  "at": "2026-12-05T23:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T22:11:00Z",
+  "checked_at": "2026-12-05T23:11:00Z",
   "rebalanced_at": "2026-12-05T21:32:00Z",
-  "next_at": "2026-12-05T23:10:00Z",
+  "next_at": "2026-12-06T00:10:00Z",
   "made": [],
   "considered": [
    "No fills since 21:30. All seven orders still resting.",
