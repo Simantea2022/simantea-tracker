@@ -220,10 +220,14 @@ let S = null, FX = 1, LIVE = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const usd = (v, d = 2) => { const u = +v * FX; return (u < 0 ? "−$" : "$") + Math.abs(u).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); };
-const susd = v => (v > 0 ? "+" : "") + usd(v);
+/* dollars: whole dollars everywhere except the headline gain or loss (David, 5 Dec) */
+const rnd = (v, d) => { const k = 10 ** d, u = Math.round(+v * FX * k) / k; return u === 0 ? 0 : u; };
+const usd = (v, d = 0) => { const u = rnd(v, d); return (u < 0 ? "−$" : "$") + Math.abs(u).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); };
+const susd = (v, d = 0) => (rnd(v, d) > 0 ? "+" : "") + usd(v, d);
 const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "%";
-const money = t => String(t).replace(/\{£([\d.,]+)\}/g, (_, n) => usd(+n.replace(/,/g, "")));
+const money = t => String(t).replace(/\{£([\d.,]+)\}/g, (_, n) => usd(+n.replace(/,/g, ""))).replace(/\$([\d,]+\.\d+)/g, (_, n) => "$" + Math.round(+n.replace(/,/g, "")).toLocaleString("en-US"));
+/* order prices: USDC-quoted orders show their own USDC price (1 USDC ≈ $1); others convert from GBP */
+const opx = (o, k) => o.quote === "USDC" && o[k + "_quote"] != null ? "$" + Math.round(+o[k + "_quote"]).toLocaleString("en-US") : usd(o[k]);
 const qty = v => (+v).toLocaleString("en-GB", {maximumFractionDigits: 8});
 const ukT = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 const ukH = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", hour: "2-digit", minute: "2-digit"});
@@ -235,7 +239,7 @@ const col = a => COL[a] || "var(--c-x)";
 const render = () => {
 /* hero */
 const pnl = S.total_gbp - S.baseline.gbp, pp = pnl / S.baseline.gbp * 100;
-$("pnl").textContent = susd(pnl); $("pnl").classList.toggle("pos", pnl >= 0);
+$("pnl").textContent = susd(pnl, 2); $("pnl").classList.toggle("pos", pnl >= 0);
 $("pnlpct").textContent = pct(pp) + " since " + ukT(S.baseline.at);
 $("kTotal").textContent = usd(S.total_gbp);
 $("kBase").textContent = usd(S.baseline.gbp);
@@ -267,7 +271,7 @@ const tot = hold.reduce((s, h) => s + h.value_gbp, 0) || 1;
   $("cashK").textContent = usd(resT) + " of " + usd(S.cash_gbp);
   $("cashBar").innerHTML = res.map(o => `<span title="${esc(base(o.pair) + " buy " + usd(o.gbp))}" style="width:${(o.gbp / Math.max(S.cash_gbp, resT) * 100).toFixed(2)}%;background:${col(base(o.pair))};opacity:${o._op};border-right:2px solid var(--card)"></span>`).join("");
   const cw = Math.max(S.cash_gbp, resT) || 1;
-  $("cashList").innerHTML = res.map(o => `<div class="cr"><i style="background:${col(base(o.pair))};opacity:${o._op}"></i><span>${esc(NAMES[base(o.pair)] || base(o.pair))} buy at <b class="num">${esc(usd(o.price))}</b></span><span class="num">${esc(usd(o.gbp))}</span><span class="p num">${esc((o.gbp / cw * 100).toFixed(0))}%</span></div>`).join("") +
+  $("cashList").innerHTML = res.map(o => `<div class="cr"><i style="background:${col(base(o.pair))};opacity:${o._op}"></i><span>${esc(NAMES[base(o.pair)] || base(o.pair))} buy at <b class="num">${esc(opx(o, "price"))}</b></span><span class="num">${esc(usd(o.gbp))}</span><span class="p num">${esc((o.gbp / cw * 100).toFixed(0))}%</span></div>`).join("") +
     (free > 0.5 ? `<div class="cr"><i style="background:var(--line)"></i><span>Not set aside</span><span class="num">${esc(usd(free))}</span><span class="p num">${esc((free / cw * 100).toFixed(0))}%</span></div>` : "");
 }
 
@@ -283,7 +287,7 @@ $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
 $("oBody").innerHTML = S.orders.length ? S.orders.slice().sort((a, b) => a.side.localeCompare(b.side) || b.price - a.price).map(o => {
   const c = base(o.pair), mk = S.prices[c], d = mk ? (o.price - mk) / mk * 100 : null;
   const bw = d === null ? 0 : Math.min(Math.abs(d) / 15 * 100, 100);
-  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(usd(o.price))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="${d < 0 ? "neg" : "pos"}">${d === null ? "" : esc(pct(d))}</span><span class="dist"><i style="width:${bw}%;${d < 0 ? "right:0" : "left:0"};background:${o.side === "BUY" ? "var(--teal)" : "var(--pink)"}"></i></span></td><td>${esc(o.side === "BUY" ? (o.tp ? "Sell at " + usd(o.tp) : "") : "Take profit")}</td></tr>`;
+  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(opx(o, "price"))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="${d < 0 ? "neg" : "pos"}">${d === null ? "" : esc(pct(d))}</span><span class="dist"><i style="width:${bw}%;${d < 0 ? "right:0" : "left:0"};background:${o.side === "BUY" ? "var(--teal)" : "var(--pink)"}"></i></span></td><td>${esc(o.side === "BUY" ? (o.tp ? "Sell at " + opx(o, "tp") : "") : "Take profit")}</td></tr>`;
 }).join("") : `<tr><td colspan="6" class="note">No orders waiting.</td></tr>`;
 
 /* coins */
@@ -375,7 +379,10 @@ const drawPL = () => {
                         : seg(x, 0, r.price, "var(--down)") + seg(x, r.price, r.price + r.fee, "var(--c-x)");
     const yn = y(r.net), lab = susd(r.net);
     out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
-    out += `<text x="${(x + bw / 2 + 10).toFixed(1)}" y="${(yn + 5).toFixed(1)}" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
+    /* if this label would run into the next coin's net line at a similar height, lift it to sit just above its own line */
+    const nx = i + 1 < n ? cx(i + 1) - bw / 2 - 6 : Infinity, lw = lab.length * lf * 0.55;
+    const clash = x + bw / 2 + 10 + lw > nx && Math.abs(y(rows[i + 1].net) - yn) < 16;
+    out += `<text x="${(x + bw / 2 + 10).toFixed(1)}" y="${(clash ? yn - 6 : yn + 5).toFixed(1)}" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
     out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`
                : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
