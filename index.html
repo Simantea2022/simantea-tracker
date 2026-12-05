@@ -60,12 +60,6 @@ h3{font-size:19px;color:var(--sub)}
 .lg i{width:14px;height:14px;border-radius:4px}
 .lg .v{font-weight:600}
 .lg .p{color:var(--mute);width:52px;text-align:right}
-.lg .pl{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:-3px}
-.plb{position:relative;height:8px;border-radius:4px;background:var(--line)}
-.plb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
-.plb span{position:absolute;top:0;bottom:0;border-radius:4px}
-.pl .up{color:var(--up);font-weight:600}.pl .dn{color:var(--down);font-weight:600}
-.plnote{margin-top:12px}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0 6px}
 .bar span{display:block;height:100%}
 .cashrow{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
@@ -85,6 +79,9 @@ h3{font-size:19px;color:var(--sub)}
 .fig{position:relative;height:260px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.legk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.legk span{display:inline-flex;align-items:center;gap:6px}.legk i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legk i.net{height:3px;width:16px;border-radius:2px;background:var(--ink)}
 /* tables */
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -148,7 +145,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Portfolio split by asset"></svg>
    <div class="legend" id="legend"></div>
   </div>
-  <p class="note plnote" id="plNote"></p>
   <div class="cashrow">
    <div class="k"><b>Cash set aside for buy orders</b><span class="num" id="cashK"></span></div>
    <div class="bar" id="cashBar"></div>
@@ -166,6 +162,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <ul class="ch" id="rvMade"></ul>
   <h3>Considered, not done</h3>
   <ul class="ch c" id="rvCons"></ul>
+ </div>
+</div></section>
+
+<section class="sec" id="pl"><div class="wrap grid2">
+ <div class="card">
+  <div class="hd"><h2>Profit and loss by coin</h2><span class="note" id="plUpd"></span></div>
+  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Trading fees</span><span><i class="net"></i>Net</span></div>
+  <div class="fig"><svg id="plChart" role="img" aria-label="Profit and loss by coin since the start, split into price change and trading fees"></svg><div class="tip" id="plTip"></div></div>
+  <p class="note" id="plNote"></p>
+ </div>
+ <div class="card">
+  <div class="hd"><h2>Bitcoin, last 12 months</h2><span class="note" id="btcNote"></span></div>
+  <div class="fig"><svg id="btcChart" role="img" aria-label="Bitcoin price in US dollars, daily, last 12 months"></svg><div class="tip" id="btcTip"></div></div>
+  <p class="note">Daily closing price in US dollars from Coinbase.</p>
  </div>
 </div></section>
 
@@ -249,15 +259,7 @@ const tot = hold.reduce((s, h) => s + h.value_gbp, 0) || 1;
   const cr = (S.total_gbp - S.cash_gbp) / S.total_gbp * 100;
   out += `<text x="100" y="96" text-anchor="middle" font-size="30" font-weight="600" fill="currentColor">${esc(cr.toFixed(0))}%</text><text x="100" y="120" text-anchor="middle" font-size="15" fill="currentColor" opacity=".7">in crypto</text>`;
   $("donut").innerHTML = out;
-  /* profit or loss per coin: value now minus cost (fees in), plus gains or losses already taken on sales */
-  const C = S.cost || {}, PL = {};
-  hold.forEach(h => { const c = C[h.asset]; if (h.asset !== "GBP" && c && +c.qty > 0) PL[h.asset] = h.value_gbp - c.basis_gbp * (h.qty / c.qty) + (+c.realised_gbp || 0); });
-  const plMax = Math.max(...Object.values(PL).map(Math.abs), 0.01);
-  const plRow = a => { if (!(a in PL)) return ""; const v = PL[a], w = Math.abs(v) / plMax * 50, up = v >= 0, r = C[a].realised_gbp ? ` <span class="note">(includes ${esc(susd(C[a].realised_gbp))} from sales)</span>` : "";
-    return `<div class="pl"><div class="plb" role="img" aria-label="${esc(NAMES[a] || a)} ${up ? "profit" : "loss"} ${esc(susd(v))}"><span style="${up ? "left:50%" : "right:50%"};width:${w.toFixed(1)}%;background:var(${up ? "--up" : "--down"})"></span></div><span class="num"><span class="${up ? "up" : "dn"}">${esc(susd(v))}</span>${r}</span></div>`; };
-  $("legend").innerHTML = hold.map(h => `<div class="lg"><i style="background:${col(h.asset)}"></i><span>${esc(NAMES[h.asset] || h.asset)}${h.asset === "GBP" ? `<br><span class="note">Held as pounds</span>` : `<br><span class="note">${esc(qty(h.qty))} ${esc(h.asset)}</span>`}</span><span class="v num">${esc(usd(h.value_gbp))}</span><span class="p num">${esc((h.value_gbp / tot * 100).toFixed(1))}%</span>${plRow(h.asset)}</div>`).join("");
-  const plT = Object.values(PL).reduce((a, b) => a + b, 0);
-  $("plNote").textContent = Object.keys(PL).length ? `Bars show each coin's profit or loss since the start: value now minus what was paid, fees included, plus anything already taken on sales. Together ${susd(plT)}. Bitcoin held before the start counts at its price in the starting value (${usd(C.BTC ? C.BTC.basis_gbp / C.BTC.qty : 0)}). Selling fees are not yet deducted.` : "";
+  $("legend").innerHTML = hold.map(h => `<div class="lg"><i style="background:${col(h.asset)}"></i><span>${esc(NAMES[h.asset] || h.asset)}${h.asset === "GBP" ? `<br><span class="note">Held as pounds</span>` : `<br><span class="note">${esc(qty(h.qty))} ${esc(h.asset)}</span>`}</span><span class="v num">${esc(usd(h.value_gbp))}</span><span class="p num">${esc((h.value_gbp / tot * 100).toFixed(1))}%</span></div>`).join("");
   $("allocNote").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
   const res = S.orders.filter(o => o.side === "BUY").sort((a, b) => base(a.pair).localeCompare(base(b.pair)) || b.price - a.price);
   const seen = {}; res.forEach(o => { const c = base(o.pair); o._op = seen[c] ? 0.55 : 1; seen[c] = 1; });
@@ -300,6 +302,7 @@ $("fxNote").textContent = "The account is held in pounds and every order is real
 $("foot").textContent = "$" + FX.toFixed(4) + " per £1 · not investment advice";
 
 if (svg.clientWidth) draw();
+drawPL();
 };
 
 /* chart */
@@ -337,6 +340,95 @@ const draw = () => {
   };
   hit.onpointerleave = () => tip.style.opacity = 0;
 };
+/* profit and loss by coin: price change and fees as separate segments, net marked */
+const plSvg = $("plChart"), plTip = $("plTip");
+const plData = () => {
+  const C = S.cost || {}, t0 = +new Date(S.baseline.at), rows = [];
+  S.holdings.filter(h => h.asset !== "GBP" && C[h.asset] && +C[h.asset].qty > 0).forEach(h => {
+    const c = C[h.asset], net = h.value_gbp - c.basis_gbp * (h.qty / c.qty) + (+c.realised_gbp || 0);
+    const fee = S.trades.filter(t => base(t.pair) === h.asset && +new Date(t.time) >= t0).reduce((a, t) => a + (+t.fee || 0), 0);
+    rows.push({k: h.asset, name: NAMES[h.asset] || h.asset, net, fee: -fee, price: net + fee});
+  });
+  if (rows.length > 1) rows.push({k: "ALL", name: "All coins", net: rows.reduce((a, r) => a + r.net, 0), fee: rows.reduce((a, r) => a + r.fee, 0), price: rows.reduce((a, r) => a + r.price, 0)});
+  return rows;
+};
+const drawPL = () => {
+  const W = plSvg.clientWidth, H = plSvg.clientHeight; if (!W || !H || !S) return;
+  const rows = plData();
+  if (!rows.length) { plSvg.innerHTML = ""; return; }
+  const up = rows.map(r => Math.max(r.price, 0)), dn = rows.map(r => Math.min(r.price, 0) + r.fee);
+  let hi = Math.max(...up, ...rows.map(r => r.net), 0), lo = Math.min(...dn, ...rows.map(r => r.net), 0);
+  const span = (hi - lo) || 1; hi += span * 0.18; lo -= span * 0.18;
+  const m = {l: 8, r: 8, t: 8, b: 26}, ph = H - m.t - m.b;
+  const y = v => m.t + (hi - v) / (hi - lo) * ph, y0 = y(0);
+  const n = rows.length, gap = 14, slot = (W - m.l - m.r - gap) / n, bw = Math.min(56, slot * 0.5);
+  const cx = i => m.l + slot * i + slot / 2 + (rows[i].k === "ALL" ? gap : 0);
+  const seg = (x, a, b, fill) => { const yt = y(Math.max(a, b)), yb = y(Math.min(a, b)), h = yb - yt; return h > 0.5 ? `<rect x="${(x - bw / 2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 1).toFixed(1)}" rx="3" fill="${fill}" stroke="var(--card)" stroke-width="2"/>` : ""; };
+  let out = `<line x1="${m.l}" x2="${W - m.r}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".45"/>`;
+  if (rows[n - 1].k === "ALL") { const xs = (cx(n - 2) + cx(n - 1)) / 2; out += `<line x1="${xs}" x2="${xs}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="3 4"/>`; }
+  rows.forEach((r, i) => {
+    const x = cx(i);
+    out += r.price >= 0 ? seg(x, 0, r.price, "var(--up)") + seg(x, 0, r.fee, "var(--c-x)")
+                        : seg(x, 0, r.price, "var(--down)") + seg(x, r.price, r.price + r.fee, "var(--c-x)");
+    const yn = y(r.net), lab = susd(r.net);
+    out += `<line x1="${(x - bw / 2 - 6).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+    const top = Math.max(r.price, 0), bot = Math.min(r.price, 0) + r.fee;
+    const ly = r.net >= 0 ? y(Math.max(top, r.net)) - 8 : y(Math.min(bot, r.net)) + 18;
+    out += `<text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
+    out += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
+    out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
+  });
+  plSvg.innerHTML = out;
+  plSvg.querySelectorAll("rect[data-i]").forEach(el => {
+    el.onpointermove = () => { const r = rows[+el.dataset.i];
+      plTip.innerHTML = `<b>${esc(r.name)}</b><br>Price change ${esc(susd(r.price))}<br>Trading fees ${esc(susd(r.fee))}<br>Net ${esc(susd(r.net))}`;
+      plTip.style.left = Math.min(Math.max(cx(+el.dataset.i) - plTip.offsetWidth / 2, 0), W - plTip.offsetWidth) + "px"; plTip.style.top = "0px"; plTip.style.opacity = 1; };
+    el.onpointerleave = () => plTip.style.opacity = 0;
+  });
+  const all = rows[rows.length - 1];
+  $("plUpd").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
+  $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Price change is value now against cost, including gains or losses already taken on sales; fees are those paid on trades since the start. Net together ${susd(all.net)}, the same as the headline. Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`;
+};
+new ResizeObserver(drawPL).observe(plSvg);
+
+/* Bitcoin, last 12 months: daily closes from Coinbase public candles */
+const btcSvg = $("btcChart"), btcTip = $("btcTip"); let BTC = null;
+const loadBTC = async () => {
+  try {
+    const end = Date.now(), day = 864e5, parts = [[end - 365 * day, end - 183 * day], [end - 183 * day, end]];
+    const res = await Promise.all(parts.map(([a, b]) => fetch(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`).then(r => r.ok ? r.json() : [])));
+    const m = new Map(); res.flat().forEach(c => m.set(c[0] * 1000, +c[4]));
+    BTC = [...m].sort((a, b) => a[0] - b[0]).map(([t, v]) => ({t, v}));
+    if (BTC.length < 2) BTC = null;
+  } catch (e) { BTC = null; }
+  drawBTC();
+};
+const drawBTC = () => {
+  const W = btcSvg.clientWidth, H = btcSvg.clientHeight; if (!W || !H) return;
+  if (!BTC) { btcSvg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="15" fill="currentColor" opacity=".6">Price history unavailable just now</text>`; $("btcNote").textContent = ""; return; }
+  const narrow = W < 400, m = {l: narrow ? 6 : 64, r: 10, t: 14, b: 26};
+  const t0 = BTC[0].t, t1 = BTC[BTC.length - 1].t, vs = BTC.map(p => p.v);
+  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * 0.08; 
+  const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r), y = v => m.t + (hi + pad - v) / (hi - lo + 2 * pad) * (H - m.t - m.b);
+  const line = BTC.map((p, i) => (i ? "L" : "M") + x(p.t).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
+  const f = v => "$" + Math.round(v).toLocaleString("en-US"), mon = t => new Date(t).toLocaleDateString("en-GB", {month: "short", year: "numeric"});
+  const last = BTC[BTC.length - 1], ch = (last.v / BTC[0].v - 1) * 100;
+  btcSvg.innerHTML = (narrow ? "" : [lo, hi].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${esc(f(v))}</text>`).join("")) +
+    `<path d="${line}" fill="none" stroke="var(--c-btc)" stroke-width="2" stroke-linejoin="round"/>` +
+    `<circle cx="${x(last.t)}" cy="${y(last.v)}" r="4" fill="var(--c-btc)" stroke="var(--card)" stroke-width="2"/>` +
+    `<text x="${m.l}" y="${H - 4}" font-size="13" fill="currentColor" opacity=".6">${esc(mon(t0))}</text><text x="${W - m.r}" y="${H - 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${esc(mon(t1))}</text>` +
+    `<line id="bx" y1="${m.t}" y2="${H - m.b}" stroke="currentColor" opacity="0"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="bhit"/>`;
+  $("btcNote").textContent = `${f(last.v)} now, ${pct(ch)} over 12 months`;
+  const hit = btcSvg.querySelector("#bhit"), bx = btcSvg.querySelector("#bx");
+  hit.onpointermove = e => { const r = btcSvg.getBoundingClientRect(), mx = e.clientX - r.left;
+    const i = Math.max(0, Math.min(BTC.length - 1, Math.round((mx - m.l) / (W - m.l - m.r) * (BTC.length - 1)))), p = BTC[i];
+    bx.setAttribute("x1", x(p.t)); bx.setAttribute("x2", x(p.t)); bx.setAttribute("opacity", ".35");
+    btcTip.textContent = new Date(p.t).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) + ": " + f(p.v);
+    btcTip.style.left = Math.min(Math.max(x(p.t) - btcTip.offsetWidth / 2, 0), W - btcTip.offsetWidth) + "px"; btcTip.style.top = Math.max(y(p.v) - 40, 0) + "px"; btcTip.style.opacity = 1; };
+  hit.onpointerleave = () => { btcTip.style.opacity = 0; bx.setAttribute("opacity", "0"); };
+};
+new ResizeObserver(drawBTC).observe(btcSvg);
+loadBTC(); setInterval(loadBTC, 36e5);
 const ro = new ResizeObserver(() => S && draw()); ro.observe(svg);
 /* live prices */
 let BASE = null, loads = 0, SRC = "Coinbase";
