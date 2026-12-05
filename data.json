@@ -172,5 +172,23 @@
    "Solana chosen over Cardano for deeper trading and bigger historical swings",
    "Ether buys kept unchanged as the owner's main conviction"
   ]
+ },
+ "cost": {
+  "note": "Cost basis per coin in GBP, fees included, average-cost method. Bitcoin held before the start is valued at 33431.70, the price implied by the 19:18 starting value.",
+  "BTC": {
+   "qty": 0.02246162,
+   "basis_gbp": 750.93,
+   "realised_gbp": -8.3
+  },
+  "ETH": {
+   "qty": 0.73589124,
+   "basis_gbp": 742.38,
+   "realised_gbp": 0
+  },
+  "SOL": {
+   "qty": 8.825,
+   "basis_gbp": 385.91,
+   "realised_gbp": 0
+  }
  }
 }

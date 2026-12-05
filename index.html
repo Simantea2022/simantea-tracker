@@ -60,6 +60,12 @@ h3{font-size:19px;color:var(--sub)}
 .lg i{width:14px;height:14px;border-radius:4px}
 .lg .v{font-weight:600}
 .lg .p{color:var(--mute);width:52px;text-align:right}
+.lg .pl{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:-3px}
+.plb{position:relative;height:8px;border-radius:4px;background:var(--line)}
+.plb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.plb span{position:absolute;top:0;bottom:0;border-radius:4px}
+.pl .up{color:var(--up);font-weight:600}.pl .dn{color:var(--down);font-weight:600}
+.plnote{margin-top:12px}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0 6px}
 .bar span{display:block;height:100%}
 .cashrow{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
@@ -142,6 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Portfolio split by asset"></svg>
    <div class="legend" id="legend"></div>
   </div>
+  <p class="note plnote" id="plNote"></p>
   <div class="cashrow">
    <div class="k"><b>Cash set aside for buy orders</b><span class="num" id="cashK"></span></div>
    <div class="bar" id="cashBar"></div>
@@ -242,7 +249,15 @@ const tot = hold.reduce((s, h) => s + h.value_gbp, 0) || 1;
   const cr = (S.total_gbp - S.cash_gbp) / S.total_gbp * 100;
   out += `<text x="100" y="96" text-anchor="middle" font-size="30" font-weight="600" fill="currentColor">${esc(cr.toFixed(0))}%</text><text x="100" y="120" text-anchor="middle" font-size="15" fill="currentColor" opacity=".7">in crypto</text>`;
   $("donut").innerHTML = out;
-  $("legend").innerHTML = hold.map(h => `<div class="lg"><i style="background:${col(h.asset)}"></i><span>${esc(NAMES[h.asset] || h.asset)}${h.asset === "GBP" ? `<br><span class="note">Held as pounds</span>` : `<br><span class="note">${esc(qty(h.qty))} ${esc(h.asset)}</span>`}</span><span class="v num">${esc(usd(h.value_gbp))}</span><span class="p num">${esc((h.value_gbp / tot * 100).toFixed(1))}%</span></div>`).join("");
+  /* profit or loss per coin: value now minus cost (fees in), plus gains or losses already taken on sales */
+  const C = S.cost || {}, PL = {};
+  hold.forEach(h => { const c = C[h.asset]; if (h.asset !== "GBP" && c && +c.qty > 0) PL[h.asset] = h.value_gbp - c.basis_gbp * (h.qty / c.qty) + (+c.realised_gbp || 0); });
+  const plMax = Math.max(...Object.values(PL).map(Math.abs), 0.01);
+  const plRow = a => { if (!(a in PL)) return ""; const v = PL[a], w = Math.abs(v) / plMax * 50, up = v >= 0, r = C[a].realised_gbp ? ` <span class="note">(includes ${esc(susd(C[a].realised_gbp))} from sales)</span>` : "";
+    return `<div class="pl"><div class="plb" role="img" aria-label="${esc(NAMES[a] || a)} ${up ? "profit" : "loss"} ${esc(susd(v))}"><span style="${up ? "left:50%" : "right:50%"};width:${w.toFixed(1)}%;background:var(${up ? "--up" : "--down"})"></span></div><span class="num"><span class="${up ? "up" : "dn"}">${esc(susd(v))}</span>${r}</span></div>`; };
+  $("legend").innerHTML = hold.map(h => `<div class="lg"><i style="background:${col(h.asset)}"></i><span>${esc(NAMES[h.asset] || h.asset)}${h.asset === "GBP" ? `<br><span class="note">Held as pounds</span>` : `<br><span class="note">${esc(qty(h.qty))} ${esc(h.asset)}</span>`}</span><span class="v num">${esc(usd(h.value_gbp))}</span><span class="p num">${esc((h.value_gbp / tot * 100).toFixed(1))}%</span>${plRow(h.asset)}</div>`).join("");
+  const plT = Object.values(PL).reduce((a, b) => a + b, 0);
+  $("plNote").textContent = Object.keys(PL).length ? `Bars show each coin's profit or loss since the start: value now minus what was paid, fees included, plus anything already taken on sales. Together ${susd(plT)}. Bitcoin held before the start counts at its price in the starting value (${usd(C.BTC ? C.BTC.basis_gbp / C.BTC.qty : 0)}). Selling fees are not yet deducted.` : "";
   $("allocNote").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
   const res = S.orders.filter(o => o.side === "BUY").sort((a, b) => base(a.pair).localeCompare(base(b.pair)) || b.price - a.price);
   const seen = {}; res.forEach(o => { const c = base(o.pair); o._op = seen[c] ? 0.55 : 1; seen[c] = 1; });
