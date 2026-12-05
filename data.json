@@ -1,35 +1,41 @@
 {
- "updated": "2026-12-05T20:11:00Z",
+ "updated": "2026-12-05T21:02:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3076.2,
- "cash_gbp": 1577.66,
+ "total_gbp": 3075.95,
+ "cash_gbp": 1191.75,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33478.76,
-   "value_gbp": 751.99
+   "price_gbp": 33351.31,
+   "value_gbp": 749.12
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1014.49,
-   "value_gbp": 746.55
+   "price_gbp": 1018.58,
+   "value_gbp": 749.56
+  },
+  {
+   "asset": "SOL",
+   "qty": 8.825,
+   "price_gbp": 43.685,
+   "value_gbp": 385.52
   },
   {
    "asset": "GBP",
-   "qty": 1577.66,
+   "qty": 1191.75,
    "price_gbp": 1,
-   "value_gbp": 1577.66
+   "value_gbp": 1191.75
   }
  ],
  "prices": {
-  "BTC": 33478.76,
-  "ETH": 1014.49,
-  "SOL": 43.575
+  "BTC": 33351.31,
+  "ETH": 1018.58,
+  "SOL": 43.685
  },
  "orders": [
   {
@@ -49,11 +55,19 @@
    "tp": null
   },
   {
+   "pair": "SOL-GBP",
+   "side": "SELL",
+   "qty": 8.825,
+   "price": 48.22,
+   "gbp": 424.48,
+   "tp": null
+  },
+  {
    "pair": "BTC-GBP",
    "side": "BUY",
-   "qty": 0.01666293,
+   "qty": 0.0127658,
    "price": 31475.9,
-   "gbp": 525.79,
+   "gbp": 402.82,
    "tp": 34797.04
   },
   {
@@ -71,14 +85,6 @@
    "price": 885.54,
    "gbp": 525.75,
    "tp": 978.98
-  },
-  {
-   "pair": "SOL-GBP",
-   "side": "BUY",
-   "qty": 6.708,
-   "price": 39.09,
-   "gbp": 262.87,
-   "tp": 43.21
   }
  ],
  "trades": [
@@ -108,12 +114,21 @@
    "price": 1006.3,
    "fee": 1.85,
    "net": 742.38
+  },
+  {
+   "time": "2026-12-05T21:01:00Z",
+   "pair": "SOL-GBP",
+   "side": "BUY",
+   "qty": 8.825,
+   "price": 43.62,
+   "fee": 0.96,
+   "net": 385.91
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin is now a smaller holding: 0.0225 BTC, after half was sold at {£33485} and half of the rest at {£33145} to fund Ether. A take-profit sell waits at {£37035.92}. One buy of {£525.79} sits below the market at {£31475.90}; if it fills, that lot gets its own sell at {£34797.04}, about 10% higher after fees. Buys move up at most once a day if the 4-hour trend turns up; in a falling trend they stay put.",
+  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {£33485} and {£33145} to fund cash and Ether. A take-profit sell waits at {£37035.92}. One buy of {£402.82} sits below the market at {£31475.90}; if it fills, that lot gets its own sell at {£34797.04}, about 10% higher after fees. Buys move up at most once a day if the 4-hour trend turns up.",
   "ETH": "Ether now sits alongside Bitcoin as a main holding, because the owner sees it as the better opportunity. 0.7359 ETH was bought at {£1006.30}, with a take-profit sell at {£1112.48}, about 10% higher after fees. Two more buys wait lower: {£262.89} at {£946.05} and {£525.75} at {£885.54}. Each lot that fills gets its own sell about 10% higher. Confirmed major bad news would cancel the top buy rather than trigger any selling.",
-  "SOL": "No Solana is held yet. One buy of {£262.87} waits at {£39.09}. If it fills, a sell for that lot goes on at {£43.21}, about 10% higher after fees. As with every asset here, it is spot only, with patient limit orders and no stop-losses."
+  "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {£43.62} (about $500), with a take-profit sell at {£48.22}, about 10% higher after fees. Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio."
  },
  "history": [
   {
@@ -131,23 +146,31 @@
   {
    "t": "2026-12-05T20:11:00Z",
    "v": 3076.2
+  },
+  {
+   "t": "2026-12-05T21:02:00Z",
+   "v": 3075.95
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29542,
-  "at": "2026-12-05T20:10:38Z",
+  "usd_per_gbp": 1.29584,
+  "at": "2026-12-05T21:02:09Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T20:11:00Z",
-  "rebalanced_at": "2026-12-05T19:57:00Z",
-  "next_at": "2026-12-05T21:10:00Z",
-  "made": [],
+  "checked_at": "2026-12-05T21:02:00Z",
+  "rebalanced_at": "2026-12-05T21:01:00Z",
+  "next_at": "2026-12-05T22:10:00Z",
+  "made": [
+   "Bought 8.825 Solana at {£43.62} (about $500) on the owner's call that crypto is near a bottom",
+   "Set a take-profit sell on that Solana at {£48.22}",
+   "Cancelled the Solana buy at {£39.09}, folded into today's purchase",
+   "Cut the Bitcoin buy at {£31475.90} from {£525.79} to {£402.82} to fund the rest"
+  ],
   "considered": [
-   "No orders filled since the last check; all six orders still waiting",
-   "Trend shift not triggered: Bitcoin, Ether and Solana are all well below their 4-hour 20-period averages, so buys stay put",
-   "News checked: no confirmed major negative in the last few hours, so no buys cancelled",
-   "Smaller coins: no clear edge found, so none bought"
+   "Smaller, more speculative coins: only Bitcoin, Ether, Solana and Cardano trade against the pound here, so others would need an extra currency swap and wider spreads",
+   "Solana chosen over Cardano for deeper trading and bigger historical swings",
+   "Ether buys kept unchanged as the owner's main conviction"
   ]
  }
 }
