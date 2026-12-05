@@ -1,0 +1,159 @@
+{
+ "updated": "2026-12-05T19:58:00Z",
+ "baseline": {
+  "gbp": 3079.27,
+  "at": "2026-12-05T19:18:00Z"
+ },
+ "total_gbp": 3066.0,
+ "cash_gbp": 1577.66,
+ "holdings": [
+  {
+   "asset": "BTC",
+   "qty": 0.02246162,
+   "price_gbp": 33189.82,
+   "value_gbp": 745.5
+  },
+  {
+   "asset": "ETH",
+   "qty": 0.73589124,
+   "price_gbp": 1009.45,
+   "value_gbp": 742.85
+  },
+  {
+   "asset": "GBP",
+   "qty": 1577.66,
+   "price_gbp": 1,
+   "value_gbp": 1577.66
+  }
+ ],
+ "prices": {
+  "BTC": 33189.82,
+  "ETH": 1009.45,
+  "SOL": 43.24
+ },
+ "orders": [
+  {
+   "pair": "BTC-GBP",
+   "side": "SELL",
+   "qty": 0.02246162,
+   "price": 37035.92,
+   "gbp": 829.81,
+   "tp": null
+  },
+  {
+   "pair": "ETH-GBP",
+   "side": "SELL",
+   "qty": 0.73589124,
+   "price": 1112.48,
+   "gbp": 816.62,
+   "tp": null
+  },
+  {
+   "pair": "BTC-GBP",
+   "side": "BUY",
+   "qty": 0.01666293,
+   "price": 31475.9,
+   "gbp": 525.79,
+   "tp": 34797.04
+  },
+  {
+   "pair": "ETH-GBP",
+   "side": "BUY",
+   "qty": 0.27718874,
+   "price": 946.05,
+   "gbp": 262.89,
+   "tp": 1045.87
+  },
+  {
+   "pair": "ETH-GBP",
+   "side": "BUY",
+   "qty": 0.59222497,
+   "price": 885.54,
+   "gbp": 525.75,
+   "tp": 978.98
+  },
+  {
+   "pair": "SOL-GBP",
+   "side": "BUY",
+   "qty": 6.708,
+   "price": 39.09,
+   "gbp": 262.87,
+   "tp": 43.21
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-05T19:17:00Z",
+   "pair": "BTC-GBP",
+   "side": "SELL",
+   "qty": 0.04492323,
+   "price": 33485.0,
+   "fee": 3.76,
+   "net": 1500.49
+  },
+  {
+   "time": "2026-12-05T19:54:00Z",
+   "pair": "BTC-GBP",
+   "side": "SELL",
+   "qty": 0.02246161,
+   "price": 33145.0,
+   "fee": 1.86,
+   "net": 742.63
+  },
+  {
+   "time": "2026-12-05T19:55:00Z",
+   "pair": "ETH-GBP",
+   "side": "BUY",
+   "qty": 0.73589124,
+   "price": 1006.3,
+   "fee": 1.85,
+   "net": 742.38
+  }
+ ],
+ "strategies": {
+  "BTC": "Bitcoin is now a smaller holding: 0.0225 BTC, after half was sold at {£33485} and half of the rest at {£33145} to fund Ether. A take-profit sell waits at {£37035.92}. One buy of {£525.79} sits below the market at {£31475.90}; if it fills, that lot gets its own sell at {£34797.04}, about 10% higher after fees. Buys move up at most once a day if the 4-hour trend turns up; in a falling trend they stay put.",
+  "ETH": "Ether now sits alongside Bitcoin as a main holding, because the owner sees it as the better opportunity. 0.7359 ETH was bought at {£1006.30}, with a take-profit sell at {£1112.48}, about 10% higher after fees. Two more buys wait lower: {£262.89} at {£946.05} and {£525.75} at {£885.54}. Each lot that fills gets its own sell about 10% higher. Confirmed major bad news would cancel the top buy rather than trigger any selling.",
+  "SOL": "No Solana is held yet. One buy of {£262.87} waits at {£39.09}. If it fills, a sell for that lot goes on at {£43.21}, about 10% higher after fees. As with every asset here, it is spot only, with patient limit orders and no stop-losses."
+ },
+ "history": [
+  {
+   "t": "2026-12-05T19:18:00Z",
+   "v": 3079.27
+  },
+  {
+   "t": "2026-12-05T19:28:00Z",
+   "v": 3075.06
+  },
+  {
+   "t": "2026-12-05T19:58:00Z",
+   "v": 3066.0
+  }
+ ],
+ "fx": {
+  "usd_per_gbp": 1.29542,
+  "at": "2026-12-05T19:57:00Z",
+  "pair": "USDC-GBP"
+ },
+ "review": {
+  "checked_at": "2026-12-05T19:58:00Z",
+  "rebalanced_at": "2026-12-05T19:57:00Z",
+  "next_at": "2026-12-05T20:10:00Z",
+  "made": [
+   "Sold half the remaining Bitcoin (0.02246 BTC) at {£33145} on the owner's call to move into Ether",
+   "Bought 0.7359 Ether at {£1006.30} with the proceeds and set its take-profit sell at {£1112.48}",
+   "Re-set the take-profit on the remaining Bitcoin at {£37035.92}",
+   "Moved the lower Bitcoin buy ({£29466.80}) into an Ether buy of {£525.75} at {£885.54}"
+  ],
+  "considered": [
+   "Kept the upper Bitcoin buy at {£31475.90} as a smaller Bitcoin re-entry",
+   "Ether could be up to about half the portfolio if all its buys fill; accepted given the owner's view and risk appetite",
+   "Smaller coins: no clear edge found, so none bought",
+   "Stop-loss orders: not used, by the owner's choice"
+  ]
+ },
+ "coingecko": {
+  "BTC": "bitcoin",
+  "ETH": "ethereum",
+  "SOL": "solana"
+ }
+}
