@@ -359,7 +359,10 @@ const drawPL = () => {
   const up = rows.map(r => Math.max(r.price, 0)), dn = rows.map(r => Math.min(r.price, 0) + r.fee);
   let hi = Math.max(...up, ...rows.map(r => r.net), 0), lo = Math.min(...dn, ...rows.map(r => r.net), 0);
   const span = (hi - lo) || 1; hi += span * 0.18; lo -= span * 0.18;
-  const m = {l: 8, r: 8, t: 8, b: 26}, ph = H - m.t - m.b;
+  /* coin names turn vertical when they would not fit side by side (phones) */
+  const slot0 = (W - 30) / rows.length, maxL = Math.max(...rows.map(r => r.name.length)), rot = rows.some(r => r.name.length * 6.4 > slot0 - 8);
+  const fh = rot ? "340px" : ""; if (plSvg.parentElement.style.height !== fh) { plSvg.parentElement.style.height = fh; return; }
+  const m = {l: 8, r: 8, t: 8, b: rot ? maxL * 7.2 + 16 : 26}, ph = H - m.t - m.b;
   const y = v => m.t + (hi - v) / (hi - lo) * ph, y0 = y(0);
   const n = rows.length, gap = 14, slot = (W - m.l - m.r - gap) / n, bw = Math.min(44, slot * 0.34), lf = slot < 110 ? 12 : 14;
   const cx = i => m.l + slot * i + slot * 0.32 + (rows[i].k === "ALL" ? gap : 0);
@@ -373,7 +376,8 @@ const drawPL = () => {
     const yn = y(r.net), lab = susd(r.net);
     out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
     out += `<text x="${(x + bw / 2 + 10).toFixed(1)}" y="${(yn + 5).toFixed(1)}" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
-    out += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
+    out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`
+               : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
   });
   plSvg.innerHTML = out;
