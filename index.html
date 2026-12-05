@@ -14,7 +14,7 @@
    LAYOUT: plum hero with logo, result and review status; allocation and review cards; orders; coins; trades; method folded away. */
 :root{color-scheme:light dark;--navy:#1D3257;--teal:#337795;--pink:#E51869;--cyan:#00B3C8;--sand:#E6E5DD;--plum:#1D0014;
 --bg:light-dark(#ffffff,#14000e);--card:light-dark(#F3F2EE,#250a1c);--ink:light-dark(#1D3257,#F1E8EC);--mute:light-dark(#5a6b85,#bfaab5);--line:light-dark(#dedcd3,#3d2234);--sub:light-dark(#337795,#5fc3d8);
---up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-x:#9C8A95}
+--up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-hype:light-dark(#C98100,#F2B33D);--c-usdc:light-dark(#7B5EA7,#A98BD6);--c-x:#9C8A95}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans Semi Condensed",system-ui,sans-serif;overflow-x:clip}
@@ -207,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <p id="mBase"></p>
   <p>Gain or loss is portfolio value now minus the starting value. It includes price moves on unsold crypto and fees paid. No money has been added or withdrawn since the start; if that changes it will be shown here and the figure adjusted.</p>
   <p id="fxNote"></p>
-  <p>Rules: spot crypto against the pound only, with no borrowing, leverage or shorting. Patient limit orders only, never market orders, and no stop-losses. Each completed buy gets its own sell order about 10% higher after fees. The owner sets the rules; Claude places and manages every order without asking trade by trade.</p>
+  <p>Rules: spot crypto only, bought against the pound or, for coins with no pound market on Coinbase, through USDC (a US dollar stablecoin), with no borrowing, leverage or shorting. Patient limit orders only, never market orders, and no stop-losses. Each completed buy gets its own sell order about 10% higher after fees. The owner sets the rules; Claude places and manages every order without asking trade by trade.</p>
   <p class="note">An experiment, not investment advice. Crypto prices can fall sharply and this portfolio could lose money.</p>
  </details>
 </div></section>
@@ -228,8 +228,8 @@ const qty = v => (+v).toLocaleString("en-GB", {maximumFractionDigits: 8});
 const ukT = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 const ukH = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", hour: "2-digit", minute: "2-digit"});
 const base = p => p.split("-")[0];
-const NAMES = {BTC: "Bitcoin", ETH: "Ether", SOL: "Solana", GBP: "Cash"};
-const COL = {GBP: "var(--c-cash)", BTC: "var(--c-btc)", ETH: "var(--c-eth)", SOL: "var(--c-sol)"};
+const NAMES = {BTC: "Bitcoin", ETH: "Ether", SOL: "Solana", HYPE: "Hyperliquid", USDC: "USDC cash", GBP: "Cash"};
+const COL = {GBP: "var(--c-cash)", BTC: "var(--c-btc)", ETH: "var(--c-eth)", SOL: "var(--c-sol)", HYPE: "var(--c-hype)", USDC: "var(--c-usdc)"};
 const col = a => COL[a] || "var(--c-x)";
 
 const render = () => {
@@ -298,7 +298,7 @@ $("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<t
 /* method */
 $("updated").textContent = "Positions updated " + ukT(S.updated) + (LIVE ? " · priced live" : "") + " · UK time";
 $("mBase").textContent = "The starting value is the portfolio's total worth when the current strategy began: " + usd(S.baseline.gbp) + " at " + ukT(S.baseline.at) + " UK time. Gains and losses are measured from that point, not from when money was first put in.";
-$("fxNote").textContent = "The account is held in pounds and every order is really placed in GBP, because the portfolio trades GBP pairs on Coinbase. Every figure here is converted to US dollars at one rate, $" + FX.toFixed(4) + " per £1, from Coinbase's " + (S.fx ? S.fx.pair : "") + " market at " + (S.fx ? ukT(S.fx.at) : "") + " UK time (USDC is a dollar stablecoin). Past values and the starting value use the same latest rate, so the gain or loss reflects trading only, not swings in the pound.";
+$("fxNote").textContent = "The account is held in pounds. Bitcoin, Ether and Solana are traded against GBP; other coins are bought by first swapping pounds into USDC, so some cash is held as USDC and those orders are priced in USDC (shown here at their pound value). Every figure here is converted to US dollars at one rate, $" + FX.toFixed(4) + " per £1, from Coinbase's " + (S.fx ? S.fx.pair : "") + " market at " + (S.fx ? ukT(S.fx.at) : "") + " UK time (USDC is a dollar stablecoin). Past values and the starting value use the same latest rate, so the gain or loss reflects trading only, not swings in the pound.";
 $("foot").textContent = "$" + FX.toFixed(4) + " per £1 · not investment advice";
 
 if (svg.clientWidth) draw();
@@ -437,6 +437,7 @@ const applyLive = (b, px) => {
   for (const [k, id] of Object.entries(IDS(s))) if (px[id] && +px[id].gbp > 0) s.prices[k] = +px[id].gbp;
   s.holdings.forEach(h => { if (h.asset !== "GBP" && s.prices[h.asset]) h.value_gbp = h.qty * s.prices[h.asset]; });
   s.total_gbp = s.holdings.reduce((a, h) => a + h.value_gbp, 0);
+  s.cash_gbp = s.holdings.filter(h => h.asset === "GBP" || h.asset === "USDC").reduce((a, h) => a + h.value_gbp, 0);
   const u = px["usd-coin"];
   if (u && +u.gbp > 0) s.fx = {usd_per_gbp: 1 / u.gbp, at: new Date().toISOString(), pair: SRC + " USDC-GBP"};
   return s;
