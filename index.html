@@ -372,9 +372,9 @@ const drawPL = () => {
                         : seg(x, 0, r.price, "var(--down)") + seg(x, r.price, r.price + r.fee, "var(--c-x)");
     const yn = y(r.net), lab = susd(r.net);
     out += `<line x1="${(x - bw / 2 - 6).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
-    const top = Math.max(r.price, 0), bot = Math.min(r.price, 0) + r.fee;
-    const ly = r.net >= 0 ? y(Math.max(top, r.net)) - 8 : y(Math.min(bot, r.net)) + 18;
-    out += `<text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
+    const ly = yn - 7;
+    const lw = lab.length * 7.6 + 12;
+    out += `<rect x="${(x - lw / 2).toFixed(1)}" y="${(ly - 15).toFixed(1)}" width="${lw.toFixed(1)}" height="20" rx="4" fill="var(--card)" opacity=".78"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
     out += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
   });
