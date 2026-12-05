@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-05T21:32:00Z",
+ "updated": "2026-12-05T22:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3092.32,
- "cash_gbp": 996.55,
+ "total_gbp": 3103.56,
+ "cash_gbp": 996.53,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33621.04,
-   "value_gbp": 755.18
+   "price_gbp": 33746.43,
+   "value_gbp": 758.0
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1030.95,
-   "value_gbp": 758.67
+   "price_gbp": 1036.3,
+   "value_gbp": 762.6
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 43.87,
-   "value_gbp": 387.11
+   "price_gbp": 44.19,
+   "value_gbp": 389.93
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 45.95,
-   "value_gbp": 194.81
+   "price_gbp": 46.34,
+   "value_gbp": 196.5
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
    "price_gbp": 0.7718,
-   "value_gbp": 195.77
+   "value_gbp": 195.75
   },
   {
    "asset": "GBP",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 33621.04,
-  "ETH": 1030.95,
-  "SOL": 43.87,
-  "HYPE": 45.95,
+  "BTC": 33746.43,
+  "ETH": 1036.3,
+  "SOL": 44.19,
+  "HYPE": 46.34,
   "USDC": 0.7718
  },
  "orders": [
@@ -204,26 +204,26 @@
   {
    "t": "2026-12-05T21:32:00Z",
    "v": 3092.32
+  },
+  {
+   "t": "2026-12-05T22:11:00Z",
+   "v": 3103.56
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29567,
-  "at": "2026-12-05T21:32:00Z",
+  "usd_per_gbp": 1.29576,
+  "at": "2026-12-05T22:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T21:32:00Z",
+  "checked_at": "2026-12-05T22:11:00Z",
   "rebalanced_at": "2026-12-05T21:32:00Z",
-  "next_at": "2026-12-05T22:10:00Z",
-  "made": [
-   "Owner allowed any coin, routed through USDC. Swapped {\u00a3390.97} of pounds into 506.56 USDC at almost no cost.",
-   "Bought 4.24 HYPE at $59.50 (about {\u00a3195.20} incl. fee) with a take-profit sell at $65.78; second HYPE buy at $54.50.",
-   "Funded by cancelling the Ether buy at {\u00a3946.05} ({\u00a3262.89}) and trimming the Bitcoin buy from {\u00a3402.82} to {\u00a3275}."
-  ],
+  "next_at": "2026-12-05T23:10:00Z",
+  "made": [],
   "considered": [
-   "Zcash: very liquid but swings 20-30% a day; Sui, Bittensor, NEAR: weaker trends. Not bought.",
-   "No swap of existing Bitcoin, Ether or Solana: the extra fees buy no clear edge.",
-   "4h trends still below their 20-period averages, so no rung moves."
+   "No fills since 21:30. All seven orders still resting.",
+   "4h trends still below their 20-period averages, so no rung moves.",
+   "News: no confirmed major negative in the last few hours; search results mostly stale."
   ]
  },
  "cost": {
