@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-05T19:58:00Z",
+ "updated": "2026-12-05T20:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3066.0,
+ "total_gbp": 3076.2,
  "cash_gbp": 1577.66,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33189.82,
-   "value_gbp": 745.5
+   "price_gbp": 33478.76,
+   "value_gbp": 751.99
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1009.45,
-   "value_gbp": 742.85
+   "price_gbp": 1014.49,
+   "value_gbp": 746.55
   },
   {
    "asset": "GBP",
@@ -27,9 +27,9 @@
   }
  ],
  "prices": {
-  "BTC": 33189.82,
-  "ETH": 1009.45,
-  "SOL": 43.24
+  "BTC": 33478.76,
+  "ETH": 1014.49,
+  "SOL": 43.575
  },
  "orders": [
   {
@@ -127,33 +127,27 @@
   {
    "t": "2026-12-05T19:58:00Z",
    "v": 3066.0
+  },
+  {
+   "t": "2026-12-05T20:11:00Z",
+   "v": 3076.2
   }
  ],
  "fx": {
   "usd_per_gbp": 1.29542,
-  "at": "2026-12-05T19:57:00Z",
+  "at": "2026-12-05T20:10:38Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T19:58:00Z",
+  "checked_at": "2026-12-05T20:11:00Z",
   "rebalanced_at": "2026-12-05T19:57:00Z",
-  "next_at": "2026-12-05T20:10:00Z",
-  "made": [
-   "Sold half the remaining Bitcoin (0.02246 BTC) at {£33145} on the owner's call to move into Ether",
-   "Bought 0.7359 Ether at {£1006.30} with the proceeds and set its take-profit sell at {£1112.48}",
-   "Re-set the take-profit on the remaining Bitcoin at {£37035.92}",
-   "Moved the lower Bitcoin buy ({£29466.80}) into an Ether buy of {£525.75} at {£885.54}"
-  ],
+  "next_at": "2026-12-05T21:10:00Z",
+  "made": [],
   "considered": [
-   "Kept the upper Bitcoin buy at {£31475.90} as a smaller Bitcoin re-entry",
-   "Ether could be up to about half the portfolio if all its buys fill; accepted given the owner's view and risk appetite",
-   "Smaller coins: no clear edge found, so none bought",
-   "Stop-loss orders: not used, by the owner's choice"
+   "No orders filled since the last check; all six orders still waiting",
+   "Trend shift not triggered: Bitcoin, Ether and Solana are all well below their 4-hour 20-period averages, so buys stay put",
+   "News checked: no confirmed major negative in the last few hours, so no buys cancelled",
+   "Smaller coins: no clear edge found, so none bought"
   ]
- },
- "coingecko": {
-  "BTC": "bitcoin",
-  "ETH": "ethereum",
-  "SOL": "solana"
  }
 }
