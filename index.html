@@ -217,8 +217,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="coins" id="sBody"></div>
 </div></section>
 
+<section class="sec" id="closed"><div class="wrap">
+ <div class="hd"><h2>Completed trades</h2><span class="note" id="cSum">Bought and later sold, after fees</span></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Sold (UK)</th><th>Coin</th><th class="r">Amount</th><th class="r">Bought at</th><th class="r">Sold at</th><th class="r">Cost</th><th class="r">Received</th><th class="r">Profit</th><th class="r">Profit %</th></tr></thead><tbody id="cBody"></tbody></table></div>
+</div></section>
+
 <section class="sec" id="trades"><div class="wrap">
- <div class="hd"><h2>Trades completed</h2><span class="note">After Coinbase fees</span></div>
+ <div class="hd"><h2>All buys and sells</h2><span class="note">After Coinbase fees</span></div>
  <div class="tw"><table class="stack"><thead><tr><th>Time (UK)</th><th>Trade</th><th class="r">Amount</th><th class="r">Price</th><th class="r">Fee</th><th class="r">Net</th></tr></thead><tbody id="tBody"></tbody></table></div>
 </div></section>
 
@@ -342,6 +347,13 @@ $("sBody").innerHTML = Object.entries(S.strategies || {}).map(([k, v]) => {
 }).join("");
 
 /* trades */
+/* completed trades: each sold lot against what it cost; GBP in data, dollars on screen */
+{ const C = (S.closed || []).slice().sort((a, b) => new Date(b.t) - new Date(a.t));
+  $("cBody").innerHTML = C.length ? C.map(c => { const pr = c.profit_gbp != null ? +c.profit_gbp : c.proceeds_gbp - c.cost_gbp, pc = c.profit_pct != null ? +c.profit_pct : pr / c.cost_gbp * 100;
+    return `<tr><td>${esc(ukT(c.t))}</td><td><b>${esc(NAMES[c.coin] || c.coin)}</b></td><td class="r">${esc(qty(c.qty))} ${esc(c.coin)}</td><td class="r">${esc(c.buy_price_quote != null ? "$" + Math.round(c.buy_price_quote).toLocaleString("en-US") : usd(c.buy_price))}</td><td class="r">${esc(c.sell_price_quote != null ? "$" + Math.round(c.sell_price_quote).toLocaleString("en-US") : usd(c.sell_price))}</td><td class="r">${esc(usd(c.cost_gbp))}</td><td class="r">${esc(usd(c.proceeds_gbp))}</td><td class="r"><b class="${pr >= 0 ? "pos" : "neg"}">${esc(susd(pr))}</b></td><td class="r"><span class="${pr >= 0 ? "pos" : "neg"}">${esc(pct(pc))}</span></td></tr>`; }).join("")
+    : `<tr><td colspan="9" class="note">No completed trades yet. A trade appears here once a coin bought under the strategy has been sold.</td></tr>`;
+  const tot = C.reduce((a, c) => a + (c.profit_gbp != null ? +c.profit_gbp : c.proceeds_gbp - c.cost_gbp), 0);
+  $("cSum").textContent = C.length ? `${C.length} completed, ${susd(tot)} in total, after fees` : "Bought and later sold, after fees"; }
 $("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<tr><td>${esc(ukT(t.time))}</td><td><span class="pill ${t.side === "BUY" ? "buy" : "sell"}">${t.side === "BUY" ? "Bought" : "Sold"}</span><b>${esc(NAMES[base(t.pair)] || base(t.pair))}</b></td><td class="r">${esc(qty(t.qty))} ${esc(base(t.pair))}</td><td class="r">${esc(usd(t.price))}</td><td class="r">${esc(usd(t.fee))}</td><td class="r">${esc(usd(t.net))}</td></tr>`).join("") : `<tr><td colspan="6" class="note">No trades yet.</td></tr>`;
 
 /* method */
