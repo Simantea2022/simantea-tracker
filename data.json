@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-05T23:19:00Z",
+ "updated": "2026-12-06T00:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3073.32,
+ "total_gbp": 3081.49,
  "cash_gbp": 996.43,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33241.79,
-   "value_gbp": 746.66
+   "price_gbp": 33307.19,
+   "value_gbp": 748.13
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1023.71,
-   "value_gbp": 753.34
+   "price_gbp": 1029.88,
+   "value_gbp": 757.88
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 43.45,
-   "value_gbp": 383.49
+   "price_gbp": 43.75,
+   "value_gbp": 386.09
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 45.61,
-   "value_gbp": 193.4
+   "price_gbp": 45.51,
+   "value_gbp": 192.96
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 33241.79,
-  "ETH": 1023.71,
-  "SOL": 43.45,
-  "HYPE": 45.61,
+  "BTC": 33307.19,
+  "ETH": 1029.88,
+  "SOL": 43.75,
+  "HYPE": 45.51,
   "USDC": 0.7713
  },
  "orders": [
@@ -80,7 +80,7 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.04,
+   "price": 53.05,
    "gbp": 224.34,
    "tp": null,
    "quote": "USDC",
@@ -108,7 +108,7 @@
    "qty": 4.62,
    "price": 42.04,
    "gbp": 194.82,
-   "tp": 48.58,
+   "tp": 48.59,
    "quote": "USDC",
    "price_quote": 54.5,
    "tp_quote": 62.99
@@ -212,25 +212,26 @@
   {
    "t": "2026-12-05T23:11:00Z",
    "v": 3073.32
+  },
+  {
+   "t": "2026-12-06T00:11:00Z",
+   "v": 3081.49
   }
  ],
  "fx": {
   "usd_per_gbp": 1.29643,
-  "at": "2026-12-05T23:11:00Z",
+  "at": "2026-12-06T00:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-05T23:19:00Z",
+  "checked_at": "2026-12-06T00:11:00Z",
   "rebalanced_at": "2026-12-05T23:19:00Z",
-  "next_at": "2026-12-06T00:10:00Z",
-  "made": [
-   "Owner allowed bigger profit targets. Raised the Solana and Hyperliquid take-profits from +10% to +15% after fees: Solana {\u00a348.22} to {\u00a350.41}, Hyperliquid $65.78 to $68.77 (second Hyperliquid buy would sell at $62.99).",
-   "Bitcoin and Ether stay at +10%: they move less, so a bigger target would wait much longer."
-  ],
+  "next_at": "2026-12-06T01:10:00Z",
+  "made": [],
   "considered": [
-   "No fills since 21:30. All seven orders still resting.",
-   "4h trends still below their 20-period averages, so no rung moves.",
-   "News: no confirmed major negative in the last few hours; search results mostly stale."
+   "No fills. All seven orders still resting; Solana and Hyperliquid targets now +15%.",
+   "4h trends still below their 20-period averages, so no rung moves; nothing near a target, so no 'let winners run' lift.",
+   "Hyperliquid team unlock due 6 Dec; second buy at $54.50 is placed for any dip."
   ]
  },
  "cost": {
