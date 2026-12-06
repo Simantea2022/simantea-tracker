@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-06T19:11:00Z",
+ "updated": "2026-12-06T19:38:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3218.4,
- "cash_gbp": 1270.76,
+ "total_gbp": 3215.1,
+ "cash_gbp": 1263.51,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 35628.26,
-   "value_gbp": 800.27
+   "price_gbp": 35628.0,
+   "value_gbp": 800.26
   },
   {
    "asset": "ETH",
-   "qty": 0.468,
-   "price_gbp": 1116.97,
-   "value_gbp": 522.74
+   "qty": 0.4745,
+   "price_gbp": 1110.0,
+   "value_gbp": 526.69
   },
   {
    "asset": "SOL",
@@ -39,14 +39,14 @@
   },
   {
    "asset": "GBP",
-   "qty": 1074.66,
+   "qty": 1067.41,
    "price_gbp": 1,
-   "value_gbp": 1074.66
+   "value_gbp": 1067.41
   }
  ],
  "prices": {
-  "BTC": 35628.26,
-  "ETH": 1116.97,
+  "BTC": 35628.0,
+  "ETH": 1110.0,
   "SOL": 47.66,
   "HYPE": 48.1216,
   "USDC": 0.7731
@@ -194,11 +194,20 @@
    "fee": 2.61,
    "net": 525.14,
    "time": "2026-12-06T17:21:18Z"
+  },
+  {
+   "side": "BUY",
+   "pair": "ETH-GBP",
+   "qty": 0.0065,
+   "price": 1110.34,
+   "fee": 0.04,
+   "net": 7.25,
+   "time": "2026-12-06T19:37:40Z"
   }
  ],
  "strategies": {
   "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. The take-profit sell was raised on 6 Dec from {\u00a337035.92} to {\u00a338887.72} as Bitcoin came within 3% of it, to let the gain run; {\u00a337035.92} is now a floor, and once Bitcoin trades above it the sell becomes a bracket with a profit-locking stop at {\u00a336480.38}, 1.5% lower. One buy of {\u00a3275} sits below the market at {\u00a331475.90}, trimmed on 5 Dec to fund the Hyperliquid position; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees.",
-  "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}.",
+  "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has no sell order yet.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
   "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
  },
@@ -330,19 +339,23 @@
   {
    "t": "2026-12-06T19:11:00Z",
    "v": 3218.4
+  },
+  {
+   "t": "2026-12-06T19:38:00Z",
+   "v": 3215.1
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2935,
-  "at": "2026-12-06T19:11:00Z",
+  "at": "2026-12-06T19:38:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T19:11:00Z",
-  "rebalanced_at": "2026-12-06T17:22:00Z",
+  "checked_at": "2026-12-06T19:38:00Z",
+  "rebalanced_at": "2026-12-06T19:38:00Z",
   "next_at": "2026-12-06T20:10:00Z",
   "made": [
-   "No changes. All 7 orders still resting."
+   "Owner's request: demo buy of 0.0065 ETH at {\u00a31110.34} (fee {\u00a30.04}, cost {\u00a37.25}), using the free cash."
   ],
   "considered": [
    "Ether {\u00a31116.97} is 10% below its {\u00a31231.20} take-profit; Bitcoin {\u00a335628} is 3.8% below its {\u00a337035.92} floor.",
@@ -350,14 +363,6 @@
    "No approved daily guidance yet; no fresh market-moving news (search results were from earlier days)."
   ],
   "last24h": [
-   {
-    "t": "2026-12-05T19:17:00Z",
-    "text": "Sold 0.0449 BTC at {\u00a333485} (fee {\u00a33.76}, received {\u00a31500.49}) to hold cash for buying lower."
-   },
-   {
-    "t": "2026-12-05T19:23:00Z",
-    "text": "Replaced the lowest Bitcoin buy with Ether and Solana buys."
-   },
    {
     "t": "2026-12-05T19:55:00Z",
     "text": "Owner's call: sold 0.0225 BTC at {\u00a333145} (received {\u00a3742.63}) and bought 0.7359 ETH at {\u00a31006.30} (cost {\u00a3742.38}). Take-profit sells set at {\u00a337035.92} (BTC) and {\u00a31112.48} (ETH)."
@@ -403,8 +408,8 @@
     "text": "Owner's call: cancelled the {\u00a3885.54} Ether buy; bought 0.468 ETH at {\u00a31116.52} (cost {\u00a3525.14}). Bracket: take profit {\u00a31231.20}, stop {\u00a3837.39}."
    },
    {
-    "t": "2026-12-06T19:11:00Z",
-    "text": "No fills, no changes since 17:22 (Ether bought with a bracket)."
+    "t": "2026-12-06T19:38:00Z",
+    "text": "Owner's demo buy: 0.0065 ETH at {\u00a31110.34} ({\u00a37.25})."
    }
   ]
  },
@@ -416,8 +421,8 @@
    "realised_gbp": -8.3
   },
   "ETH": {
-   "qty": 0.468,
-   "basis_gbp": 525.14,
+   "qty": 0.4745,
+   "basis_gbp": 532.39,
    "realised_gbp": 56.64
   },
   "SOL": {
