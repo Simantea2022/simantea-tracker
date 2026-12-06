@@ -260,6 +260,36 @@
    "No fills. Prices drifting slightly lower this hour.",
    "4h trends still below their 20-period averages, so no buy orders move.",
    "News: no confirmed major negative; search results mostly stale."
+  ],
+  "last24h": [
+   {
+    "t": "2026-12-05T19:17:00Z",
+    "text": "Sold 0.0449 BTC at {\u00a333485} (fee {\u00a33.76}, received {\u00a31500.49}) to hold cash for buying lower."
+   },
+   {
+    "t": "2026-12-05T19:23:00Z",
+    "text": "Replaced the lowest Bitcoin buy with Ether and Solana buys."
+   },
+   {
+    "t": "2026-12-05T19:55:00Z",
+    "text": "Owner's call: sold 0.0225 BTC at {\u00a333145} (received {\u00a3742.63}) and bought 0.7359 ETH at {\u00a31006.30} (cost {\u00a3742.38}). Take-profit sells set at {\u00a337035.92} (BTC) and {\u00a31112.48} (ETH)."
+   },
+   {
+    "t": "2026-12-05T21:01:00Z",
+    "text": "Owner's call: bought 8.825 SOL at {\u00a343.62} (cost {\u00a3385.91}), funded by cancelling the Solana buy at {\u00a339.09} and cutting the Bitcoin buy."
+   },
+   {
+    "t": "2026-12-05T21:30:00Z",
+    "text": "Any coin now allowed: swapped {\u00a3390.97} into 506.56 USDC (fee under 1p) and bought 4.24 HYPE at $59.50 (cost {\u00a3195.20}); second Hyperliquid buy placed at $54.50. Funded by cancelling the Ether buy at {\u00a3946.05} and cutting the Bitcoin buy to {\u00a3275}."
+   },
+   {
+    "t": "2026-12-05T23:18:00Z",
+    "text": "Raised the Solana and Hyperliquid take-profits from +10% to +15% after fees: Solana {\u00a350.41}, Hyperliquid $68.77."
+   },
+   {
+    "t": "2026-12-06T07:11:00Z",
+    "text": "Overnight: no fills and no order changes. Prices bounced about 3% after midnight then eased back."
+   }
   ]
  },
  "cost": {
