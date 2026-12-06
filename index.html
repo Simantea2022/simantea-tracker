@@ -75,6 +75,7 @@ h3{font-size:19px;color:var(--sub)}
 .ch{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:6px}
 .ch li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:16px;line-height:1.35}
 .ch li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--pink)}
+.ch.d li::before{background:var(--teal)}.ch.d .tm{font-weight:600;margin-right:6px;white-space:nowrap}
 .ch.c li::before{background:transparent;border:2px solid var(--c-x)}
 /* chart */
 .fig{position:relative;height:260px}
@@ -159,7 +160,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <div><span>Last rebalanced</span><b id="rvReb">—</b></div>
    <div class="nx"><span>Next check</span><b id="rvNext">—</b></div>
   </div>
-  <h3>Changes made</h3>
+  <h3>Last 24 hours</h3>
+  <ul class="ch d" id="rv24"></ul>
+  <h3>Changes made at the last check</h3>
   <ul class="ch" id="rvMade"></ul>
   <h3>Considered, not done</h3>
   <ul class="ch c" id="rvCons"></ul>
@@ -281,6 +284,8 @@ const li = (a, empty) => (a && a.length ? a : [empty]).map(t => `<li><span>${esc
 $("rvChecked").textContent = R.checked_at ? ukT(R.checked_at) : "—";
 $("rvReb").textContent = R.rebalanced_at ? ukT(R.rebalanced_at) : "—";
 $("rvNext").textContent = R.next_at ? ukT(R.next_at) : "—";
+{ const now = Date.now(), d24 = (R.last24h || []).filter(e => now - new Date(e.t) <= 864e5 + 36e5).slice().reverse();
+  $("rv24").innerHTML = d24.length ? d24.map(e => `<li><span><span class="tm">${esc(ukT(e.t))}</span>${esc(money(e.text))}</span></li>`).join("") : `<li><span>No trades or changes in the last 24 hours.</span></li>`; }
 $("rvMade").innerHTML = li(R.made, "No changes at the last check.");
 $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
 
