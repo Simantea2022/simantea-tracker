@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T12:13:00Z",
+ "updated": "2026-12-06T12:40:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3191.23,
- "cash_gbp": 996.71,
+ "total_gbp": 3252.1,
+ "cash_gbp": 996.81,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 34821.11,
-   "value_gbp": 782.14
+   "price_gbp": 36067.96,
+   "value_gbp": 810.14
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1085.55,
-   "value_gbp": 798.84
+   "price_gbp": 1113.84,
+   "value_gbp": 819.67
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 46.55,
-   "value_gbp": 410.8
+   "price_gbp": 47.54,
+   "value_gbp": 419.54
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 47.81,
-   "value_gbp": 202.73
+   "price_gbp": 48.57,
+   "value_gbp": 205.94
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.77245,
-   "value_gbp": 195.93
+   "price_gbp": 0.77285,
+   "value_gbp": 196.03
   },
   {
    "asset": "GBP",
@@ -45,31 +45,35 @@
   }
  ],
  "prices": {
-  "BTC": 34821.11,
-  "ETH": 1085.545,
-  "SOL": 46.55,
-  "HYPE": 47.8147,
-  "USDC": 0.7724
+  "BTC": 36067.955,
+  "ETH": 1113.84,
+  "SOL": 47.54,
+  "HYPE": 48.5698,
+  "USDC": 0.7729
  },
  "orders": [
   {
    "pair": "BTC-GBP",
    "side": "SELL",
    "qty": 0.02246162,
-   "price": 37035.92,
-   "gbp": 829.81,
-   "tp": null
+   "price": 38887.72,
+   "gbp": 871.3,
+   "tp": null,
+   "floor": 37035.92,
+   "stop": 36480.38,
+   "then": "Take profit at {\u00a338887.72}, raised from {\u00a337035.92} as Bitcoin came within 3%. Floor {\u00a337035.92}: once Bitcoin trades above it, this becomes a bracket with a profit-locking stop at {\u00a336480.38}."
   },
   {
    "pair": "ETH-GBP",
    "side": "SELL",
    "qty": 0.73589124,
    "price": 1163.05,
-   "gbp": 853.74,
+   "gbp": 851.6,
    "tp": null,
    "floor": 1112.48,
-   "then": "Take profit at {\u00a31163.05}. Floor {\u00a31112.48}: once Ether trades above it, this becomes a bracket with a profit-locking stop 1.5% lower, at {\u00a31095.79}.",
-   "stop": 1095.79
+   "then": "Bracket: take profit at {\u00a31163.05}, profit-locking stop at {\u00a31095.79} (1.5% under the {\u00a31112.48} floor, which Ether passed at 12:30).",
+   "stop": 1095.79,
+   "kind": "bracket"
   },
   {
    "pair": "SOL-GBP",
@@ -83,8 +87,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.12,
-   "gbp": 225.23,
+   "price": 53.15,
+   "gbp": 225.36,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77
@@ -109,9 +113,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.32,
-   "price": 44.95,
-   "gbp": 194.18,
-   "tp": 51.95,
+   "price": 44.97,
+   "gbp": 194.27,
+   "tp": 51.97,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25
@@ -174,8 +178,8 @@
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. A take-profit sell waits at {\u00a337035.92}. One buy of {\u00a3275} sits below the market at {\u00a331475.90}, trimmed on 5 Dec to fund the Hyperliquid position; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees.",
-  "ETH": "Ether sits alongside Bitcoin as a main holding. 0.7359 ETH was bought at {\u00a31006.30}, with a take-profit sell now at {\u00a31163.05}, about 15% after fees. It was raised from {\u00a31112.48} as Ether came within 3% of it, to let the gain run; once Ether trades above {\u00a31112.48}, a profit-locking stop goes 1.5% lower at {\u00a31095.79}, so small dips do not sell it; a real reversal through the stop sells the lot, locking in about 8%. One more buy of {\u00a3525.75} waits lower at {\u00a3885.54}; a smaller buy at {\u00a3946.05} was cancelled on 5 Dec to fund Hyperliquid. Confirmed major bad news would cancel the buy rather than trigger any selling.",
+  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. The take-profit sell was raised on 6 Dec from {\u00a337035.92} to {\u00a338887.72} as Bitcoin came within 3% of it, to let the gain run; {\u00a337035.92} is now a floor, and once Bitcoin trades above it the sell becomes a bracket with a profit-locking stop at {\u00a336480.38}, 1.5% lower. One buy of {\u00a3275} sits below the market at {\u00a331475.90}, trimmed on 5 Dec to fund the Hyperliquid position; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees.",
+  "ETH": "Ether sits alongside Bitcoin as a main holding. 0.7359 ETH was bought at {\u00a31006.30}, with a take-profit sell now at {\u00a31163.05}, about 15% after fees. It was raised from {\u00a31112.48} as Ether came within 3% of it, to let the gain run; Ether passed that floor on 6 Dec, so the sell is now a bracket: take profit at {\u00a31163.05}, or a profit-locking stop at {\u00a31095.79} (1.5% under the floor) sells the lot if the price reverses, locking in about 8%. One more buy of {\u00a3525.75} waits lower at {\u00a3885.54}; a smaller buy at {\u00a3946.05} was cancelled on 5 Dec to fund Hyperliquid. Confirmed major bad news would cancel the buy rather than trigger any selling.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
   "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
  },
@@ -267,24 +271,28 @@
   {
    "t": "2026-12-06T12:13:00Z",
    "v": 3191.23
+  },
+  {
+   "t": "2026-12-06T12:40:00Z",
+   "v": 3252.1
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2946,
-  "at": "2026-12-06T12:13:00Z",
+  "usd_per_gbp": 1.2939,
+  "at": "2026-12-06T12:40:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T12:13:00Z",
-  "rebalanced_at": "2026-12-06T12:13:00Z",
+  "checked_at": "2026-12-06T12:40:00Z",
+  "rebalanced_at": "2026-12-06T12:40:00Z",
   "next_at": "2026-12-06T13:10:00Z",
   "made": [
-   "Hyperliquid buy raised from $54.50 to $58.19 (6% below the market) under the uptrend rule: the 4-hour close of $61.75 beat its 20-period average of $61.23 and the 1-hour highs rose for four hours. Size 4.32 HYPE (was 4.62) for the same ~252 USDC (about {\u00a3195}); fee if filled 0.63 USDC."
+   "Ether passed its {\u00a31112.48} floor (high {\u00a31118.06}), so its sell became a bracket: take profit {\u00a31163.05}, profit-locking stop {\u00a31095.79}. If the stop fires: 0.73589 ETH x {\u00a31095.79} less 0.5% fee = {\u00a3802.35}, about {\u00a359.97} (8.1%) over the {\u00a3742.38} paid, before slippage.",
+   "Bitcoin came within 2.7% of its {\u00a337035.92} sell, so the sell moved 5% higher to {\u00a338887.72} (net {\u00a3871.30} after fees) and {\u00a337035.92} became its floor."
   ],
   "considered": [
-   "ETH {\u00a31085.55} is 2.4% below its {\u00a31112.48} floor (this hour's high {\u00a31098.43}); the bracket waits until ETH trades above the floor.",
-   "BTC and ETH buys stay put: both coins remain well below their 4-hour averages.",
-   "News: Hyperliquid team unlock due today (scheduled, not new); ETF outflow reports are from 1-4 Dec. No confirmed major negatives."
+   "Solana is 6.0% and Hyperliquid 8.9% below their sells: no change.",
+   "Run early at the owner's request after a sharp rise."
   ],
   "last24h": [
    {
@@ -318,6 +326,14 @@
    {
     "t": "2026-12-06T12:13:00Z",
     "text": "Hyperliquid buy raised from $54.50 to $58.19 (4.32 HYPE, about {\u00a3195}) on the uptrend rule; sell for that lot would be $67.25."
+   },
+   {
+    "t": "2026-12-06T12:40:00Z",
+    "text": "Ether sell switched to a bracket: take profit {\u00a31163.05}, profit-locking stop {\u00a31095.79}."
+   },
+   {
+    "t": "2026-12-06T12:40:00Z",
+    "text": "Bitcoin sell raised from {\u00a337035.92} to {\u00a338887.72}; {\u00a337035.92} is now its floor."
    }
   ]
  },
