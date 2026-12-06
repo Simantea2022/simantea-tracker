@@ -209,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="sec" id="orders"><div class="wrap">
  <div class="hd"><h2>Orders waiting to fill</h2><span class="note">Buys wait below the market, sells take profit above it</span></div>
  <div class="tw"><table class="stack"><thead><tr><th>Order</th><th class="r">Amount</th><th class="r">Limit price</th><th class="r">Value</th><th class="r">How close to filling</th><th>What happens</th></tr></thead><tbody id="oBody"></tbody></table></div>
- <p class="note gnote">Each bar fills from left to right as the price moves toward the order, and is full when the order is about to fill: a buy fills when the price falls to it, a sell when the price rises to it. Bars start filling within 20% of the order. On sells that have locked in a gain, the outlined box runs from the profit-locking stop to the floor.</p>
+ <p class="note gnote">Prices read low to high from left to right. Each bar fills as the price moves toward the order (the coloured end mark) and is full when the order is about to fill: a sell bar grows rightwards as the price rises to it, a buy bar grows leftwards as the price falls to it. Bars start filling within 20% of the order. On sells that have locked in a gain, the outlined box runs from the profit-locking stop to the floor.</p>
 </div></section>
 
 <section class="sec" id="coins"><div class="wrap">
@@ -316,7 +316,8 @@ const gauge = (o, mk) => {
   const sell = o.side === "SELL", t = o.price, far = sell ? t * (1 - GW / 100) : t * (1 + GW / 100);
   const pos = v => Math.max(0, Math.min(1, (v - far) / (t - far))) * 100; /* far end = 0, trigger = 100 */
   const c = sell ? "var(--pink)" : "var(--teal)";
-  let h = `<span class="tr"></span><span class="fl" style="width:${pos(mk).toFixed(1)}%;background:${c}"></span><span class="end" style="background:${c}"></span>`;
+  /* price reads low to high, left to right: sells fill rightwards up to the target at the right end; buys fill leftwards down to the buy price at the left end */
+  let h = `<span class="tr"></span><span class="fl" style="${sell ? "left:0" : "left:auto;right:0"};width:${pos(mk).toFixed(1)}%;background:${c}"></span><span class="end" style="${sell ? "" : "right:auto;left:-1px;"}background:${c}"></span>`;
   if (sell && o.stop && o.floor) { const a = pos(o.stop), w = Math.max(pos(o.floor) - a, 10); h += `<span class="bx" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></span><span class="wk" style="left:${(a + w).toFixed(1)}%;right:0"></span>`; }
   else if (sell && o.floor) h += `<span class="tk" style="left:${pos(o.floor).toFixed(1)}%"></span>`;
   const tip = `Price ${usd(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · stop ${opx(o, "stop")}` : "");
