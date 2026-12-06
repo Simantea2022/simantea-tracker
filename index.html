@@ -104,6 +104,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 details{background:var(--card);border-radius:14px;padding:4px 22px}
 summary{cursor:pointer;font-weight:600;font-size:18px;min-height:48px;display:flex;align-items:center}
 details p{max-width:76ch;margin:0 0 12px}
+.meth{align-items:start}
+/* Sea-of-Green: shown only when every coin is up */
+.sog{display:none;overflow:hidden;border-radius:8px;background:var(--up);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;margin:-2px 0 10px;white-space:nowrap}
+.sog.on{display:block}
+.sog span{display:inline-block;padding:5px 0;animation:sog 18s linear infinite}
+@keyframes sog{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sog span{animation:none}}
 footer{margin-top:34px;background:#1D0014;color:#E8DAE1;padding:20px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 @media(max-width:900px){.hgrid,.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -173,6 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="card">
   <div class="hd"><h2>Profit and loss by coin</h2><span class="note" id="plUpd"></span></div>
   <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Trading fees</span><span><i class="net"></i>Net</span></div>
+  <div class="sog" id="sog" role="status"><span id="sogT"></span></div>
   <div class="fig"><svg id="plChart" role="img" aria-label="Profit and loss by coin since the start, split into price change and trading fees"></svg><div class="tip" id="plTip"></div></div>
   <p class="note" id="plNote"></p>
  </div>
@@ -205,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="tw"><table class="stack"><thead><tr><th>Time (UK)</th><th>Trade</th><th class="r">Amount</th><th class="r">Price</th><th class="r">Fee</th><th class="r">Net</th></tr></thead><tbody id="tBody"></tbody></table></div>
 </div></section>
 
-<section class="sec" id="method"><div class="wrap">
+<section class="sec" id="method"><div class="wrap grid2 meth">
  <details>
   <summary>How the numbers work and the rules it trades by</summary>
   <p id="mBase"></p>
@@ -213,6 +221,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <p id="fxNote"></p>
   <p>Rules: spot crypto only, bought against the pound or, for coins with no pound market on Coinbase, through USDC (a US dollar stablecoin), with no borrowing, leverage or shorting. Patient limit orders only, never market orders, and no stop-losses. Each completed buy gets its own sell order about 10% higher after fees. The owner sets the rules; Claude places and manages every order without asking trade by trade.</p>
   <p class="note">An experiment, not investment advice. Crypto prices can fall sharply and this portfolio could lose money.</p>
+ </details>
+ <details>
+  <summary>How the trading strategy works</summary>
+  <p>Claude manages the portfolio by itself and checks it every hour, using rules the owner set. It trades spot crypto only, with no borrowing and no shorting. Bitcoin, Ether and Solana are bought with pounds; other coins such as Hyperliquid go through USDC, a dollar stablecoin. Every order is a patient limit order, so nothing is ever bought or sold at whatever price the market happens to offer. Cash is kept back in buy orders placed below the market, so falls become chances to buy more cheaply. Each purchase gets its own sell order: about 10% above cost after fees for Bitcoin and Ether, and about 15% for the more volatile coins. To let winners run, when a coin gets within 3% of its sell price the sell moves another 5% higher and the old level becomes a floor. Once the price passes that floor, a stop sits there, so a sharp reversal still banks the gain; both levels then step up as the price climbs. Stops only ever sit above what was paid: there are no stop-losses, so a coin bought too early is held until it recovers. Each hour the review also weighs the 1-hour and 4-hour trends, the order book and the latest news, and confirmed bad news cancels the nearest buy order rather than triggering a sale.</p>
  </details>
 </div></section>
 </main>
@@ -401,6 +413,10 @@ const drawPL = () => {
     el.onpointerleave = () => plTip.style.opacity = 0;
   });
   const all = rows[rows.length - 1];
+  /* Sea-of-Green banner: every coin (not USDC cash) in profit */
+  const coins = rows.filter(r => r.k !== "ALL" && r.k !== "USDC"), green = coins.length > 0 && coins.every(r => r.net > 0);
+  $("sog").classList.toggle("on", green);
+  if (green && !$("sogT").textContent) $("sogT").textContent = ("Sea-of-Green: every coin is up \u00a0\u2022\u00a0 ").repeat(8);
   $("plUpd").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
   $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Price change is value now against cost, including gains or losses already taken on sales; fees are those paid on trades since the start. Net together ${susd(all.net)}, the same as the headline. Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`;
 };
