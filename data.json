@@ -60,7 +60,6 @@
    "gbp": 871.3,
    "tp": null,
    "floor": 37035.92,
-   "stop": 36480.38,
    "then": "Take profit at {\u00a338887.72}, raised from {\u00a337035.92} as Bitcoin came within 3%. Floor {\u00a337035.92}: once Bitcoin trades above it, this becomes a bracket with a profit-locking stop at {\u00a336480.38}."
   },
   {
@@ -88,10 +87,11 @@
    "side": "SELL",
    "qty": 4.24,
    "price": 53.15,
-   "gbp": 225.36,
+   "gbp": 224.79,
    "tp": null,
    "quote": "USDC",
-   "price_quote": 68.77
+   "price_quote": 68.77,
+   "net_quote": 290.86
   },
   {
    "pair": "BTC-GBP",
@@ -114,11 +114,12 @@
    "side": "BUY",
    "qty": 4.32,
    "price": 44.97,
-   "gbp": 194.27,
+   "gbp": 194.77,
    "tp": 51.97,
    "quote": "USDC",
    "price_quote": 58.19,
-   "tp_quote": 67.25
+   "tp_quote": 67.25,
+   "total_quote": 252.01
   }
  ],
  "trades": [
