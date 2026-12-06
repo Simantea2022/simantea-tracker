@@ -348,7 +348,7 @@ $("sBody").innerHTML = Object.entries(S.strategies || {}).map(([k, v]) => {
 }).join("");
 
 /* trades */
-const EXIT = {"take-profit": "Take profit", "stop": "Profit-lock stop", "floor": "Sold at floor"};
+const EXIT = {"take-profit": "Take profit", "stop": "Profit-lock stop", "floor": "Sold at floor", "stop-loss": "Stop-loss (−25%)"};
 /* completed trades: each sold lot against what it cost; GBP in data, dollars on screen */
 { const C = (S.closed || []).slice().sort((a, b) => new Date(b.t) - new Date(a.t));
   $("cBody").innerHTML = C.length ? C.map(c => { const pr = c.profit_gbp != null ? +c.profit_gbp : c.proceeds_gbp - c.cost_gbp, pc = c.profit_pct != null ? +c.profit_pct : pr / c.cost_gbp * 100;
