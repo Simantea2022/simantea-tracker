@@ -92,8 +92,16 @@ td{border-bottom:1px solid var(--line);padding:11px 12px;white-space:nowrap}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;color:#fff;margin-right:6px}
 .pill.buy{background:var(--teal)}.pill.sell{background:var(--pink)}
-.dist{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:8px;position:relative;overflow:hidden}
-.dist i{position:absolute;top:0;bottom:0;border-radius:3px}
+/* order gauge: fills left to right as the price moves toward the order's trigger (right end) */
+.gg{display:inline-block;width:100px;height:14px;position:relative;vertical-align:middle;margin-left:8px}
+.gg .tr{position:absolute;left:0;right:0;top:4px;height:6px;border-radius:3px;background:var(--line)}
+.gg .fl{position:absolute;left:0;top:4px;height:6px;border-radius:3px}
+.gg .bx{position:absolute;top:1px;height:12px;border:1.5px solid var(--ink);border-radius:3px;background:light-dark(rgba(29,50,87,.12),rgba(241,232,236,.15))}
+.gg .wk{position:absolute;top:6.5px;height:1.5px;background:var(--ink);opacity:.7}
+.gg .tk{position:absolute;top:0;width:2px;height:14px;background:var(--ink);border-radius:1px}
+.gg .end{position:absolute;right:-1px;top:0;width:3px;height:14px;border-radius:1px}
+.gnote{margin-top:10px}
+td.wh{white-space:normal;min-width:260px;font-size:15px;line-height:1.35}
 .pos{color:var(--up)}.neg{color:var(--down)}
 /* coins */
 .coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
@@ -200,7 +208,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <section class="sec" id="orders"><div class="wrap">
  <div class="hd"><h2>Orders waiting to fill</h2><span class="note">Buys wait below the market, sells take profit above it</span></div>
- <div class="tw"><table class="stack"><thead><tr><th>Order</th><th class="r">Amount</th><th class="r">Limit price</th><th class="r">Value</th><th class="r">From market</th><th>Then</th></tr></thead><tbody id="oBody"></tbody></table></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Order</th><th class="r">Amount</th><th class="r">Limit price</th><th class="r">Value</th><th class="r">How close to filling</th><th>What happens</th></tr></thead><tbody id="oBody"></tbody></table></div>
+ <p class="note gnote">Each bar fills from left to right as the price moves toward the order, and is full when the order is about to fill: a buy fills when the price falls to it, a sell when the price rises to it. Bars start filling within 20% of the order. On sells that have locked in a gain, the outlined box runs from the profit-locking stop to the floor.</p>
 </div></section>
 
 <section class="sec" id="coins"><div class="wrap">
@@ -302,10 +311,27 @@ $("rvMade").innerHTML = li(R.made, "No changes at the last check.");
 $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
 
 /* orders */
+const GW = 20; /* % window over which a gauge fills */
+const gauge = (o, mk) => {
+  const sell = o.side === "SELL", t = o.price, far = sell ? t * (1 - GW / 100) : t * (1 + GW / 100);
+  const pos = v => Math.max(0, Math.min(1, (v - far) / (t - far))) * 100; /* far end = 0, trigger = 100 */
+  const c = sell ? "var(--pink)" : "var(--teal)";
+  let h = `<span class="tr"></span><span class="fl" style="width:${pos(mk).toFixed(1)}%;background:${c}"></span><span class="end" style="background:${c}"></span>`;
+  if (sell && o.stop && o.floor) { const a = pos(o.stop), w = Math.max(pos(o.floor) - a, 10); h += `<span class="bx" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></span><span class="wk" style="left:${(a + w).toFixed(1)}%;right:0"></span>`; }
+  else if (sell && o.floor) h += `<span class="tk" style="left:${pos(o.floor).toFixed(1)}%"></span>`;
+  const tip = `Price ${usd(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · stop ${opx(o, "stop")}` : "");
+  return `<span class="gg" role="img" aria-label="${esc(tip)}" title="${esc(tip)}">${h}</span>`;
+};
+const what = o => {
+  if (o.then) return money(o.then);
+  const c = base(o.pair), n = NAMES[c] || c;
+  if (o.side === "BUY") return `Buys if ${n} falls to ${opx(o, "price")}.` + (o.tp ? ` That lot then gets its own sell at ${opx(o, "tp")}, about ${Math.round((o.tp / o.price - 1) * 100)}% higher.` : "");
+  if (o.floor) return `Target ${opx(o, "price")}. Floor ${opx(o, "floor")}` + (o.stop ? `: above it, a profit-locking stop at ${opx(o, "stop")} protects the gain.` : ".");
+  return `Sells for a profit if ${n} rises to ${opx(o, "price")}. If the price gets within 3%, the target moves 5% higher and this level becomes a floor that locks in the gain.`;
+};
 $("oBody").innerHTML = S.orders.length ? S.orders.slice().sort((a, b) => a.side.localeCompare(b.side) || b.price - a.price).map(o => {
-  const c = base(o.pair), mk = S.prices[c], d = mk ? (o.price - mk) / mk * 100 : null;
-  const bw = d === null ? 0 : Math.min(Math.abs(d) / 15 * 100, 100);
-  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(opx(o, "price"))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="${d < 0 ? "neg" : "pos"}">${d === null ? "" : esc(pct(d))}</span><span class="dist"><i style="width:${bw}%;${d < 0 ? "right:0" : "left:0"};background:${o.side === "BUY" ? "var(--teal)" : "var(--pink)"}"></i></span></td><td>${o.then ? esc(money(o.then)) : esc(o.side === "BUY" ? (o.tp ? "Sell at " + opx(o, "tp") : "") : "Take profit")}</td></tr>`;
+  const c = base(o.pair), mk = S.prices[c], away = mk ? Math.abs(o.price - mk) / mk * 100 : null;
+  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(opx(o, "price"))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="num">${away === null ? "" : esc(away.toFixed(1)) + "% away"}</span>${mk ? gauge(o, mk) : ""}</td><td class="wh">${esc(what(o))}</td></tr>`;
 }).join("") : `<tr><td colspan="6" class="note">No orders waiting.</td></tr>`;
 
 /* coins */
