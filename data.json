@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-06T05:11:00Z",
+ "updated": "2026-12-06T06:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3135.22,
+ "total_gbp": 3141.78,
  "cash_gbp": 996.51,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33754.03,
-   "value_gbp": 758.17
+   "price_gbp": 33946.49,
+   "value_gbp": 762.49
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1064.89,
-   "value_gbp": 783.65
+   "price_gbp": 1071.92,
+   "value_gbp": 788.82
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 45.09,
-   "value_gbp": 397.96
+   "price_gbp": 45.34,
+   "value_gbp": 400.17
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 46.92,
-   "value_gbp": 198.93
+   "price_gbp": 45.7,
+   "value_gbp": 193.79
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 33754.03,
-  "ETH": 1064.89,
-  "SOL": 45.09,
-  "HYPE": 46.92,
+  "BTC": 33946.49,
+  "ETH": 1071.92,
+  "SOL": 45.34,
+  "HYPE": 45.7,
   "USDC": 0.7716
  },
  "orders": [
@@ -236,22 +236,26 @@
   {
    "t": "2026-12-06T05:11:00Z",
    "v": 3135.22
+  },
+  {
+   "t": "2026-12-06T06:11:00Z",
+   "v": 3141.78
   }
  ],
  "fx": {
   "usd_per_gbp": 1.29592,
-  "at": "2026-12-06T05:11:00Z",
+  "at": "2026-12-06T06:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T05:11:00Z",
+  "checked_at": "2026-12-06T06:11:00Z",
   "rebalanced_at": "2026-12-05T23:19:00Z",
-  "next_at": "2026-12-06T06:10:00Z",
+  "next_at": "2026-12-06T07:10:00Z",
   "made": [],
   "considered": [
-   "No fills. Prices eased slightly from the overnight bounce.",
-   "Hyperliquid token unlock due today; its second buy at $54.50 stays in place for any dip.",
-   "4h trends still below their 20-period averages, so no buy orders move."
+   "No fills. Bitcoin, Ether and Solana steady; Hyperliquid eased about 2.5% around its token unlock.",
+   "4h trends still below their 20-period averages, so no buy orders move.",
+   "News: no confirmed major negative in the last few hours."
   ]
  },
  "cost": {
