@@ -305,7 +305,7 @@ $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
 $("oBody").innerHTML = S.orders.length ? S.orders.slice().sort((a, b) => a.side.localeCompare(b.side) || b.price - a.price).map(o => {
   const c = base(o.pair), mk = S.prices[c], d = mk ? (o.price - mk) / mk * 100 : null;
   const bw = d === null ? 0 : Math.min(Math.abs(d) / 15 * 100, 100);
-  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(opx(o, "price"))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="${d < 0 ? "neg" : "pos"}">${d === null ? "" : esc(pct(d))}</span><span class="dist"><i style="width:${bw}%;${d < 0 ? "right:0" : "left:0"};background:${o.side === "BUY" ? "var(--teal)" : "var(--pink)"}"></i></span></td><td>${esc(o.side === "BUY" ? (o.tp ? "Sell at " + opx(o, "tp") : "") : "Take profit")}</td></tr>`;
+  return `<tr><td><span class="pill ${o.side === "BUY" ? "buy" : "sell"}">${o.side === "BUY" ? "Buy" : "Sell"}</span><b>${esc(NAMES[c] || c)}</b></td><td class="r">${esc(qty(o.qty))} ${esc(c)}</td><td class="r">${esc(opx(o, "price"))}</td><td class="r">${esc(usd(o.gbp))}</td><td class="r"><span class="${d < 0 ? "neg" : "pos"}">${d === null ? "" : esc(pct(d))}</span><span class="dist"><i style="width:${bw}%;${d < 0 ? "right:0" : "left:0"};background:${o.side === "BUY" ? "var(--teal)" : "var(--pink)"}"></i></span></td><td>${o.then ? esc(money(o.then)) : esc(o.side === "BUY" ? (o.tp ? "Sell at " + opx(o, "tp") : "") : "Take profit")}</td></tr>`;
 }).join("") : `<tr><td colspan="6" class="note">No orders waiting.</td></tr>`;
 
 /* coins */

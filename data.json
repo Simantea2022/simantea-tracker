@@ -66,7 +66,9 @@
    "qty": 0.73589124,
    "price": 1163.05,
    "gbp": 853.74,
-   "tp": null
+   "tp": null,
+   "floor": 1112.48,
+   "then": "Take profit at {\u00a31163.05}. Floor {\u00a31112.48}: once Ether trades above it, this becomes a bracket with a profit-locking stop at {\u00a31112.48}."
   },
   {
    "pair": "SOL-GBP",
