@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T11:11:00Z",
+ "updated": "2026-12-06T12:13:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3197.49,
- "cash_gbp": 996.7,
+ "total_gbp": 3191.23,
+ "cash_gbp": 996.71,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 34892.35,
-   "value_gbp": 783.74
+   "price_gbp": 34821.11,
+   "value_gbp": 782.14
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1092.93,
-   "value_gbp": 804.27
+   "price_gbp": 1085.55,
+   "value_gbp": 798.84
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 46.38,
-   "value_gbp": 409.3
+   "price_gbp": 46.55,
+   "value_gbp": 410.8
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 47.99,
-   "value_gbp": 203.47
+   "price_gbp": 47.81,
+   "value_gbp": 202.73
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7724,
-   "value_gbp": 195.92
+   "price_gbp": 0.77245,
+   "value_gbp": 195.93
   },
   {
    "asset": "GBP",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 34892.345,
-  "ETH": 1092.925,
-  "SOL": 46.38,
-  "HYPE": 47.9892,
+  "BTC": 34821.11,
+  "ETH": 1085.545,
+  "SOL": 46.55,
+  "HYPE": 47.8147,
   "USDC": 0.7724
  },
  "orders": [
@@ -108,13 +108,13 @@
   {
    "pair": "HYPE-USDC",
    "side": "BUY",
-   "qty": 4.62,
-   "price": 42.1,
-   "gbp": 194.5,
-   "tp": 48.65,
+   "qty": 4.32,
+   "price": 44.95,
+   "gbp": 194.18,
+   "tp": 51.95,
    "quote": "USDC",
-   "price_quote": 54.5,
-   "tp_quote": 62.99
+   "price_quote": 58.19,
+   "tp_quote": 67.25
   }
  ],
  "trades": [
@@ -177,7 +177,7 @@
   "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. A take-profit sell waits at {\u00a337035.92}. One buy of {\u00a3275} sits below the market at {\u00a331475.90}, trimmed on 5 Dec to fund the Hyperliquid position; if it fills, that lot gets its own sell at {\u00a334797.04}, about 10% higher after fees.",
   "ETH": "Ether sits alongside Bitcoin as a main holding. 0.7359 ETH was bought at {\u00a31006.30}, with a take-profit sell now at {\u00a31163.05}, about 15% after fees. It was raised from {\u00a31112.48} as Ether came within 3% of it, to let the gain run; once Ether trades above {\u00a31112.48}, a profit-locking stop goes 1.5% lower at {\u00a31095.79}, so small dips do not sell it; a real reversal through the stop sells the lot, locking in about 8%. One more buy of {\u00a3525.75} waits lower at {\u00a3885.54}; a smaller buy at {\u00a3946.05} was cancelled on 5 Dec to fund Hyperliquid. Confirmed major bad news would cancel the buy rather than trigger any selling.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
-  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of about {\u00a3195} waits at $54.50 because a monthly team token unlock is due around 6 December and could push the price down. No stop-loss; capped under 20% of the portfolio."
+  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
  },
  "history": [
   {
@@ -263,24 +263,28 @@
   {
    "t": "2026-12-06T11:11:00Z",
    "v": 3197.49
+  },
+  {
+   "t": "2026-12-06T12:13:00Z",
+   "v": 3191.23
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2947,
-  "at": "2026-12-06T11:11:00Z",
+  "usd_per_gbp": 1.2946,
+  "at": "2026-12-06T12:13:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T11:11:00Z",
-  "rebalanced_at": "2026-12-06T08:44:00Z",
-  "next_at": "2026-12-06T12:10:00Z",
+  "checked_at": "2026-12-06T12:13:00Z",
+  "rebalanced_at": "2026-12-06T12:13:00Z",
+  "next_at": "2026-12-06T13:10:00Z",
   "made": [
-   "No changes. All 7 orders still resting; nothing within 3% of its sell target."
+   "Hyperliquid buy raised from $54.50 to $58.19 (6% below the market) under the uptrend rule: the 4-hour close of $61.75 beat its 20-period average of $61.23 and the 1-hour highs rose for four hours. Size 4.32 HYPE (was 4.62) for the same ~252 USDC (about {\u00a3195}); fee if filled 0.63 USDC."
   ],
   "considered": [
-   "ETH {\u00a31092.93} peaked at {\u00a31098.43} this hour, 1.3% short of its {\u00a31112.48} floor; the bracket (stop 1.5% below the floor at {\u00a31095.79}) waits until ETH trades above the floor.",
-   "Rule 5 not met: HYPE last 4h close $60.47 is below its 20-period average $61.37 (next 4h close at 12:00 UTC); BTC and ETH are far below theirs.",
-   "News: ETF outflow reports are from 1-4 Dec, already priced; no new major negatives."
+   "ETH {\u00a31085.55} is 2.4% below its {\u00a31112.48} floor (this hour's high {\u00a31098.43}); the bracket waits until ETH trades above the floor.",
+   "BTC and ETH buys stay put: both coins remain well below their 4-hour averages.",
+   "News: Hyperliquid team unlock due today (scheduled, not new); ETF outflow reports are from 1-4 Dec. No confirmed major negatives."
   ],
   "last24h": [
    {
@@ -312,8 +316,8 @@
     "text": "Let winners run: Ether came within 3% of its {\u00a31112.48} take-profit, so the sell moved up to {\u00a31163.05} (+15% after fees). {\u00a31112.48} is now a floor: if Ether reaches it and falls back below, the lot is sold to lock the gain."
    },
    {
-    "t": "2026-12-06T11:11:00Z",
-    "text": "No fills, no changes since 08:44 (ETH sell lifted to {\u00a31163.05})."
+    "t": "2026-12-06T12:13:00Z",
+    "text": "Hyperliquid buy raised from $54.50 to $58.19 (4.32 HYPE, about {\u00a3195}) on the uptrend rule; sell for that lot would be $67.25."
    }
   ]
  },
