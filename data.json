@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T08:44:00Z",
+ "updated": "2026-12-06T09:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3150.32,
- "cash_gbp": 996.48,
+ "total_gbp": 3148.85,
+ "cash_gbp": 996.51,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33861.47,
-   "value_gbp": 760.58
+   "price_gbp": 33872.96,
+   "value_gbp": 760.84
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1079.17,
-   "value_gbp": 794.16
+   "price_gbp": 1076.54,
+   "value_gbp": 792.22
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 45.58,
-   "value_gbp": 402.2
+   "price_gbp": 45.51,
+   "value_gbp": 401.58
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 46.44,
-   "value_gbp": 196.9
+   "price_gbp": 46.63,
+   "value_gbp": 197.7
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7715,
-   "value_gbp": 195.7
+   "price_gbp": 0.77165,
+   "value_gbp": 195.73
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 33861.47,
-  "ETH": 1079.17,
-  "SOL": 45.58,
-  "HYPE": 46.44,
-  "USDC": 0.7715
+  "BTC": 33872.96,
+  "ETH": 1076.54,
+  "SOL": 45.505,
+  "HYPE": 46.627,
+  "USDC": 0.7716
  },
  "orders": [
   {
@@ -80,7 +80,7 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.06,
+   "price": 53.07,
    "gbp": 224.34,
    "tp": null,
    "quote": "USDC",
@@ -108,7 +108,7 @@
    "qty": 4.62,
    "price": 42.05,
    "gbp": 194.82,
-   "tp": 48.6,
+   "tp": 48.61,
    "quote": "USDC",
    "price_quote": 54.5,
    "tp_quote": 62.99
@@ -248,22 +248,27 @@
   {
    "t": "2026-12-06T08:11:00Z",
    "v": 3150.32
+  },
+  {
+   "t": "2026-12-06T09:11:00Z",
+   "v": 3148.85
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29609,
-  "at": "2026-12-06T08:11:00Z",
+  "usd_per_gbp": 1.2959,
+  "at": "2026-12-06T09:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T08:11:00Z",
+  "checked_at": "2026-12-06T09:11:00Z",
   "rebalanced_at": "2026-12-06T08:44:00Z",
-  "next_at": "2026-12-06T09:10:00Z",
-  "made": [],
+  "next_at": "2026-12-06T10:10:00Z",
+  "made": [
+   "No changes. All 7 orders still resting; nothing within 3% of its sell target."
+  ],
   "considered": [
-   "No fills. Ether is about 3% below its take-profit; nothing within 2%, so no target lifts.",
-   "4h trends still below their 20-period averages, so no buy orders move.",
-   "News: no confirmed major negative in the last few hours."
+   "ETH {\u00a31076.54} is 3.2% below its {\u00a31112.48} floor; bracket switch waits until ETH trades at or above the floor.",
+   "SOL, HYPE and BTC are 9-12% below their sells; no lift needed."
   ],
   "last24h": [
    {
@@ -293,6 +298,10 @@
    {
     "t": "2026-12-06T08:44:00Z",
     "text": "Let winners run: Ether came within 3% of its {\u00a31112.48} take-profit, so the sell moved up to {\u00a31163.05} (+15% after fees). {\u00a31112.48} is now a floor: if Ether reaches it and falls back below, the lot is sold to lock the gain."
+   },
+   {
+    "t": "2026-12-06T09:11:00Z",
+    "text": "No fills, no changes since 08:44 (ETH sell lifted to {\u00a31163.05})."
    }
   ]
  },
