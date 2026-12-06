@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T12:40:00Z",
+ "updated": "2026-12-06T13:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3252.1,
- "cash_gbp": 996.81,
+ "total_gbp": 3245.39,
+ "cash_gbp": 996.86,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 36067.96,
-   "value_gbp": 810.14
+   "price_gbp": 36031.17,
+   "value_gbp": 809.32
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1113.84,
-   "value_gbp": 819.67
+   "price_gbp": 1106.57,
+   "value_gbp": 814.32
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.54,
-   "value_gbp": 419.54
+   "price_gbp": 47.5,
+   "value_gbp": 419.14
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 48.57,
-   "value_gbp": 205.94
+   "price_gbp": 48.52,
+   "value_gbp": 205.74
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.77285,
-   "value_gbp": 196.03
+   "price_gbp": 0.77305,
+   "value_gbp": 196.08
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36067.955,
-  "ETH": 1113.84,
-  "SOL": 47.54,
-  "HYPE": 48.5698,
-  "USDC": 0.7729
+  "BTC": 36031.17,
+  "ETH": 1106.575,
+  "SOL": 47.495,
+  "HYPE": 48.5243,
+  "USDC": 0.7731
  },
  "orders": [
   {
@@ -86,8 +86,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.15,
-   "gbp": 224.79,
+   "price": 53.16,
+   "gbp": 224.85,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -113,9 +113,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.32,
-   "price": 44.97,
-   "gbp": 194.77,
-   "tp": 51.97,
+   "price": 44.98,
+   "gbp": 194.82,
+   "tp": 51.99,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25,
@@ -276,24 +276,28 @@
   {
    "t": "2026-12-06T12:40:00Z",
    "v": 3252.1
+  },
+  {
+   "t": "2026-12-06T13:11:00Z",
+   "v": 3245.39
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2939,
-  "at": "2026-12-06T12:40:00Z",
+  "usd_per_gbp": 1.2936,
+  "at": "2026-12-06T13:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T12:40:00Z",
+  "checked_at": "2026-12-06T13:11:00Z",
   "rebalanced_at": "2026-12-06T12:40:00Z",
-  "next_at": "2026-12-06T13:10:00Z",
+  "next_at": "2026-12-06T14:10:00Z",
   "made": [
-   "Ether passed its {\u00a31112.48} floor (high {\u00a31118.06}), so its sell became a bracket: take profit {\u00a31163.05}, profit-locking stop {\u00a31095.79}. If the stop fires: 0.73589 ETH x {\u00a31095.79} less 0.5% fee = {\u00a3802.35}, about {\u00a359.97} (8.1%) over the {\u00a3742.38} paid, before slippage.",
-   "Bitcoin came within 2.7% of its {\u00a337035.92} sell, so the sell moved 5% higher to {\u00a338887.72} (net {\u00a3871.30} after fees) and {\u00a337035.92} became its floor."
+   "No changes. All 7 orders still resting."
   ],
   "considered": [
-   "Solana is 6.0% and Hyperliquid 8.9% below their sells: no change.",
-   "Run early at the owner's request after a sharp rise."
+   "Ether {\u00a31106.58} holds above its {\u00a31095.79} bracket stop and is 5.1% below its {\u00a31163.05} take-profit: no lift yet.",
+   "Bitcoin {\u00a336031} peaked at {\u00a336559.75}, short of its {\u00a337035.92} floor; its sell at {\u00a338887.72} is 7.9% away.",
+   "Solana is 6.1% and Hyperliquid 9.6% below their sells. Bitcoin and Ether 4-hour closes remain below their 20-period averages, so their buys stay put."
   ],
   "last24h": [
    {
@@ -335,6 +339,10 @@
    {
     "t": "2026-12-06T12:40:00Z",
     "text": "Bitcoin sell raised from {\u00a337035.92} to {\u00a338887.72}; {\u00a337035.92} is now its floor."
+   },
+   {
+    "t": "2026-12-06T13:11:00Z",
+    "text": "No fills, no changes since 12:40 (Ether bracket and Bitcoin lift)."
    }
   ]
  },
