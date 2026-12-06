@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T02:11:00Z",
+ "updated": "2026-12-06T03:12:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3118.96,
- "cash_gbp": 996.48,
+ "total_gbp": 3153.68,
+ "cash_gbp": 996.46,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33695.69,
-   "value_gbp": 756.86
+   "price_gbp": 34073.62,
+   "value_gbp": 765.35
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1047.32,
-   "value_gbp": 770.71
+   "price_gbp": 1069.45,
+   "value_gbp": 787.0
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 45.41,
-   "value_gbp": 400.79
+   "price_gbp": 45.84,
+   "value_gbp": 404.54
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 45.78,
-   "value_gbp": 194.12
+   "price_gbp": 47.25,
+   "value_gbp": 200.33
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7715,
-   "value_gbp": 195.7
+   "price_gbp": 0.7714,
+   "value_gbp": 195.68
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 33695.69,
-  "ETH": 1047.32,
-  "SOL": 45.41,
-  "HYPE": 45.78,
-  "USDC": 0.7715
+  "BTC": 34073.62,
+  "ETH": 1069.45,
+  "SOL": 45.84,
+  "HYPE": 47.25,
+  "USDC": 0.7714
  },
  "orders": [
   {
@@ -80,7 +80,7 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.06,
+   "price": 53.05,
    "gbp": 224.34,
    "tp": null,
    "quote": "USDC",
@@ -106,9 +106,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.62,
-   "price": 42.05,
+   "price": 42.04,
    "gbp": 194.82,
-   "tp": 48.6,
+   "tp": 48.59,
    "quote": "USDC",
    "price_quote": 54.5,
    "tp_quote": 62.99
@@ -224,22 +224,26 @@
   {
    "t": "2026-12-06T02:11:00Z",
    "v": 3118.96
+  },
+  {
+   "t": "2026-12-06T03:12:00Z",
+   "v": 3153.68
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29609,
-  "at": "2026-12-06T02:11:00Z",
+  "usd_per_gbp": 1.29626,
+  "at": "2026-12-06T03:12:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T02:11:00Z",
+  "checked_at": "2026-12-06T03:12:00Z",
   "rebalanced_at": "2026-12-05T23:19:00Z",
-  "next_at": "2026-12-06T03:10:00Z",
+  "next_at": "2026-12-06T04:10:00Z",
   "made": [],
   "considered": [
-   "No fills. Prices bounced about 2-3% in the last hour; nothing within 2% of a target, so no lifts.",
-   "4h trends still below their 20-period averages, so no rung moves.",
-   "News: no confirmed major negative; search results mostly stale."
+   "No fills. Crypto rebounding overnight (Ether +4%, Hyperliquid +4% in the last 4 hours); Ether is about 4% below its take-profit, so not yet in 'let winners run' range.",
+   "4h trends: Ether still well below its 20-period average; Hyperliquid just below, so no buy orders move yet.",
+   "Bitcoin buy is 7.6% below the price, inside the 8% band, so it stays."
   ]
  },
  "cost": {
