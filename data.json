@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-06T00:11:00Z",
+ "updated": "2026-12-06T01:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3081.49,
- "cash_gbp": 996.43,
+ "total_gbp": 3078.22,
+ "cash_gbp": 996.45,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 33307.19,
-   "value_gbp": 748.13
+   "price_gbp": 33109.64,
+   "value_gbp": 743.7
   },
   {
    "asset": "ETH",
    "qty": 0.73589124,
-   "price_gbp": 1029.88,
-   "value_gbp": 757.88
+   "price_gbp": 1026.07,
+   "value_gbp": 755.08
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 43.75,
-   "value_gbp": 386.09
+   "price_gbp": 44.2,
+   "value_gbp": 390.11
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 45.51,
-   "value_gbp": 192.96
+   "price_gbp": 45.49,
+   "value_gbp": 192.88
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7713,
-   "value_gbp": 195.65
+   "price_gbp": 0.7714,
+   "value_gbp": 195.67
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 33307.19,
-  "ETH": 1029.88,
-  "SOL": 43.75,
-  "HYPE": 45.51,
-  "USDC": 0.7713
+  "BTC": 33109.64,
+  "ETH": 1026.07,
+  "SOL": 44.2,
+  "HYPE": 45.49,
+  "USDC": 0.7714
  },
  "orders": [
   {
@@ -216,17 +216,21 @@
   {
    "t": "2026-12-06T00:11:00Z",
    "v": 3081.49
+  },
+  {
+   "t": "2026-12-06T01:11:00Z",
+   "v": 3078.22
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.29643,
-  "at": "2026-12-06T00:11:00Z",
+  "usd_per_gbp": 1.29634,
+  "at": "2026-12-06T01:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-06T00:11:00Z",
+  "checked_at": "2026-12-06T01:11:00Z",
   "rebalanced_at": "2026-12-05T23:19:00Z",
-  "next_at": "2026-12-06T01:10:00Z",
+  "next_at": "2026-12-06T02:10:00Z",
   "made": [],
   "considered": [
    "No fills. All seven orders still resting; Solana and Hyperliquid targets now +15%.",
