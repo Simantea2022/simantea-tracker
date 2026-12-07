@@ -1,69 +1,57 @@
 {
- "updated": "2026-12-07T11:11:00Z",
+ "updated": "2026-12-07T12:13:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3246.92,
- "cash_gbp": 1262.54,
+ "total_gbp": 3233.54,
+ "cash_gbp": 2076.96,
  "holdings": [
   {
    "asset": "BTC",
-   "qty": 0.02246162,
-   "price_gbp": 36618.48,
-   "value_gbp": 822.51
+   "qty": 0.0,
+   "price_gbp": 36430.79,
+   "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1138.72,
-   "value_gbp": 540.33
+   "price_gbp": 1134.37,
+   "value_gbp": 538.26
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.76,
-   "value_gbp": 421.48
+   "price_gbp": 47.61,
+   "value_gbp": 420.16
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 47.19,
-   "value_gbp": 200.06
+   "price_gbp": 46.74,
+   "value_gbp": 198.16
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.7693,
-   "value_gbp": 195.13
+   "price_gbp": 0.76945,
+   "value_gbp": 195.17
   },
   {
    "asset": "GBP",
-   "qty": 1067.41,
+   "qty": 1881.79,
    "price_gbp": 1,
-   "value_gbp": 1067.41
+   "value_gbp": 1881.79
   }
  ],
  "prices": {
-  "BTC": 36618.48,
-  "ETH": 1138.72,
-  "SOL": 47.76,
-  "HYPE": 47.19,
-  "USDC": 0.7693
+  "BTC": 36430.79,
+  "ETH": 1134.37,
+  "SOL": 47.61,
+  "HYPE": 46.74,
+  "USDC": 0.76945
  },
  "orders": [
-  {
-   "pair": "BTC-GBP",
-   "side": "SELL",
-   "qty": 0.02246162,
-   "price": 38887.72,
-   "gbp": 871.3,
-   "tp": null,
-   "floor": 37035.92,
-   "then": "Bracket: take profit at {\u00a338887.72}, profit-locking stop at {\u00a336480.38}. If Bitcoin gets within 3% of the target, the target steps up to {\u00a340832.11} and the stop to {\u00a338304.40}.",
-   "kind": "bracket",
-   "stop": 36480.38
-  },
   {
    "pair": "SOL-GBP",
    "side": "SELL",
@@ -76,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.9,
-   "gbp": 223.76,
+   "price": 52.92,
+   "gbp": 223.8,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -96,8 +84,8 @@
    "side": "BUY",
    "qty": 4.32,
    "price": 44.77,
-   "gbp": 193.87,
-   "tp": 51.74,
+   "gbp": 193.91,
+   "tp": 51.75,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25,
@@ -131,6 +119,14 @@
    "gbp": 8.34,
    "tp": null,
    "then": "Demo lot: take profit at {\u00a31286.50}, about 15% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+  },
+  {
+   "pair": "BTC-GBP",
+   "side": "BUY",
+   "qty": 0.01523771,
+   "price": 35350.0,
+   "gbp": 540.0,
+   "tp": 39079.9
   }
  ],
  "trades": [
@@ -214,10 +210,19 @@
    "fee": 0.04,
    "net": 7.25,
    "time": "2026-12-06T19:37:40Z"
+  },
+  {
+   "side": "SELL",
+   "pair": "BTC-GBP",
+   "qty": 0.02246162,
+   "price": 36439.1,
+   "fee": 4.09,
+   "net": 814.39,
+   "time": "2026-12-07T11:46:51Z"
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. The take-profit sell was raised on 6 Dec from {\u00a337035.92} to {\u00a338887.72} as Bitcoin came within 3% of it, to let the gain run. Bitcoin traded above the {\u00a337035.92} floor on 7 Dec, so the sell is now a bracket: take profit at {\u00a338887.72}, or a profit-locking stop at {\u00a336480.38}, 1.5% under the floor, which would still sell about 8.6% above cost. One buy of {\u00a3275} sits below the market at {\u00a334165.20}; it was moved up from {\u00a331475.90} at 04:11 on 7 Dec when the uptrend rule triggered. If it fills, that lot gets its own sell at {\u00a337770.10}, about 10% higher after fees.",
+  "BTC": "Bitcoin was sold on 7 Dec: its profit-locking stop filled at 11:46 at {\u00a336439.10}, for a {\u00a363.46} profit (8.45%) on the last 0.0225 BTC, after the target had been raised to {\u00a338887.72} to let the gain run. Two buys now wait below the market: {\u00a3540} at {\u00a335350}, near the overnight low, and {\u00a3275} at {\u00a334165.20}. Each lot that fills gets its own sell about 10% higher after fees ({\u00a339079.91} and {\u00a337770.10}), with the usual let-winners-run steps.",
   "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has its own sell at {\u00a31286.50}, about 15% after fees, with the usual let-winners-run steps.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
   "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
@@ -422,25 +427,30 @@
   {
    "t": "2026-12-07T11:11:00Z",
    "v": 3246.92
+  },
+  {
+   "t": "2026-12-07T12:13:00Z",
+   "v": 3233.54
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2999,
-  "at": "2026-12-07T11:11:00Z",
+  "usd_per_gbp": 1.2996,
+  "at": "2026-12-07T12:13:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T11:11:00Z",
-  "rebalanced_at": "2026-12-07T07:12:00Z",
-  "next_at": "2026-12-07T12:10:00Z",
+  "checked_at": "2026-12-07T12:13:00Z",
+  "rebalanced_at": "2026-12-07T12:13:00Z",
+  "next_at": "2026-12-07T13:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Bitcoin bracket stop filled at 11:46: sold 0.02246162 BTC at an average {\u00a336439.10} (stop {\u00a336480.38}, slipped {\u00a341}), fee {\u00a34.09}, net {\u00a3814.39}. Cost {\u00a3750.93}, so a profit of {\u00a363.46} (8.45%).",
+   "Re-entry: placed a Bitcoin dip-buy of 0.01523771 BTC at {\u00a335350} ({\u00a3540} including fee), about 3% under the market near the overnight low ({\u00a335306}). If it fills, its sell goes at {\u00a339079.91}, about 10% after fees. The existing {\u00a3275} buy at {\u00a334165.20} stays."
   ],
   "considered": [
    "Daily outlook guidance was rejected by the owner today, so normal rules only.",
-   "Bitcoin bracket (take profit {\u00a338887.72}, stop {\u00a336480.38}) holds; Bitcoin {\u00a336618} is 0.4% above the stop (hour low {\u00a336500}). If the stop triggers it sells about 8.6% above cost.",
-   "ETH dip-buy at {\u00a31068} kept where it is at the owner's request (6.2% under ETH). Bitcoin buy moved at 04:11 (no further move before 8 Dec 04:11). HYPE buy: no rule-5 move before 12:12 today.",
-   "Nothing within 3% of a take-profit (SOL 5.5%, ETH 0.468 lot 8.1%, HYPE 12.1% below).",
+   "Re-entry is optional; chose a dip-buy rather than chasing, as Bitcoin slipped from {\u00a337478} to {\u00a336374} this morning. About {\u00a3274} kept free for the next opportunity.",
+   "ETH dip-buy at {\u00a31068} kept at the owner's request (5.9% under ETH). HYPE buy at $58.19 is 4.2% under HYPE, not more than 8%, so no rule-5 move.",
+   "Nothing within 3% of a take-profit (SOL 5.9%, ETH 0.468 lot 8.5%, HYPE 13.2% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -485,17 +495,21 @@
     "text": "Bitcoin passed its {\u00a337035.92} floor: sell switched to a bracket, take profit {\u00a338887.72}, profit-locking stop {\u00a336480.38} (locks about +{\u00a364.38} if hit)."
    },
    {
-    "t": "2026-12-07T11:11:00Z",
-    "text": "No fills, no changes since 07:11 (Bitcoin bracket placed)."
+    "t": "2026-12-07T11:46:51Z",
+    "text": "Bitcoin profit-locking stop filled: 0.02246162 BTC sold at {\u00a336439.10}, net {\u00a3814.39}, profit {\u00a363.46} (8.45%)."
+   },
+   {
+    "t": "2026-12-07T12:13:00Z",
+    "text": "New Bitcoin dip-buy: 0.01523771 BTC at {\u00a335350} ({\u00a3540}); its sell would go at {\u00a339079.91}."
    }
   ]
  },
  "cost": {
   "note": "Cost basis per coin in GBP, fees included, average-cost method. Bitcoin held before the start is valued at 33431.70, the price implied by the 19:18 starting value.",
   "BTC": {
-   "qty": 0.02246162,
-   "basis_gbp": 750.93,
-   "realised_gbp": -8.3
+   "qty": 0.0,
+   "basis_gbp": 0.0,
+   "realised_gbp": 55.16
   },
   "ETH": {
    "qty": 0.4745,
@@ -538,6 +552,20 @@
    "fees_gbp": 5.87,
    "profit_gbp": 56.64,
    "profit_pct": 7.63,
+   "exit": "stop"
+  },
+  {
+   "t": "2026-12-07T11:46:51Z",
+   "coin": "BTC",
+   "qty": 0.02246162,
+   "buy_t": "2026-12-05T19:18:00Z",
+   "buy_price": 33432.0,
+   "sell_price": 36439.1,
+   "cost_gbp": 750.93,
+   "proceeds_gbp": 814.39,
+   "fees_gbp": 4.09,
+   "profit_gbp": 63.46,
+   "profit_pct": 8.45,
    "exit": "stop"
   }
  ]
