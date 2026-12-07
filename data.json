@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-07T07:12:00Z",
+ "updated": "2026-12-07T08:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3269.35,
- "cash_gbp": 1262.61,
+ "total_gbp": 3264.01,
+ "cash_gbp": 1262.45,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 37123.07,
-   "value_gbp": 833.84
+   "price_gbp": 36990.59,
+   "value_gbp": 830.87
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1151.09,
-   "value_gbp": 546.19
+   "price_gbp": 1150.17,
+   "value_gbp": 545.76
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.75,
-   "value_gbp": 421.39
+   "price_gbp": 47.74,
+   "value_gbp": 421.35
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 48.42,
-   "value_gbp": 205.32
+   "price_gbp": 48.01,
+   "value_gbp": 203.58
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.76955,
-   "value_gbp": 195.2
+   "price_gbp": 0.76895,
+   "value_gbp": 195.04
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 37123.07,
-  "ETH": 1151.09,
-  "SOL": 47.75,
-  "HYPE": 48.42,
-  "USDC": 0.76955
+  "BTC": 36990.59,
+  "ETH": 1150.17,
+  "SOL": 47.74,
+  "HYPE": 48.01,
+  "USDC": 0.76895
  },
  "orders": [
   {
@@ -76,8 +76,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.92,
-   "gbp": 223.83,
+   "price": 52.88,
+   "gbp": 223.65,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -95,9 +95,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.32,
-   "price": 44.78,
-   "gbp": 193.93,
-   "tp": 51.75,
+   "price": 44.75,
+   "gbp": 193.78,
+   "tp": 51.71,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25,
@@ -402,24 +402,28 @@
   {
    "t": "2026-12-07T07:12:00Z",
    "v": 3269.35
+  },
+  {
+   "t": "2026-12-07T08:11:00Z",
+   "v": 3264.01
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2995,
-  "at": "2026-12-07T07:12:00Z",
+  "usd_per_gbp": 1.3005,
+  "at": "2026-12-07T08:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T07:12:00Z",
+  "checked_at": "2026-12-07T08:11:00Z",
   "rebalanced_at": "2026-12-07T07:12:00Z",
-  "next_at": "2026-12-07T08:10:00Z",
+  "next_at": "2026-12-07T09:10:00Z",
   "made": [
-   "Bitcoin traded above its {\u00a337035.92} floor (high {\u00a337401}), so its sell became a bracket: take profit at {\u00a338887.72} (net {\u00a3871.30}, +{\u00a3120.37} / 16.0% on the {\u00a3750.93} cost), profit-locking stop at {\u00a336480.38} (1.5% under the floor; if hit, about {\u00a3815.31} net, +{\u00a364.38} / 8.6%, before slippage)."
+   "No fills and no order changes this hour."
   ],
   "considered": [
-   "Bitcoin is at {\u00a337123}, 4.5% under the new target; the next lift comes at {\u00a337721.09} (within 3%).",
-   "Bitcoin buy at {\u00a334165.20} moved at 04:11 under rule 5; no further move before 8 Dec 04:11. ETH dip-buy at {\u00a31068} is 7.2% under ETH (below the 8% trigger). HYPE buy: no rule-5 move before 12:12 today.",
-   "Nothing else within 3% of a take-profit (SOL 5.5%, ETH 0.468 lot 6.9%, HYPE 9.3% below).",
+   "Bitcoin bracket (take profit {\u00a338887.72}, stop {\u00a336480.38}) holds; Bitcoin {\u00a336991} is 4.9% under the target and 1.4% above the stop. Next lift at {\u00a337721.09}.",
+   "Bitcoin buy at {\u00a334165.20} moved at 04:11 under rule 5; no further move before 8 Dec 04:11. ETH dip-buy at {\u00a31068} is 7.1% under ETH (below the 8% trigger). HYPE buy: no rule-5 move before 12:12 today.",
+   "Nothing else within 3% of a take-profit (SOL 5.6%, ETH 0.468 lot 7.0%, HYPE 10.1% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -466,6 +470,10 @@
    {
     "t": "2026-12-07T07:12:00Z",
     "text": "Bitcoin passed its {\u00a337035.92} floor: sell switched to a bracket, take profit {\u00a338887.72}, profit-locking stop {\u00a336480.38} (locks about +{\u00a364.38} if hit)."
+   },
+   {
+    "t": "2026-12-07T08:11:00Z",
+    "text": "No fills, no changes since 07:11 (Bitcoin bracket placed)."
    }
   ]
  },
