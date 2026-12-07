@@ -263,6 +263,8 @@ const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "
 const money = t => String(t).replace(/\{£([\d.,]+)\}/g, (_, n) => usd(+n.replace(/,/g, ""))).replace(/\$([\d,]+\.\d+)/g, (_, n) => "$" + Math.round(+n.replace(/,/g, "")).toLocaleString("en-US"));
 /* order prices: USDC-quoted orders show their own USDC price (1 USDC ≈ $1); others convert from GBP */
 const opx = (o, k) => o.quote === "USDC" && o[k + "_quote"] != null ? "$" + Math.round(+o[k + "_quote"]).toLocaleString("en-US") : usd(o[k]);
+/* about 4 significant figures, no trailing zeros; whole numbers with separators from 1,000 up */
+const sig = v => (+v >= 1000 ? (+v).toLocaleString("en-GB", {maximumFractionDigits: 0}) : (+v).toLocaleString("en-GB", {maximumSignificantDigits: 4}));
 const qty = v => (+v).toLocaleString("en-GB", {maximumFractionDigits: 8});
 const ukT = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 const ukH = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", hour: "2-digit", minute: "2-digit"});
@@ -302,7 +304,7 @@ const tot = hold.reduce((s, h) => s + h.value_gbp, 0) || 1;
   /* hover (or tap on phones): name, value, share and amount for the segment under the pointer */
   { const dt = $("dTip"), dsv = $("donut");
     const show = (el, e) => { const h = hold[+el.dataset.i]; if (!h) return;
-      dt.innerHTML = `<b>${esc(NAMES[h.asset] || h.asset)}</b><br>${esc(usd(h.value_gbp))} · ${esc((h.value_gbp / tot * 100).toFixed(1))}%` + (h.asset === "GBP" ? "" : `<br>${esc(qty(h.qty))} ${esc(h.asset)}`);
+      dt.innerHTML = `<b>${esc(NAMES[h.asset] || h.asset)}</b><br>${esc(usd(h.value_gbp))} · ${esc((h.value_gbp / tot * 100).toFixed(1))}%` + (h.asset === "GBP" ? "" : `<br>${esc(sig(h.qty))} ${esc(h.asset)}`);
       const r = dsv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       dt.style.left = Math.min(Math.max(x - dt.offsetWidth / 2, -20), r.width - dt.offsetWidth + 20) + "px"; dt.style.top = Math.max(y - dt.offsetHeight - 12, -10) + "px"; dt.style.opacity = 1;
       dsv.querySelectorAll("[data-i]").forEach(s => s.style.opacity = s === el ? 1 : .35); };
