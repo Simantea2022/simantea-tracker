@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-07T04:12:00Z",
+ "updated": "2026-12-07T05:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3234.12,
- "cash_gbp": 1262.73,
+ "total_gbp": 3256.81,
+ "cash_gbp": 1262.78,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 36345.94,
-   "value_gbp": 816.39
+   "price_gbp": 36673.49,
+   "value_gbp": 823.75
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1131.97,
-   "value_gbp": 537.12
+   "price_gbp": 1147.07,
+   "value_gbp": 544.28
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.24,
-   "value_gbp": 416.89
+   "price_gbp": 47.7,
+   "value_gbp": 420.95
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 47.4,
-   "value_gbp": 200.99
+   "price_gbp": 48.36,
+   "value_gbp": 205.05
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.77005,
-   "value_gbp": 195.32
+   "price_gbp": 0.77025,
+   "value_gbp": 195.37
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36345.94,
-  "ETH": 1131.97,
-  "SOL": 47.24,
-  "HYPE": 47.4,
-  "USDC": 0.77005
+  "BTC": 36673.49,
+  "ETH": 1147.07,
+  "SOL": 47.7,
+  "HYPE": 48.36,
+  "USDC": 0.77025
  },
  "orders": [
   {
@@ -74,8 +74,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.96,
-   "gbp": 223.97,
+   "price": 52.97,
+   "gbp": 224.03,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -93,9 +93,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.32,
-   "price": 44.81,
-   "gbp": 194.06,
-   "tp": 51.79,
+   "price": 44.82,
+   "gbp": 194.11,
+   "tp": 51.8,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25,
@@ -388,25 +388,28 @@
   {
    "t": "2026-12-07T04:12:00Z",
    "v": 3234.12
+  },
+  {
+   "t": "2026-12-07T05:11:00Z",
+   "v": 3256.81
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2986,
-  "at": "2026-12-07T04:12:00Z",
+  "usd_per_gbp": 1.2983,
+  "at": "2026-12-07T05:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T04:12:00Z",
+  "checked_at": "2026-12-07T05:11:00Z",
   "rebalanced_at": "2026-12-07T04:12:00Z",
-  "next_at": "2026-12-07T05:10:00Z",
+  "next_at": "2026-12-07T06:10:00Z",
   "made": [
-   "Uptrend rule (rule 5): moved the Bitcoin buy of {\u00a3275} from {\u00a331475.90} to {\u00a334165.20}, 6% below the market (0.00802904 BTC; if it fills, its sell goes at {\u00a337770.10}, about 10% after fees)."
+   "No fills and no order changes this hour."
   ],
   "considered": [
-   "Rule 5 test for the Bitcoin buy: last 4h close {\u00a336321} above its 20-period average {\u00a335948}; hourly highs rising ({\u00a335865}, {\u00a336460}, {\u00a336574}); the buy sat 13.4% below the market (more than 8%). All three met, so the buy moved up. No further move on it before 8 Dec 04:11.",
-   "BTC {\u00a336346} is 1.9% under its {\u00a337036} floor; lift and bracket wait until BTC trades at the floor.",
-   "ETH dip-buy at {\u00a31068} is 5.7% under ETH (below the 8% trigger, so it stays). HYPE buy: no rule-5 move allowed before 12:12 today.",
-   "Nothing within 3% of a take-profit (SOL 6.7%, HYPE 11.7%, BTC 7.0%, ETH 0.468 lot 8.7% below).",
+   "BTC {\u00a336673} is 1.0% under its {\u00a337036} floor (hour high {\u00a336710}); lift and bracket wait until BTC trades at the floor.",
+   "Bitcoin buy at {\u00a334165.20} was moved at 04:11 under rule 5; no further move before 8 Dec 04:11. ETH dip-buy at {\u00a31068} is 6.9% under ETH (below the 8% trigger). HYPE buy: no rule-5 move before 12:12 today.",
+   "Nothing within 3% of a take-profit (SOL 5.7%, BTC 5.7%, ETH 0.468 lot 7.3%, HYPE 9.5% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -449,6 +452,10 @@
    {
     "t": "2026-12-07T04:12:00Z",
     "text": "Bitcoin buy of {\u00a3275} moved up from {\u00a331475.90} to {\u00a334165.20} (6% below the market) under the uptrend rule."
+   },
+   {
+    "t": "2026-12-07T05:11:00Z",
+    "text": "No fills, no changes since 04:11 (Bitcoin buy moved up)."
    }
   ]
  },
