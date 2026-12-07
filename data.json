@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-07T14:12:00Z",
+ "updated": "2026-12-07T15:13:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3215.27,
- "cash_gbp": 2077.14,
+ "total_gbp": 3230.31,
+ "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 35935.0,
+   "price_gbp": 36327.46,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1121.79,
-   "value_gbp": 532.29
+   "price_gbp": 1124.88,
+   "value_gbp": 533.76
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 46.98,
-   "value_gbp": 414.6
+   "price_gbp": 47.31,
+   "value_gbp": 417.51
   },
   {
    "asset": "HYPE",
-   "qty": 4.24,
-   "price_gbp": 45.1,
-   "value_gbp": 191.24
+   "qty": 8.56,
+   "price_gbp": 46.26,
+   "value_gbp": 395.99
   },
   {
    "asset": "USDC",
-   "qty": 253.6493,
-   "price_gbp": 0.77015,
-   "value_gbp": 195.35
+   "qty": 1.640048,
+   "price_gbp": 0.77055,
+   "value_gbp": 1.26
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 35935.0,
-  "ETH": 1121.79,
-  "SOL": 46.98,
-  "HYPE": 45.1,
-  "USDC": 0.77015
+  "BTC": 36327.46,
+  "ETH": 1124.88,
+  "SOL": 47.31,
+  "HYPE": 46.26,
+  "USDC": 0.77055
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.96,
-   "gbp": 224.0,
+   "price": 52.99,
+   "gbp": 224.12,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -78,18 +78,6 @@
    "price": 34165.2,
    "gbp": 275.0,
    "tp": 37770.1
-  },
-  {
-   "pair": "HYPE-USDC",
-   "side": "BUY",
-   "qty": 4.32,
-   "price": 44.82,
-   "gbp": 194.08,
-   "tp": 51.79,
-   "quote": "USDC",
-   "price_quote": 58.19,
-   "tp_quote": 67.25,
-   "total_quote": 252.01
   },
   {
    "pair": "ETH-GBP",
@@ -127,6 +115,17 @@
    "price": 35350.0,
    "gbp": 540.0,
    "tp": 39079.9
+  },
+  {
+   "pair": "HYPE-USDC",
+   "side": "SELL",
+   "qty": 4.32,
+   "price": 51.83,
+   "gbp": 223.34,
+   "tp": null,
+   "quote": "USDC",
+   "price_quote": 67.26,
+   "net_quote": 289.84
   }
  ],
  "trades": [
@@ -219,13 +218,22 @@
    "fee": 4.09,
    "net": 814.39,
    "time": "2026-12-07T11:46:51Z"
+  },
+  {
+   "time": "2026-12-07T14:37:30Z",
+   "pair": "HYPE-USDC",
+   "side": "BUY",
+   "qty": 4.32,
+   "price": 44.84,
+   "fee": 0.48,
+   "net": 194.5
   }
  ],
  "strategies": {
   "BTC": "Bitcoin was sold on 7 Dec: its profit-locking stop filled at 11:46 at {\u00a336439.10}, for a {\u00a363.46} profit (8.45%) on the last 0.0225 BTC, after the target had been raised to {\u00a338887.72} to let the gain run. Two buys now wait below the market: {\u00a3540} at {\u00a335350}, near the overnight low, and {\u00a3275} at {\u00a334165.20}. Each lot that fills gets its own sell about 10% higher after fees ({\u00a339079.91} and {\u00a337770.10}), with the usual let-winners-run steps.",
   "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has its own sell at {\u00a31286.50}, about 15% after fees, with the usual let-winners-run steps.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
-  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
+  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second lot of 4.32 HYPE was bought at $58.19 on 7 Dec (about {\u00a3195}, after the buy was raised from $54.50 under the uptrend rule); it has its own sell at $67.26, about 15% after fees. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
  },
  "history": [
   {
@@ -439,25 +447,30 @@
   {
    "t": "2026-12-07T14:12:00Z",
    "v": 3215.27
+  },
+  {
+   "t": "2026-12-07T15:13:00Z",
+   "v": 3230.31
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2984,
-  "at": "2026-12-07T14:12:00Z",
+  "usd_per_gbp": 1.2978,
+  "at": "2026-12-07T15:13:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T14:12:00Z",
-  "rebalanced_at": "2026-12-07T12:13:00Z",
-  "next_at": "2026-12-07T15:10:00Z",
+  "checked_at": "2026-12-07T15:13:00Z",
+  "rebalanced_at": "2026-12-07T15:13:00Z",
+  "next_at": "2026-12-07T16:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "HYPE buy filled at 14:37: 4.32 HYPE at $58.19 (fee 0.63 USDC, total 252.01 USDC, about {\u00a3194.50}).",
+   "Its take-profit sell placed at once: 4.32 HYPE at $67.26 (net about 289.84 USDC, +15.0% after fees), with the usual let-winners-run steps."
   ],
   "considered": [
    "Daily outlook guidance was rejected by the owner today, so normal rules only.",
-   "Prices are falling (Bitcoin {\u00a335935}, HYPE $58.57): the Bitcoin buy at {\u00a335350} is 1.6% below and the HYPE buy at $58.19 is 0.6% below. Falling trend, so buys stay where they are.",
-   "ETH dip-buy at {\u00a31068} kept at the owner's request (4.8% under ETH).",
-   "Nothing within 3% of a take-profit (SOL 7.3%, ETH 0.468 lot 9.7%, HYPE 17.4% below).",
+   "HYPE now 8.56 coins in two lots, about {\u00a3396} or 12% of the portfolio, under the 20% cap. No new HYPE buy for now; prices still soft.",
+   "Bitcoin buys at {\u00a335350} (2.7% below) and {\u00a334165.20} stay. ETH dip-buy at {\u00a31068} kept at the owner's request (5.0% under ETH).",
+   "Nothing within 3% of a take-profit (SOL 6.6%, ETH 0.468 lot 9.4%, HYPE 12.0% and 14.6% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -490,8 +503,12 @@
     "text": "New Bitcoin dip-buy: 0.01523771 BTC at {\u00a335350} ({\u00a3540}); its sell would go at {\u00a339079.91}."
    },
    {
-    "t": "2026-12-07T14:12:00Z",
-    "text": "No fills, no changes since 12:12 (Bitcoin dip-buy placed)."
+    "t": "2026-12-07T14:37:30Z",
+    "text": "HYPE buy filled: 4.32 HYPE at $58.19 (252.01 USDC including fee)."
+   },
+   {
+    "t": "2026-12-07T15:13:00Z",
+    "text": "HYPE take-profit placed: 4.32 HYPE at $67.26 (about 15% after fees)."
    }
   ]
  },
@@ -513,13 +530,13 @@
    "realised_gbp": 0
   },
   "HYPE": {
-   "qty": 4.24,
-   "basis_gbp": 195.2,
+   "qty": 8.56,
+   "basis_gbp": 389.7,
    "realised_gbp": 0
   },
   "USDC": {
-   "qty": 253.6493,
-   "basis_gbp": 195.77,
+   "qty": 1.640048,
+   "basis_gbp": 1.27,
    "realised_gbp": 0
   }
  },
