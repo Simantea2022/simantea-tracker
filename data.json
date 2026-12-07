@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-07T22:11:00Z",
+ "updated": "2026-12-07T23:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3200.72,
+ "total_gbp": 3201.37,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 36737.82,
+   "price_gbp": 36763.7,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1118.66,
-   "value_gbp": 530.8
+   "price_gbp": 1120.14,
+   "value_gbp": 531.51
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 45.69,
-   "value_gbp": 403.21
+   "price_gbp": 45.72,
+   "value_gbp": 403.43
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 44.82,
-   "value_gbp": 383.66
+   "price_gbp": 44.79,
+   "value_gbp": 383.38
   },
   {
    "asset": "USDC",
    "qty": 1.640048,
-   "price_gbp": 0.76985,
+   "price_gbp": 0.76975,
    "value_gbp": 1.26
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36737.82,
-  "ETH": 1118.66,
-  "SOL": 45.69,
-  "HYPE": 44.82,
-  "USDC": 0.76985
+  "BTC": 36763.7,
+  "ETH": 1120.14,
+  "SOL": 45.72,
+  "HYPE": 44.79,
+  "USDC": 0.76975
  },
  "orders": [
   {
@@ -65,7 +65,7 @@
    "side": "SELL",
    "qty": 4.24,
    "price": 52.94,
-   "gbp": 223.92,
+   "gbp": 223.89,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -120,8 +120,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 51.78,
-   "gbp": 223.13,
+   "price": 51.77,
+   "gbp": 223.1,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -479,17 +479,21 @@
   {
    "t": "2026-12-07T22:11:00Z",
    "v": 3200.72
+  },
+  {
+   "t": "2026-12-07T23:11:00Z",
+   "v": 3201.37
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.299,
-  "at": "2026-12-07T22:11:00Z",
+  "usd_per_gbp": 1.2991,
+  "at": "2026-12-07T23:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T22:11:00Z",
+  "checked_at": "2026-12-07T23:11:00Z",
   "rebalanced_at": "2026-12-07T15:13:00Z",
-  "next_at": "2026-12-07T23:10:00Z",
+  "next_at": "2026-12-08T00:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
@@ -525,7 +529,7 @@
     "text": "HYPE take-profit placed: 4.32 HYPE at $67.26 (about 15% after fees)."
    },
    {
-    "t": "2026-12-07T22:11:00Z",
+    "t": "2026-12-07T23:11:00Z",
     "text": "No fills, no changes since 15:12 (HYPE take-profit placed)."
    }
   ]
