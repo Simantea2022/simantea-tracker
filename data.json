@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-07T06:11:00Z",
+ "updated": "2026-12-07T07:12:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3258.47,
- "cash_gbp": 1262.73,
+ "total_gbp": 3269.35,
+ "cash_gbp": 1262.61,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246162,
-   "price_gbp": 36946.49,
-   "value_gbp": 829.88
+   "price_gbp": 37123.07,
+   "value_gbp": 833.84
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1145.96,
-   "value_gbp": 543.76
+   "price_gbp": 1151.09,
+   "value_gbp": 546.19
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.45,
-   "value_gbp": 418.79
+   "price_gbp": 47.75,
+   "value_gbp": 421.39
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 47.95,
-   "value_gbp": 203.31
+   "price_gbp": 48.42,
+   "value_gbp": 205.32
   },
   {
    "asset": "USDC",
    "qty": 253.6493,
-   "price_gbp": 0.77005,
-   "value_gbp": 195.32
+   "price_gbp": 0.76955,
+   "value_gbp": 195.2
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36946.49,
-  "ETH": 1145.96,
-  "SOL": 47.45,
-  "HYPE": 47.95,
-  "USDC": 0.77005
+  "BTC": 37123.07,
+  "ETH": 1151.09,
+  "SOL": 47.75,
+  "HYPE": 48.42,
+  "USDC": 0.76955
  },
  "orders": [
   {
@@ -60,7 +60,9 @@
    "gbp": 871.3,
    "tp": null,
    "floor": 37035.92,
-   "then": "Take profit at {\u00a338887.72}, raised from {\u00a337035.92} as Bitcoin came within 3%. Floor {\u00a337035.92}: once Bitcoin trades above it, this becomes a bracket with a profit-locking stop at {\u00a336480.38}."
+   "then": "Bracket: take profit at {\u00a338887.72}, profit-locking stop at {\u00a336480.38}. If Bitcoin gets within 3% of the target, the target steps up to {\u00a340832.11} and the stop to {\u00a338304.40}.",
+   "kind": "bracket",
+   "stop": 36480.38
   },
   {
    "pair": "SOL-GBP",
@@ -74,8 +76,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.96,
-   "gbp": 223.97,
+   "price": 52.92,
+   "gbp": 223.83,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -93,9 +95,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.32,
-   "price": 44.81,
-   "gbp": 194.06,
-   "tp": 51.79,
+   "price": 44.78,
+   "gbp": 193.93,
+   "tp": 51.75,
    "quote": "USDC",
    "price_quote": 58.19,
    "tp_quote": 67.25,
@@ -215,7 +217,7 @@
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. The take-profit sell was raised on 6 Dec from {\u00a337035.92} to {\u00a338887.72} as Bitcoin came within 3% of it, to let the gain run; {\u00a337035.92} is now a floor, and once Bitcoin trades above it the sell becomes a bracket with a profit-locking stop at {\u00a336480.38}, 1.5% lower. One buy of {\u00a3275} sits below the market at {\u00a334165.20}; it was moved up from {\u00a331475.90} at 04:11 on 7 Dec when the uptrend rule triggered. If it fills, that lot gets its own sell at {\u00a337770.10}, about 10% higher after fees.",
+  "BTC": "Bitcoin is a smaller holding: 0.0225 BTC, after sales at {\u00a333485} and {\u00a333145} to fund cash and Ether. The take-profit sell was raised on 6 Dec from {\u00a337035.92} to {\u00a338887.72} as Bitcoin came within 3% of it, to let the gain run. Bitcoin traded above the {\u00a337035.92} floor on 7 Dec, so the sell is now a bracket: take profit at {\u00a338887.72}, or a profit-locking stop at {\u00a336480.38}, 1.5% under the floor, which would still sell about 8.6% above cost. One buy of {\u00a3275} sits below the market at {\u00a334165.20}; it was moved up from {\u00a331475.90} at 04:11 on 7 Dec when the uptrend rule triggered. If it fills, that lot gets its own sell at {\u00a337770.10}, about 10% higher after fees.",
   "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has its own sell at {\u00a31286.50}, about 15% after fees, with the usual let-winners-run steps.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio.",
   "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second buy of 4.32 HYPE (about {\u00a3195}) waits at $58.19, 6% below the market; it was raised from $54.50 on 6 Dec when the uptrend rule triggered, and would get its own sell at $67.25. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
@@ -396,24 +398,28 @@
   {
    "t": "2026-12-07T06:11:00Z",
    "v": 3258.47
+  },
+  {
+   "t": "2026-12-07T07:12:00Z",
+   "v": 3269.35
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2986,
-  "at": "2026-12-07T06:11:00Z",
+  "usd_per_gbp": 1.2995,
+  "at": "2026-12-07T07:12:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T06:11:00Z",
-  "rebalanced_at": "2026-12-07T04:12:00Z",
-  "next_at": "2026-12-07T07:10:00Z",
+  "checked_at": "2026-12-07T07:12:00Z",
+  "rebalanced_at": "2026-12-07T07:12:00Z",
+  "next_at": "2026-12-07T08:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Bitcoin traded above its {\u00a337035.92} floor (high {\u00a337401}), so its sell became a bracket: take profit at {\u00a338887.72} (net {\u00a3871.30}, +{\u00a3120.37} / 16.0% on the {\u00a3750.93} cost), profit-locking stop at {\u00a336480.38} (1.5% under the floor; if hit, about {\u00a3815.31} net, +{\u00a364.38} / 8.6%, before slippage)."
   ],
   "considered": [
-   "BTC {\u00a336673} is 0.2% under its {\u00a337036} floor (hour high {\u00a336951}); lift and bracket wait until BTC trades at the floor.",
-   "Bitcoin buy at {\u00a334165.20} was moved at 04:11 under rule 5; no further move before 8 Dec 04:11. ETH dip-buy at {\u00a31068} is 6.8% under ETH (below the 8% trigger). HYPE buy: no rule-5 move before 12:12 today.",
-   "Nothing within 3% of a take-profit (BTC 5.0%, SOL 6.2%, ETH 0.468 lot 7.4%, HYPE 10.4% below).",
+   "Bitcoin is at {\u00a337123}, 4.5% under the new target; the next lift comes at {\u00a337721.09} (within 3%).",
+   "Bitcoin buy at {\u00a334165.20} moved at 04:11 under rule 5; no further move before 8 Dec 04:11. ETH dip-buy at {\u00a31068} is 7.2% under ETH (below the 8% trigger). HYPE buy: no rule-5 move before 12:12 today.",
+   "Nothing else within 3% of a take-profit (SOL 5.5%, ETH 0.468 lot 6.9%, HYPE 9.3% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -458,8 +464,8 @@
     "text": "Bitcoin buy of {\u00a3275} moved up from {\u00a331475.90} to {\u00a334165.20} (6% below the market) under the uptrend rule."
    },
    {
-    "t": "2026-12-07T06:11:00Z",
-    "text": "No fills, no changes since 04:11 (Bitcoin buy moved up)."
+    "t": "2026-12-07T07:12:00Z",
+    "text": "Bitcoin passed its {\u00a337035.92} floor: sell switched to a bracket, take profit {\u00a338887.72}, profit-locking stop {\u00a336480.38} (locks about +{\u00a364.38} if hit)."
    }
   ]
  },
