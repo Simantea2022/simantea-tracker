@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-07T15:13:00Z",
+ "updated": "2026-12-07T16:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3230.31,
+ "total_gbp": 3228.99,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 36327.46,
+   "price_gbp": 36865.46,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1124.88,
-   "value_gbp": 533.76
+   "price_gbp": 1136.05,
+   "value_gbp": 539.06
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.31,
-   "value_gbp": 417.51
+   "price_gbp": 47.02,
+   "value_gbp": 415.0
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 46.26,
-   "value_gbp": 395.99
+   "price_gbp": 45.78,
+   "value_gbp": 391.88
   },
   {
    "asset": "USDC",
    "qty": 1.640048,
-   "price_gbp": 0.77055,
+   "price_gbp": 0.76955,
    "value_gbp": 1.26
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36327.46,
-  "ETH": 1124.88,
-  "SOL": 47.31,
-  "HYPE": 46.26,
-  "USDC": 0.77055
+  "BTC": 36865.46,
+  "ETH": 1136.05,
+  "SOL": 47.02,
+  "HYPE": 45.78,
+  "USDC": 0.76955
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.99,
-   "gbp": 224.12,
+   "price": 52.92,
+   "gbp": 223.83,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -120,8 +120,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 51.83,
-   "gbp": 223.34,
+   "price": 51.76,
+   "gbp": 223.05,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -451,26 +451,28 @@
   {
    "t": "2026-12-07T15:13:00Z",
    "v": 3230.31
+  },
+  {
+   "t": "2026-12-07T16:11:00Z",
+   "v": 3228.99
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2978,
-  "at": "2026-12-07T15:13:00Z",
+  "usd_per_gbp": 1.2995,
+  "at": "2026-12-07T16:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T15:13:00Z",
+  "checked_at": "2026-12-07T16:11:00Z",
   "rebalanced_at": "2026-12-07T15:13:00Z",
-  "next_at": "2026-12-07T16:10:00Z",
+  "next_at": "2026-12-07T17:10:00Z",
   "made": [
-   "HYPE buy filled at 14:37: 4.32 HYPE at $58.19 (fee 0.63 USDC, total 252.01 USDC, about {\u00a3194.50}).",
-   "Its take-profit sell placed at once: 4.32 HYPE at $67.26 (net about 289.84 USDC, +15.0% after fees), with the usual let-winners-run steps."
+   "No fills and no order changes this hour."
   ],
   "considered": [
    "Daily outlook guidance was rejected by the owner today, so normal rules only.",
-   "HYPE now 8.56 coins in two lots, about {\u00a3396} or 12% of the portfolio, under the 20% cap. No new HYPE buy for now; prices still soft.",
-   "Bitcoin buys at {\u00a335350} (2.7% below) and {\u00a334165.20} stay. ETH dip-buy at {\u00a31068} kept at the owner's request (5.0% under ETH).",
-   "Nothing within 3% of a take-profit (SOL 6.6%, ETH 0.468 lot 9.4%, HYPE 12.0% and 14.6% below).",
+   "Bitcoin {\u00a336865} bounced; its buys at {\u00a335350} (4.1% below) and {\u00a334165.20} stay. ETH dip-buy at {\u00a31068} kept at the owner's request (6.0% under ETH).",
+   "Nothing within 3% of a take-profit (SOL 6.8%, ETH 0.468 lot 8.4%, HYPE 13.0% and 15.6% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -509,6 +511,10 @@
    {
     "t": "2026-12-07T15:13:00Z",
     "text": "HYPE take-profit placed: 4.32 HYPE at $67.26 (about 15% after fees)."
+   },
+   {
+    "t": "2026-12-07T16:11:00Z",
+    "text": "No fills, no changes since 15:12 (HYPE take-profit placed)."
    }
   ]
  },
