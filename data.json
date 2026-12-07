@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-07T21:11:00Z",
+ "updated": "2026-12-07T22:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3201.82,
+ "total_gbp": 3200.72,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 36711.75,
+   "price_gbp": 36737.82,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1121.08,
-   "value_gbp": 531.95
+   "price_gbp": 1118.66,
+   "value_gbp": 530.8
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 45.91,
-   "value_gbp": 405.2
+   "price_gbp": 45.69,
+   "value_gbp": 403.21
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 44.58,
-   "value_gbp": 381.62
+   "price_gbp": 44.82,
+   "value_gbp": 383.66
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 36711.75,
-  "ETH": 1121.08,
-  "SOL": 45.91,
-  "HYPE": 44.58,
+  "BTC": 36737.82,
+  "ETH": 1118.66,
+  "SOL": 45.69,
+  "HYPE": 44.82,
   "USDC": 0.76985
  },
  "orders": [
@@ -475,24 +475,28 @@
   {
    "t": "2026-12-07T21:11:00Z",
    "v": 3201.82
+  },
+  {
+   "t": "2026-12-07T22:11:00Z",
+   "v": 3200.72
   }
  ],
  "fx": {
   "usd_per_gbp": 1.299,
-  "at": "2026-12-07T21:11:00Z",
+  "at": "2026-12-07T22:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-07T21:11:00Z",
+  "checked_at": "2026-12-07T22:11:00Z",
   "rebalanced_at": "2026-12-07T15:13:00Z",
-  "next_at": "2026-12-07T22:10:00Z",
+  "next_at": "2026-12-07T23:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "Daily outlook guidance was rejected by the owner today, so normal rules only.",
-   "Bitcoin {\u00a336712}; its buys at {\u00a335350} (3.7% below) and {\u00a334165.20} stay. ETH dip-buy at {\u00a31068} kept at the owner's request (4.7% under ETH).",
-   "Nothing within 3% of a take-profit (SOL 9.8%, ETH 0.468 lot 9.8%, HYPE 16.1% and 18.8% below).",
+   "Bitcoin {\u00a336738}; its buys at {\u00a335350} (3.8% below) and {\u00a334165.20} stay. ETH dip-buy at {\u00a31068} kept at the owner's request (4.5% under ETH).",
+   "Nothing within 3% of a take-profit (SOL 10.3%, ETH 0.468 lot 10.0%, HYPE 15.5% and 18.2% below).",
    "News: no confirmed major negative news in the last few hours."
   ],
   "last24h": [
@@ -521,7 +525,7 @@
     "text": "HYPE take-profit placed: 4.32 HYPE at $67.26 (about 15% after fees)."
    },
    {
-    "t": "2026-12-07T21:11:00Z",
+    "t": "2026-12-07T22:11:00Z",
     "text": "No fills, no changes since 15:12 (HYPE take-profit placed)."
    }
   ]
