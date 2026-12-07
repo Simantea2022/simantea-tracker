@@ -57,6 +57,9 @@ h3{font-size:19px;color:var(--sub)}
 /* allocation */
 .alloc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
 .donut{width:200px;height:200px}
+.dw{position:relative;width:200px;height:200px}
+#dTip{z-index:5;line-height:1.35}
+.donut [data-i]{cursor:pointer;transition:opacity .12s}
 .legend{display:grid;gap:10px}
 .lg{line-height:1.2;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:16px}
 .lg i{width:14px;height:14px;border-radius:4px}
@@ -161,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="card">
   <div class="hd"><h2>Where the money is</h2><span class="note" id="allocNote"></span></div>
   <div class="alloc">
-   <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Portfolio split by asset"></svg>
+   <div class="dw"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Portfolio split by asset"></svg><div class="tip" id="dTip"></div></div>
    <div class="legend" id="legend"></div>
   </div>
   <div class="cashrow">
@@ -288,13 +291,25 @@ const tot = hold.reduce((s, h) => s + h.value_gbp, 0) || 1;
   const r = 84, w = 26, cx = 100, cy = 100;
   hold.forEach(h => {
     const f = h.value_gbp / tot, a1 = a0 + f * 2 * Math.PI - (f < 1 ? 0.02 : 0);
-    if (f >= 0.999) out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col(h.asset)}" stroke-width="${w}"/>`;
-    else { const L = f > 0.5 ? 1 : 0; out += `<path d="M${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)}A${r},${r} 0 ${L} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)}" fill="none" stroke="${col(h.asset)}" stroke-width="${w}"/>`; }
+    const di = hold.indexOf(h);
+    if (f >= 0.999) out += `<circle data-i="${di}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col(h.asset)}" stroke-width="${w}"/>`;
+    else { const L = f > 0.5 ? 1 : 0; out += `<path data-i="${di}" d="M${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)}A${r},${r} 0 ${L} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)}" fill="none" stroke="${col(h.asset)}" stroke-width="${w}"/>`; }
     a0 += f * 2 * Math.PI;
   });
   const cr = (S.total_gbp - S.cash_gbp) / S.total_gbp * 100;
   out += `<text x="100" y="96" text-anchor="middle" font-size="30" font-weight="600" fill="currentColor">${esc(cr.toFixed(0))}%</text><text x="100" y="120" text-anchor="middle" font-size="15" fill="currentColor" opacity=".7">in crypto</text>`;
   $("donut").innerHTML = out;
+  /* hover (or tap on phones): name, value, share and amount for the segment under the pointer */
+  { const dt = $("dTip"), dsv = $("donut");
+    const show = (el, e) => { const h = hold[+el.dataset.i]; if (!h) return;
+      dt.innerHTML = `<b>${esc(NAMES[h.asset] || h.asset)}</b><br>${esc(usd(h.value_gbp))} · ${esc((h.value_gbp / tot * 100).toFixed(1))}%` + (h.asset === "GBP" ? "" : `<br>${esc(qty(h.qty))} ${esc(h.asset)}`);
+      const r = dsv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      dt.style.left = Math.min(Math.max(x - dt.offsetWidth / 2, -20), r.width - dt.offsetWidth + 20) + "px"; dt.style.top = Math.max(y - dt.offsetHeight - 12, -10) + "px"; dt.style.opacity = 1;
+      dsv.querySelectorAll("[data-i]").forEach(s => s.style.opacity = s === el ? 1 : .35); };
+    const hide = () => { dt.style.opacity = 0; dsv.querySelectorAll("[data-i]").forEach(s => s.style.opacity = 1); };
+    dsv.querySelectorAll("[data-i]").forEach(el => { el.onpointermove = e => show(el, e); el.onpointerdown = e => show(el, e); el.onpointerleave = e => { if (e.pointerType === "mouse") hide(); }; });
+    dsv.onpointerleave = e => { if (e.pointerType === "mouse") hide(); };
+    if (!window._dTipDoc) { window._dTipDoc = 1; document.addEventListener("pointerdown", e => { if (!e.target.closest || !e.target.closest("#donut [data-i]")) { const t = $("dTip"); t.style.opacity = 0; $("donut").querySelectorAll("[data-i]").forEach(s => s.style.opacity = 1); } }); } }
   $("legend").innerHTML = hold.map(h => `<div class="lg"><i style="background:${col(h.asset)}"></i><span>${esc(NAMES[h.asset] || h.asset)}${h.asset === "GBP" ? `<br><span class="note">Held as pounds</span>` : `<br><span class="note">${esc(qty(h.qty))} ${esc(h.asset)}</span>`}</span><span class="v num">${esc(usd(h.value_gbp))}</span><span class="p num">${esc((h.value_gbp / tot * 100).toFixed(1))}%</span></div>`).join("");
   $("allocNote").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
   const res = S.orders.filter(o => o.side === "BUY").sort((a, b) => base(a.pair).localeCompare(base(b.pair)) || b.price - a.price);
