@@ -424,13 +424,22 @@ const draw = () => {
 /* profit and loss by coin: price change and fees as separate segments, net marked */
 const plSvg = $("plChart"), plTip = $("plTip");
 const plData = () => {
+  /* open positions show only their unrealised gain (value now − cost of what is still held);
+     everything already banked by selling goes in one "Completed trades" bar, so the bars add up to the headline */
   const C = S.cost || {}, t0 = +new Date(S.baseline.at), rows = [];
-  S.holdings.filter(h => h.asset !== "GBP" && C[h.asset] && +C[h.asset].qty > 0).forEach(h => {
-    const c = C[h.asset], net = h.value_gbp - c.basis_gbp * (h.qty / c.qty) + (+c.realised_gbp || 0);
-    const fee = S.trades.filter(t => base(t.pair) === h.asset && +new Date(t.time) >= t0).reduce((a, t) => a + (+t.fee || 0), 0);
+  const feesOf = k => S.trades.filter(t => base(t.pair) === k && +new Date(t.time) >= t0).reduce((a, t) => a + (+t.fee || 0), 0);
+  const closedFees = k => (S.closed || []).filter(c => c.coin === k).reduce((a, c) => a + (+c.fees_gbp || 0), 0);
+  let openFees = 0;
+  S.holdings.filter(h => h.asset !== "GBP" && C[h.asset] && +C[h.asset].qty > 0 && +h.qty > 0).forEach(h => {
+    const c = C[h.asset], net = h.value_gbp - c.basis_gbp * (h.qty / c.qty), fee = Math.max(feesOf(h.asset) - closedFees(h.asset), 0);
+    openFees += fee;
     rows.push({k: h.asset, name: NAMES[h.asset] || h.asset, net, fee: -fee, price: net + fee});
   });
-  if (rows.length > 1) rows.push({k: "ALL", name: "All coins", net: rows.reduce((a, r) => a + r.net, 0), fee: rows.reduce((a, r) => a + r.fee, 0), price: rows.reduce((a, r) => a + r.price, 0)});
+  const coinsK = Object.keys(C).filter(k => k !== "note");
+  const realised = coinsK.reduce((a, k) => a + (+C[k].realised_gbp || 0), 0);
+  const allFees = coinsK.reduce((a, k) => a + feesOf(k), 0), cFee = Math.max(allFees - openFees, 0);
+  if ((S.closed || []).length || Math.abs(realised) >= 0.005) rows.push({k: "DONE", name: "Completed trades", ax: "Completed", net: realised, fee: -cFee, price: realised + cFee});
+  if (rows.length > 1) rows.push({k: "ALL", name: "Whole portfolio", ax: "Portfolio", net: rows.reduce((a, r) => a + r.net, 0), fee: rows.reduce((a, r) => a + r.fee, 0), price: rows.reduce((a, r) => a + r.price, 0)});
   return rows;
 };
 const drawPL = () => {
@@ -441,7 +450,7 @@ const drawPL = () => {
   let hi = Math.max(...up, ...rows.map(r => r.net), 0), lo = Math.min(...dn, ...rows.map(r => r.net), 0);
   const span = (hi - lo) || 1; hi += span * 0.18; lo -= span * 0.18;
   /* coin names turn vertical when they would not fit side by side (phones) */
-  const slot0 = (W - 30) / rows.length, maxL = Math.max(...rows.map(r => r.name.length)), rot = rows.some(r => r.name.length * 6.4 > slot0 - 8);
+  const slot0 = (W - 30) / rows.length, maxL = Math.max(...rows.map(r => (r.ax || r.name).length)), rot = rows.some(r => (r.ax || r.name).length * 6.4 > slot0 - 8);
   const fh = rot ? "340px" : ""; if (plSvg.parentElement.style.height !== fh) { plSvg.parentElement.style.height = fh; return; }
   const m = {l: 8, r: 8, t: 8, b: rot ? maxL * 7.2 + 16 : 26}, ph = H - m.t - m.b;
   const y = v => m.t + (hi - v) / (hi - lo) * ph, y0 = y(0);
@@ -460,8 +469,8 @@ const drawPL = () => {
     const nx = i + 1 < n ? cx(i + 1) - bw / 2 - 6 : Infinity, lw = lab.length * lf * 0.55;
     const clash = x + bw / 2 + 10 + lw > nx && Math.abs(y(rows[i + 1].net) - yn) < 16;
     out += `<text x="${(x + bw / 2 + 10).toFixed(1)}" y="${(clash ? yn - 6 : yn + 5).toFixed(1)}" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
-    out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`
-               : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.name)}</text>`;
+    out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`
+               : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
   });
   plSvg.innerHTML = out;
@@ -473,11 +482,16 @@ const drawPL = () => {
   });
   const all = rows[rows.length - 1];
   /* Sea-of-Green banner: every coin (not USDC cash) in profit */
-  const coins = rows.filter(r => r.k !== "ALL" && r.k !== "USDC"), green = coins.length > 0 && coins.every(r => r.net > 0);
+  const coins = rows.filter(r => r.k !== "ALL" && r.k !== "DONE" && r.k !== "USDC"), green = coins.length > 0 && coins.every(r => r.net > 0);
   $("sog").classList.toggle("on", green);
   if (green && !$("sogT").textContent) $("sogT").textContent = ("Sea-of-Green: every coin is up \u00a0\u2022\u00a0 ").repeat(8);
   $("plUpd").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
-  $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Price change is value now against cost, including gains or losses already taken on sales; fees are those paid on trades since the start. Net together ${susd(all.net)}, the same as the headline. Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`;
+  { const head = S.total_gbp - S.baseline.gbp, diff = all.net - head, done = rows.find(r => r.k === "DONE");
+    const cl = (S.closed || []).reduce((a, c) => a + (+c.profit_gbp || 0), 0), other = done ? done.net - cl : 0;
+    $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Each coin bar is the gain or loss on what is still held (value now against its cost, fees included). "Completed trades" is everything already banked by selling` +
+      (done ? `: ${susd(cl)} from ${(S.closed || []).length} completed trade${(S.closed || []).length === 1 ? "" : "s"}` + (Math.abs(other) >= 0.005 ? ` and ${susd(other)} from selling Bitcoin held before the start below its starting value` : "") : "") +
+      `. Together ${susd(all.net)}` + (Math.abs(diff) < 0.05 ? `, the same as the headline${Math.abs(diff) >= 0.005 ? " (to within a penny of rounding in the hourly figures)" : ""}.` : `; the headline is ${susd(head)}, a gap of ${susd(diff, 2)} not yet explained.`) +
+      ` Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`; }
 };
 new ResizeObserver(drawPL).observe(plSvg);
 
