@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-09T14:11:00Z",
+ "updated": "2026-12-09T15:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3257.75,
+ "total_gbp": 3281.97,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 38032.88,
+   "price_gbp": 38724.99,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1132.25,
-   "value_gbp": 537.25
+   "price_gbp": 1169.89,
+   "value_gbp": 555.12
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.56,
-   "value_gbp": 419.72
+   "price_gbp": 48.08,
+   "value_gbp": 424.31
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 48.8,
-   "value_gbp": 417.73
+   "price_gbp": 49.01,
+   "value_gbp": 419.49
   },
   {
    "asset": "USDC",
    "qty": 1.640048,
-   "price_gbp": 0.76615,
+   "price_gbp": 0.76595,
    "value_gbp": 1.26
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 38032.88,
-  "ETH": 1132.25,
-  "SOL": 47.56,
-  "HYPE": 48.8,
-  "USDC": 0.76615
+  "BTC": 38724.99,
+  "ETH": 1169.89,
+  "SOL": 48.08,
+  "HYPE": 49.01,
+  "USDC": 0.76595
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.69,
-   "gbp": 222.84,
+   "price": 52.67,
+   "gbp": 222.78,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -74,10 +74,10 @@
   {
    "pair": "BTC-GBP",
    "side": "BUY",
-   "qty": 0.00802904,
-   "price": 34165.2,
+   "qty": 0.00780004,
+   "price": 35168.27,
    "gbp": 275.0,
-   "tp": 37770.1
+   "tp": 38879.01
   },
   {
    "pair": "ETH-GBP",
@@ -111,17 +111,17 @@
   {
    "pair": "BTC-GBP",
    "side": "BUY",
-   "qty": 0.01523771,
-   "price": 35350.0,
+   "qty": 0.01480311,
+   "price": 36387.85,
    "gbp": 540.0,
-   "tp": 39079.9
+   "tp": 40227.27
   },
   {
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 51.53,
-   "gbp": 222.06,
+   "price": 51.52,
+   "gbp": 222.0,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -239,7 +239,7 @@
   }
  ],
  "strategies": {
-  "BTC": "Bitcoin was sold on 7 Dec: its profit-locking stop filled at 11:46 at {\u00a336439.10}, for a {\u00a363.46} profit (8.45%) on the last 0.0225 BTC, after the target had been raised to {\u00a338887.72} to let the gain run. Two buys now wait below the market: {\u00a3540} at {\u00a335350}, near the overnight low, and {\u00a3275} at {\u00a334165.20}. Each lot that fills gets its own sell about 10% higher after fees ({\u00a339079.91} and {\u00a337770.10}), with the usual let-winners-run steps.",
+  "BTC": "Bitcoin was sold on 7 Dec: its profit-locking stop filled at 11:46 at {\u00a336439.10}, for a {\u00a363.46} profit (8.45%) on the last 0.0225 BTC, after the target had been raised to {\u00a338887.72} to let the gain run. Two buys now wait below the market, lifted on 9 Dec as the trend turned up: {\u00a3540} at {\u00a336387.85} and {\u00a3275} at {\u00a335168.27}. Each lot that fills gets its own sell about 10% higher after fees ({\u00a340227.27} and {\u00a338879.01}), with the usual let-winners-run steps.",
   "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH waits at {\u00a31068}. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has its own sell at {\u00a31286.50}, about 15% after fees, with the usual let-winners-run steps.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees (raised from 10% on 5 Dec because Solana swings more than Bitcoin or Ether). Solana usually moves more than Bitcoin in both directions: it fell about 36% in the past month and could fall further, with no stop-loss. It is capped at under 20% of the portfolio. A dip-buy of 6.124 SOL waits at {\u00a344.70} (approved by the owner on 8 Dec at {\u00a343.02}, lifted under rule 5 on 9 Dec as the trend turned up); if it fills, that lot gets a sell at {\u00a351.66}, about 15% after fees.",
   "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second lot of 4.32 HYPE was bought at $58.19 on 7 Dec (about {\u00a3195}, after the buy was raised from $54.50 under the uptrend rule); it has its own sell at $67.26, about 15% after fees. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio."
@@ -648,26 +648,30 @@
   {
    "t": "2026-12-09T14:11:00Z",
    "v": 3257.75
+  },
+  {
+   "t": "2026-12-09T15:11:00Z",
+   "v": 3281.97
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.3052,
-  "at": "2026-12-09T14:11:00Z",
+  "usd_per_gbp": 1.3056,
+  "at": "2026-12-09T15:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-09T14:11:00Z",
-  "rebalanced_at": "2026-12-09T14:11:00Z",
-  "next_at": "2026-12-09T15:10:00Z",
+  "checked_at": "2026-12-09T15:11:00Z",
+  "rebalanced_at": "2026-12-09T15:11:00Z",
+  "next_at": "2026-12-09T16:10:00Z",
   "made": [
-   "Lifted the Solana dip-buy under rule 5 (trend turned up): cancelled 6.364 SOL at {\u00a343.02}, which was 9.5% below the market, and placed 6.124 SOL at {\u00a344.70}, 6% below the {\u00a347.55} bid. Cost {\u00a3274.43} including a {\u00a30.68} fee; take-profit {\u00a351.66} (+15% net) if it fills."
+   "Lifted both Bitcoin buys under rule 5 (trend turned up): the top buy was 8.7% below the market. {\u00a3540} buy moved from {\u00a335350} to {\u00a336387.85} (6% below the {\u00a338710} bid), take-profit {\u00a340227.27}; {\u00a3275} buy moved from {\u00a334165.20} to {\u00a335168.27} (same 3.35% gap), take-profit {\u00a338879.01}. Fees included; both previewed and maker-only."
   ],
   "considered": [
-   "Owner-approved guidance for 8-9 Dec applies: the SOL dip-buy placed on 8 Dec at {\u00a343.02} was lifted under rule 5 at 14:11 on 9 Dec to {\u00a344.70}, now 6.0% under Solana; a 25bp Fed hike on 9 Dec is not treated as major negative news.",
+   "Owner-approved guidance for 8-9 Dec applies: the SOL dip-buy placed on 8 Dec at {\u00a343.02} was lifted under rule 5 at 14:11 on 9 Dec to {\u00a344.70}, now 7.0% under Solana; a 25bp Fed hike on 9 Dec is not treated as major negative news.",
    "Bitcoin {\u00a336514}; its buys at {\u00a335350} (3.2% below) and {\u00a334165.20} (6.4% below) stay. ETH dip-buy at {\u00a31068} kept at the owner's request (2.8% under ETH).",
    "Nothing within 3% of a take-profit (SOL 9.8%, ETH 0.468 lot 12.1%, HYPE 13.5% and 16.0% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items).",
-   "Rule 5 test for Solana: the last 4h close ({\u00a346.58}) is above its 20-period average ({\u00a346.48}), and the last three hourly highs rose ({\u00a346.80}, {\u00a347.56}, {\u00a347.98}). The rung was 9.5% below the market, more than the 8% trigger."
+   "Rule 5 test for Bitcoin: the last 4h close ({\u00a337295}) is above its 20-period average ({\u00a336249}), and hourly highs rose four hours running ({\u00a337452} to {\u00a338918}). Ether and Hyperliquid are 4.9-5.0% below their take-profits and Solana 4.6% below its sell, so none is within the 3% lift zone yet. The Ether {\u00a31068} buy stays where it is, at the owner's request."
   ],
   "last24h": [
    {
@@ -677,6 +681,10 @@
    {
     "t": "2026-12-09T14:11:00Z",
     "text": "SOL dip-buy lifted under rule 5: 6.364 SOL at {\u00a343.02} cancelled; 6.124 SOL at {\u00a344.70} placed ({\u00a3274.43} incl. fee), take-profit {\u00a351.66} (+15%) if it fills."
+   },
+   {
+    "t": "2026-12-09T15:11:00Z",
+    "text": "BTC buys lifted under rule 5: {\u00a3540} buy {\u00a335350} -> {\u00a336387.85} (TP {\u00a340227.27}); {\u00a3275} buy {\u00a334165.20} -> {\u00a335168.27} (TP {\u00a338879.01})."
    }
   ]
  },
