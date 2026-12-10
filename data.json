@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-09T23:11:00Z",
+ "updated": "2026-12-10T00:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3273.33,
+ "total_gbp": 3272.89,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 38550.27,
+   "price_gbp": 38485.68,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1155.82,
-   "value_gbp": 548.44
+   "price_gbp": 1155.61,
+   "value_gbp": 548.33
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 47.6,
-   "value_gbp": 420.07
+   "price_gbp": 47.66,
+   "value_gbp": 420.56
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 49.27,
-   "value_gbp": 421.77
+   "price_gbp": 49.18,
+   "value_gbp": 420.95
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 38550.27,
-  "ETH": 1155.82,
-  "SOL": 47.6,
-  "HYPE": 49.27,
+  "BTC": 38485.68,
+  "ETH": 1155.61,
+  "SOL": 47.66,
+  "HYPE": 49.18,
   "USDC": 0.76665
  },
  "orders": [
@@ -684,22 +684,26 @@
   {
    "t": "2026-12-09T23:11:00Z",
    "v": 3273.33
+  },
+  {
+   "t": "2026-12-10T00:11:00Z",
+   "v": 3272.89
   }
  ],
  "fx": {
   "usd_per_gbp": 1.3044,
-  "at": "2026-12-09T23:11:00Z",
+  "at": "2026-12-10T00:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-09T23:11:00Z",
+  "checked_at": "2026-12-10T00:11:00Z",
   "rebalanced_at": "2026-12-09T15:11:00Z",
-  "next_at": "2026-12-10T00:10:00Z",
+  "next_at": "2026-12-10T01:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
-   "The owner-approved guidance for 8-9 Dec expired at 22:09 on 9 Dec. Its Solana dip-buy (now {\u00a344.70}, 6.0% under Solana) and the Bitcoin buys stay under the normal rules. The 25bp Fed hike passed with no rule-6 action.",
+   "New owner-approved guidance for 10-11 Dec (approved 23:48 on 9 Dec) applies: keep all buys in place through Thursday's US inflation data. Bitcoin's 20:00-24:00 4-hour candle closed at $50,439, above $50,200, which allows the buys to move up at once. They are already close: Bitcoin's top buy is 5.4% and Solana's 6.2% below the market (the rule-5 target is 6%), so nothing moves. The Ether {\u00a31068} entry is kept at the owner's request. Solana dip-buy {\u00a344.70}, now 6.2% under Solana.",
    "Bitcoin {\u00a336514}; its buys at {\u00a335350} (3.2% below) and {\u00a334165.20} (6.4% below) stay. ETH dip-buy at {\u00a31068} kept at the owner's request (2.8% under ETH).",
    "Nothing within 3% of a take-profit (SOL 9.8%, ETH 0.468 lot 12.1%, HYPE 13.5% and 16.0% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
@@ -714,7 +718,7 @@
     "text": "BTC buys lifted under rule 5: {\u00a3540} buy {\u00a335350} -> {\u00a336387.85} (TP {\u00a340227.27}); {\u00a3275} buy {\u00a334165.20} -> {\u00a335168.27} (TP {\u00a338879.01})."
    },
    {
-    "t": "2026-12-09T23:11:00Z",
+    "t": "2026-12-10T00:11:00Z",
     "text": "No fills, no changes since 15:11 (BTC buys lifted under rule 5)."
    }
   ]
