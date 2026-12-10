@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-10T11:11:00Z",
+ "updated": "2026-12-10T12:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3240.03,
+ "total_gbp": 3245.26,
  "cash_gbp": 1883.05,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.0,
-   "price_gbp": 36956.1,
+   "price_gbp": 37030.46,
    "value_gbp": 0.0
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1130.31,
-   "value_gbp": 536.33
+   "price_gbp": 1130.4,
+   "value_gbp": 536.37
   },
   {
    "asset": "SOL",
    "qty": 8.825,
-   "price_gbp": 46.02,
-   "value_gbp": 406.08
+   "price_gbp": 45.97,
+   "value_gbp": 405.64
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 48.43,
-   "value_gbp": 414.57
+   "price_gbp": 49.09,
+   "value_gbp": 420.2
   },
   {
    "asset": "USDC",
    "qty": 1.640048,
-   "price_gbp": 0.76735,
+   "price_gbp": 0.76815,
    "value_gbp": 1.26
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36956.1,
-  "ETH": 1130.31,
-  "SOL": 46.02,
-  "HYPE": 48.43,
-  "USDC": 0.76735
+  "BTC": 37030.46,
+  "ETH": 1130.4,
+  "SOL": 45.97,
+  "HYPE": 49.09,
+  "USDC": 0.76815
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 52.77,
-   "gbp": 223.19,
+   "price": 52.83,
+   "gbp": 223.42,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -120,8 +120,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 51.61,
-   "gbp": 222.41,
+   "price": 51.67,
+   "gbp": 222.64,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -732,22 +732,26 @@
   {
    "t": "2026-12-10T11:11:00Z",
    "v": 3240.03
+  },
+  {
+   "t": "2026-12-10T12:11:00Z",
+   "v": 3245.26
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.3032,
-  "at": "2026-12-10T11:11:00Z",
+  "usd_per_gbp": 1.3018,
+  "at": "2026-12-10T12:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-10T11:11:00Z",
+  "checked_at": "2026-12-10T12:11:00Z",
   "rebalanced_at": "2026-12-09T15:11:00Z",
-  "next_at": "2026-12-10T12:10:00Z",
+  "next_at": "2026-12-10T13:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
-   "New owner-approved guidance for 10-11 Dec (approved 23:48 on 9 Dec) applies: keep all buys in place through Thursday's US inflation data. Bitcoin's 20:00-24:00 4-hour candle closed at $50,439, above $50,200, which allows the buys to move up at once. They are already close: Bitcoin's top buy is 1.5% and Solana's 2.8% below the market (the rule-5 target is 6%), so nothing moves. The Ether {\u00a31068} entry is kept at the owner's request. Solana dip-buy {\u00a344.70}, now 2.8% under Solana.",
+   "New owner-approved guidance for 10-11 Dec (approved 11:26 on 10 Dec) applies: keep all buys in place through today's US inflation data (13:30 UK) and Friday's Fed speeches; a hot print is not a reason to cancel. If Bitcoin or Ether close a 4-hour candle above $51,100 / $1,560 after the data, any new lot of that coin gets a +15% target instead of +10%. Bitcoin's top buy is 1.7% and Solana's 2.7% below the market, so no rule-5 move. The Ether {\u00a31068} entry is kept at the owner's request. Solana dip-buy {\u00a344.70}, now 2.7% under Solana.",
    "Bitcoin {\u00a336514}; its buys at {\u00a335350} (3.2% below) and {\u00a334165.20} (6.4% below) stay. ETH dip-buy at {\u00a31068} kept at the owner's request (2.8% under ETH).",
    "Nothing within 3% of a take-profit (SOL 9.8%, ETH 0.468 lot 12.1%, HYPE 13.5% and 16.0% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
@@ -762,7 +766,7 @@
     "text": "BTC buys lifted under rule 5: {\u00a3540} buy {\u00a335350} -> {\u00a336387.85} (TP {\u00a340227.27}); {\u00a3275} buy {\u00a334165.20} -> {\u00a335168.27} (TP {\u00a338879.01})."
    },
    {
-    "t": "2026-12-10T11:11:00Z",
+    "t": "2026-12-10T12:11:00Z",
     "text": "No fills, no changes since 15:11 (BTC buys lifted under rule 5)."
    }
   ]
