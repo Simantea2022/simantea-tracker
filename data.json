@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-11T22:11:00Z",
+ "updated": "2026-12-11T23:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3183.24,
+ "total_gbp": 3196.5,
  "cash_gbp": 1068.64,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 36045.51,
-   "value_gbp": 533.59
+   "price_gbp": 36232.03,
+   "value_gbp": 536.35
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1113.7,
-   "value_gbp": 528.45
+   "price_gbp": 1118.37,
+   "value_gbp": 530.66
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 43.98,
-   "value_gbp": 657.38
+   "price_gbp": 44.27,
+   "value_gbp": 661.79
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 46.17,
-   "value_gbp": 395.18
+   "price_gbp": 46.62,
+   "value_gbp": 399.06
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 36045.51,
-  "ETH": 1113.7,
-  "SOL": 43.98,
-  "HYPE": 46.17,
+  "BTC": 36232.03,
+  "ETH": 1118.37,
+  "SOL": 44.27,
+  "HYPE": 46.62,
   "USDC": 0.77395
  },
  "orders": [
@@ -891,43 +891,39 @@
   {
    "t": "2026-12-11T22:11:00Z",
    "v": 3183.24
+  },
+  {
+   "t": "2026-12-11T23:11:00Z",
+   "v": 3196.5
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2921,
-  "at": "2026-12-11T22:11:00Z",
+  "at": "2026-12-11T23:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-11T22:11:00Z",
+  "checked_at": "2026-12-11T23:11:00Z",
   "rebalanced_at": "2026-12-10T23:11:00Z",
-  "next_at": "2026-12-11T23:10:00Z",
+  "next_at": "2026-12-12T00:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
-   "Owner-approved guidance for 10-11 Dec (approved 11:26 on 10 Dec) applies: keep all buys in place through Friday's Fed speeches. US inflation came in as forecast on 10 Dec, so nothing is cancelled. If Bitcoin or Ether close a 4-hour candle above $51,100 / $1,560 (now about $46,573 / $1,439), any new lot of that coin gets a +15% target instead of +10%; not met when the Bitcoin buy filled, so its target is +10%.",
-   "Bitcoin {\u00a336046}; its remaining buy at {\u00a335168.27} is 2.4% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (4.1% under Ether).",
+   "Owner-approved guidance for 10-11 Dec (approved 11:26 on 10 Dec) applies: keep all buys in place through Friday's Fed speeches. US inflation came in as forecast on 10 Dec, so nothing is cancelled. If Bitcoin or Ether close a 4-hour candle above $51,100 / $1,560 (now about $46,814 / $1,445), any new lot of that coin gets a +15% target instead of +10%; not met when the Bitcoin buy filled, so its target is +10%.",
+   "Bitcoin {\u00a336232}; its remaining buy at {\u00a335168.27} is 2.9% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (4.5% under Ether).",
    "Solana is now about 20.7% of the portfolio after the owner-approved dip-buy filled, just over the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Nothing within 3% of a take-profit (Bitcoin 11.6%, Solana 14.6% and 17.5%, Ether 0.468 lot 10.5%, Ether demo lot 15.5%, Hyperliquid 12.8% and 15.3% below).",
+   "Nothing within 3% of a take-profit (Bitcoin 11.0%, Solana 13.9% and 16.7%, Ether 0.468 lot 10.1%, Ether demo lot 15.0%, Hyperliquid 11.7% and 14.2% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
   ],
   "last24h": [
-   {
-    "t": "2026-12-10T22:44:49Z",
-    "text": "Bitcoin buy filled: 0.0148 BTC at {\u00a336387.85}, cost {\u00a3540.00} incl. {\u00a31.35} fee."
-   },
-   {
-    "t": "2026-12-10T23:00:42Z",
-    "text": "Solana dip-buy filled: 6.124 SOL at {\u00a344.70}, cost {\u00a3274.43} incl. {\u00a30.68} fee."
-   },
    {
     "t": "2026-12-10T23:11:00Z",
     "text": "Sells placed for both new lots: Bitcoin at {\u00a340227.27} (+10% after fees), Solana at {\u00a351.66} (+15% after fees)."
    },
    {
-    "t": "2026-12-11T22:11:00Z",
-    "text": "No fills, no changes since 23:11 (Bitcoin and Solana buys filled; their sells placed)."
+    "t": "2026-12-11T23:11:00Z",
+    "text": "No fills, no changes since 23:11 on 10 Dec (when the Bitcoin and Solana buys filled and their sells were placed)."
    }
   ]
  },
