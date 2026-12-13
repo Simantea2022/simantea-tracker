@@ -14,7 +14,7 @@
    LAYOUT: plum hero with logo, result and review status; allocation and review cards; orders; coins; trades; method folded away. */
 :root{color-scheme:light dark;--navy:#1D3257;--teal:#337795;--pink:#E51869;--cyan:#00B3C8;--sand:#E6E5DD;--plum:#1D0014;
 --bg:light-dark(#ffffff,#14000e);--card:light-dark(#F3F2EE,#250a1c);--ink:light-dark(#1D3257,#F1E8EC);--mute:light-dark(#5a6b85,#bfaab5);--line:light-dark(#dedcd3,#3d2234);--sub:light-dark(#337795,#5fc3d8);
---up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-hype:light-dark(#C98100,#F2B33D);--c-usdc:light-dark(#7B5EA7,#A98BD6);--c-x:#9C8A95}
+--up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-hype:light-dark(#C98100,#F2B33D);--c-usdc:light-dark(#7B5EA7,#A98BD6);--c-mon:light-dark(#A0522D,#D98A63);--c-x:#9C8A95}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans Semi Condensed",system-ui,sans-serif;overflow-x:clip}
@@ -260,17 +260,20 @@ const rnd = (v, d) => { const k = 10 ** d, u = Math.round(+v * FX * k) / k; retu
 const usd = (v, d = 0) => { const u = rnd(v, d); return (u < 0 ? "−$" : "$") + Math.abs(u).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); };
 const susd = (v, d = 0) => (rnd(v, d) > 0 ? "+" : "") + usd(v, d);
 const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "%";
-const money = t => String(t).replace(/\{£([\d.,]+)\}/g, (_, n) => usd(+n.replace(/,/g, ""))).replace(/\$([\d,]+\.\d+)/g, (_, n) => "$" + Math.round(+n.replace(/,/g, "")).toLocaleString("en-US"));
+/* unit prices: whole dollars from $10 up; below that 3 significant figures, so tiny coins (e.g. $0.00683) stay readable */
+const fmtU = u => (u < 0 ? "−" : "") + "$" + (Math.abs(u) >= 10 ? Math.round(Math.abs(u)).toLocaleString("en-US") : Math.abs(u).toLocaleString("en-US", {maximumSignificantDigits: 3}));
+const uprice = g => fmtU(+g * FX);
+const money = t => String(t).replace(/\{£([\d.,]+)\}/g, (_, n) => { const g = +n.replace(/,/g, ""); return Math.abs(g * FX) < 1 ? uprice(g) : usd(g); }).replace(/\$([\d,]+\.\d+)/g, (_, n) => fmtU(+n.replace(/,/g, "")));
 /* order prices: USDC-quoted orders show their own USDC price (1 USDC ≈ $1); others convert from GBP */
-const opx = (o, k) => o.quote === "USDC" && o[k + "_quote"] != null ? "$" + Math.round(+o[k + "_quote"]).toLocaleString("en-US") : usd(o[k]);
+const opx = (o, k) => o.quote === "USDC" && o[k + "_quote"] != null ? fmtU(+o[k + "_quote"]) : uprice(o[k]);
 /* about 4 significant figures, no trailing zeros; whole numbers with separators from 1,000 up */
 const sig = v => (+v >= 1000 ? (+v).toLocaleString("en-GB", {maximumFractionDigits: 0}) : (+v).toLocaleString("en-GB", {maximumSignificantDigits: 4}));
 const qty = v => (+v).toLocaleString("en-GB", {maximumFractionDigits: 8});
 const ukT = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 const ukH = t => new Date(t).toLocaleString("en-GB", {timeZone: "Europe/London", hour: "2-digit", minute: "2-digit"});
 const base = p => p.split("-")[0];
-const NAMES = {BTC: "Bitcoin", ETH: "Ether", SOL: "Solana", HYPE: "Hyperliquid", USDC: "USDC cash", GBP: "Cash"};
-const COL = {GBP: "var(--c-cash)", BTC: "var(--c-btc)", ETH: "var(--c-eth)", SOL: "var(--c-sol)", HYPE: "var(--c-hype)", USDC: "var(--c-usdc)"};
+const NAMES = {BTC: "Bitcoin", ETH: "Ether", SOL: "Solana", HYPE: "Hyperliquid", MON: "Monad", USDC: "USDC cash", GBP: "Cash"};
+const COL = {GBP: "var(--c-cash)", BTC: "var(--c-btc)", ETH: "var(--c-eth)", SOL: "var(--c-sol)", HYPE: "var(--c-hype)", MON: "var(--c-mon)", USDC: "var(--c-usdc)"};
 const col = a => COL[a] || "var(--c-x)";
 
 const render = () => {
@@ -344,7 +347,7 @@ const gauge = (o, mk) => {
   let h = `<span class="tr"></span><span class="fl" style="${sell ? "left:0" : "left:auto;right:0"};width:${pos(mk).toFixed(1)}%;background:${c}"></span><span class="end" style="${sell ? "" : "right:auto;left:-1px;"}background:${c}"></span>`;
   if (sell && o.stop && o.floor) { const a = pos(o.stop), w = Math.max(pos(o.floor) - a, 10); h += `<span class="bx" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></span><span class="wk" style="left:${(a + w).toFixed(1)}%;right:0"></span>`; }
   else if (sell && o.floor) h += `<span class="tk" style="left:${pos(o.floor).toFixed(1)}%"></span>`;
-  const tip = `Price ${usd(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · stop ${opx(o, "stop")}` : "");
+  const tip = `Price ${uprice(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · stop ${opx(o, "stop")}` : "");
   return `<span class="gg" role="img" aria-label="${esc(tip)}" title="${esc(tip)}">${h}</span>`;
 };
 const what = o => {
@@ -362,7 +365,7 @@ $("oBody").innerHTML = S.orders.length ? S.orders.slice().sort((a, b) => a.side.
 /* coins */
 $("sBody").innerHTML = Object.entries(S.strategies || {}).map(([k, v]) => {
   const h = S.holdings.find(x => x.asset === k), p = S.prices[k];
-  return `<article class="coin" style="--c:${col(k)}"><div class="cp"><h3 style="color:inherit">${esc(NAMES[k] || k)} <span class="note">${esc(k)}</span></h3><b>${p ? esc(usd(p)) : ""}</b></div><p class="note" style="margin-bottom:8px">${h && h.value_gbp > 0.005 ? "Holding " + esc(qty(h.qty)) + " " + esc(k) + " worth " + esc(usd(h.value_gbp)) : "Not held yet"}</p><p>${esc(money(v))}</p></article>`;
+  return `<article class="coin" style="--c:${col(k)}"><div class="cp"><h3 style="color:inherit">${esc(NAMES[k] || k)} <span class="note">${esc(k)}</span></h3><b>${p ? esc(uprice(p)) : ""}</b></div><p class="note" style="margin-bottom:8px">${h && h.value_gbp > 0.005 ? "Holding " + esc(qty(h.qty)) + " " + esc(k) + " worth " + esc(usd(h.value_gbp)) : "Not held yet"}</p><p>${esc(money(v))}</p></article>`;
 }).join("");
 
 /* trades */
@@ -370,11 +373,11 @@ const EXIT = {"take-profit": "Take profit", "stop": "Profit-lock stop", "floor":
 /* completed trades: each sold lot against what it cost; GBP in data, dollars on screen */
 { const C = (S.closed || []).slice().sort((a, b) => new Date(b.t) - new Date(a.t));
   $("cBody").innerHTML = C.length ? C.map(c => { const pr = c.profit_gbp != null ? +c.profit_gbp : c.proceeds_gbp - c.cost_gbp, pc = c.profit_pct != null ? +c.profit_pct : pr / c.cost_gbp * 100;
-    return `<tr><td>${esc(ukT(c.t))}</td><td><b>${esc(NAMES[c.coin] || c.coin)}</b></td><td>${c.exit ? `<span class="xt">${esc(EXIT[c.exit] || c.exit)}</span>` : ""}</td><td class="r">${esc(qty(c.qty))} ${esc(c.coin)}</td><td class="r">${esc(c.buy_price_quote != null ? "$" + Math.round(c.buy_price_quote).toLocaleString("en-US") : usd(c.buy_price))}</td><td class="r">${esc(c.sell_price_quote != null ? "$" + Math.round(c.sell_price_quote).toLocaleString("en-US") : usd(c.sell_price))}</td><td class="r">${esc(usd(c.cost_gbp))}</td><td class="r">${esc(usd(c.proceeds_gbp))}</td><td class="r"><b class="${pr >= 0 ? "pos" : "neg"}">${esc(susd(pr))}</b></td><td class="r"><span class="${pr >= 0 ? "pos" : "neg"}">${esc(pct(pc))}</span></td></tr>`; }).join("")
+    return `<tr><td>${esc(ukT(c.t))}</td><td><b>${esc(NAMES[c.coin] || c.coin)}</b></td><td>${c.exit ? `<span class="xt">${esc(EXIT[c.exit] || c.exit)}</span>` : ""}</td><td class="r">${esc(qty(c.qty))} ${esc(c.coin)}</td><td class="r">${esc(c.buy_price_quote != null ? fmtU(+c.buy_price_quote) : uprice(c.buy_price))}</td><td class="r">${esc(c.sell_price_quote != null ? fmtU(+c.sell_price_quote) : uprice(c.sell_price))}</td><td class="r">${esc(usd(c.cost_gbp))}</td><td class="r">${esc(usd(c.proceeds_gbp))}</td><td class="r"><b class="${pr >= 0 ? "pos" : "neg"}">${esc(susd(pr))}</b></td><td class="r"><span class="${pr >= 0 ? "pos" : "neg"}">${esc(pct(pc))}</span></td></tr>`; }).join("")
     : `<tr><td colspan="10" class="note">No completed trades yet. A trade appears here once a coin bought under the strategy has been sold.</td></tr>`;
   const tot = C.reduce((a, c) => a + (c.profit_gbp != null ? +c.profit_gbp : c.proceeds_gbp - c.cost_gbp), 0);
   $("cSum").textContent = C.length ? `${C.length} completed, ${susd(tot)} in total, after fees` : "Bought and later sold, after fees"; }
-$("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<tr><td>${esc(ukT(t.time))}</td><td><span class="pill ${t.side === "BUY" ? "buy" : "sell"}">${t.side === "BUY" ? "Bought" : "Sold"}</span><b>${esc(NAMES[base(t.pair)] || base(t.pair))}</b></td><td class="r">${esc(qty(t.qty))} ${esc(base(t.pair))}</td><td class="r">${esc(usd(t.price))}</td><td class="r">${esc(usd(t.fee))}</td><td class="r">${esc(usd(t.net))}</td></tr>`).join("") : `<tr><td colspan="6" class="note">No trades yet.</td></tr>`;
+$("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<tr><td>${esc(ukT(t.time))}</td><td><span class="pill ${t.side === "BUY" ? "buy" : "sell"}">${t.side === "BUY" ? "Bought" : "Sold"}</span><b>${esc(NAMES[base(t.pair)] || base(t.pair))}</b></td><td class="r">${esc(qty(t.qty))} ${esc(base(t.pair))}</td><td class="r">${esc(uprice(t.price))}</td><td class="r">${esc(usd(t.fee))}</td><td class="r">${esc(usd(t.net))}</td></tr>`).join("") : `<tr><td colspan="6" class="note">No trades yet.</td></tr>`;
 
 /* method */
 $("updated").textContent = "Positions updated " + ukT(S.updated) + (LIVE ? " · priced live" : "") + " · UK time";
