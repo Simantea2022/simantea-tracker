@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-13T06:11:00Z",
+ "updated": "2026-12-13T07:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3255.53,
+ "total_gbp": 3255.58,
  "cash_gbp": 1068.64,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 37579.07,
-   "value_gbp": 556.29
+   "price_gbp": 37544.76,
+   "value_gbp": 555.78
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1154.57,
-   "value_gbp": 547.84
+   "price_gbp": 1154.24,
+   "value_gbp": 547.69
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 45.05,
-   "value_gbp": 673.38
+   "price_gbp": 45.02,
+   "value_gbp": 672.93
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 47.82,
-   "value_gbp": 409.38
+   "price_gbp": 47.96,
+   "value_gbp": 410.54
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 37579.07,
-  "ETH": 1154.57,
-  "SOL": 45.05,
-  "HYPE": 47.82,
+  "BTC": 37544.76,
+  "ETH": 1154.24,
+  "SOL": 45.02,
+  "HYPE": 47.96,
   "USDC": 0.77505
  },
  "orders": [
@@ -1019,30 +1019,34 @@
   {
    "t": "2026-12-13T06:11:00Z",
    "v": 3255.53
+  },
+  {
+   "t": "2026-12-13T07:11:00Z",
+   "v": 3255.58
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2902,
-  "at": "2026-12-13T06:11:00Z",
+  "at": "2026-12-13T07:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-13T06:11:00Z",
+  "checked_at": "2026-12-13T07:11:00Z",
   "rebalanced_at": "2026-12-10T23:11:00Z",
-  "next_at": "2026-12-13T07:10:00Z",
+  "next_at": "2026-12-13T08:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "New owner-approved guidance (12 Dec, valid until 21:53 on 13 Dec): keep all resting buy orders in place through the weekend; only a new official security alert naming Bitcoin or Ethereum signatures would cancel the top buy rung. This run found no such alert, so all buys stay.",
-   "Bitcoin {\u00a337579}; its remaining buy at {\u00a335168.27} is 6.4% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (7.5% under Ether).",
+   "Bitcoin {\u00a337545}; its remaining buy at {\u00a335168.27} is 6.3% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (7.5% under Ether).",
    "Solana is now about 20.7% of the portfolio after the owner-approved dip-buy filled, just over the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Nothing within 3% of a take-profit (Bitcoin 7.0%, Solana 11.9% and 14.7%, Ether 0.468 lot 6.6%, Ether demo lot 11.4%, Hyperliquid 9.0% and 11.4% below).",
+   "Nothing within 3% of a take-profit (Bitcoin 7.1%, Solana 12.0% and 14.8%, Ether 0.468 lot 6.7%, Ether demo lot 11.5%, Hyperliquid 8.7% and 11.1% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
   ],
   "last24h": [
    {
-    "t": "2026-12-13T06:11:00Z",
+    "t": "2026-12-13T07:11:00Z",
     "text": "No fills, no changes since 23:11 on 10 Dec (when the Bitcoin and Solana buys filled and their sells were placed)."
    }
   ]
