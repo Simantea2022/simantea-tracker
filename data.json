@@ -1,46 +1,46 @@
 {
- "updated": "2026-12-13T22:11:00Z",
+ "updated": "2026-12-13T23:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3227.84,
+ "total_gbp": 3233.67,
  "cash_gbp": 793.76,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 36972.35,
-   "value_gbp": 547.31
+   "price_gbp": 37039.49,
+   "value_gbp": 548.3
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1138.98,
-   "value_gbp": 540.45
+   "price_gbp": 1143.36,
+   "value_gbp": 542.52
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 44.51,
-   "value_gbp": 665.38
+   "price_gbp": 44.61,
+   "value_gbp": 666.95
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 47.6,
-   "value_gbp": 407.42
+   "price_gbp": 47.78,
+   "value_gbp": 409.01
   },
   {
    "asset": "MON",
    "qty": 51800,
-   "price_gbp": 0.0052804,
-   "value_gbp": 273.52
+   "price_gbp": 0.0052728,
+   "value_gbp": 273.13
   },
   {
    "asset": "USDC",
    "qty": 1.791563,
-   "price_gbp": 0.77385,
+   "price_gbp": 0.7741,
    "value_gbp": 1.39
   },
   {
@@ -51,12 +51,12 @@
   }
  ],
  "prices": {
-  "MON": 0.0052804,
-  "BTC": 36972.35,
-  "ETH": 1138.98,
-  "SOL": 44.51,
-  "HYPE": 47.6,
-  "USDC": 0.77385
+  "MON": 0.0052728,
+  "BTC": 37039.49,
+  "ETH": 1143.36,
+  "SOL": 44.61,
+  "HYPE": 47.78,
+  "USDC": 0.7741
  },
  "orders": [
   {
@@ -71,8 +71,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.22,
-   "gbp": 225.08,
+   "price": 53.23,
+   "gbp": 225.15,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -120,8 +120,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 52.05,
-   "gbp": 224.29,
+   "price": 52.07,
+   "gbp": 224.37,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -140,14 +140,14 @@
    "pair": "MON-USDC",
    "side": "SELL",
    "qty": 51800,
-   "price": 0.0061088,
-   "gbp": 314.85,
+   "price": 0.0061107,
+   "gbp": 314.95,
    "tp": null,
    "quote": "USDC",
    "price_quote": 0.007894,
    "net_quote": 406.86,
    "stop_quote": 0.005123,
-   "stop": 0.0039644,
+   "stop": 0.0039657,
    "kind": "bracket",
    "then": "Bracket for the Monad lot bought at $0.00683 on 13 Dec: take profit at $0.007894 (about 15% after fees), or a stop 25% below the buy at $0.005123 limits the loss. If Monad gets within 3% of the target, the target steps up 5% and the stop moves up to lock in gains."
   }
@@ -1110,25 +1110,29 @@
   {
    "t": "2026-12-13T22:11:00Z",
    "v": 3227.84
+  },
+  {
+   "t": "2026-12-13T23:11:00Z",
+   "v": 3233.67
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2922,
-  "at": "2026-12-13T22:11:00Z",
+  "usd_per_gbp": 1.2918,
+  "at": "2026-12-13T23:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-13T22:11:00Z",
+  "checked_at": "2026-12-13T23:11:00Z",
   "rebalanced_at": "2026-12-13T18:09:56Z",
-  "next_at": "2026-12-13T23:10:00Z",
+  "next_at": "2026-12-14T00:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "New owner-approved guidance (13 Dec, valid until 06:05 on 15 Dec): keep all resting buy orders in place; only a new official security alert naming Bitcoin or Ethereum signatures would cancel the top buy rung. This run found no such alert. The owner chose to cancel the one Bitcoin buy at 18:09 on 13 Dec to fund Monad; all other buys stay.",
-   "Bitcoin {\u00a336972}; no Bitcoin buy is waiting now (the owner moved that money into Monad on 13 Dec). Ether dip-buy at {\u00a31068} kept at the owner's request (6.2% under Ether).",
+   "Bitcoin {\u00a337039}; no Bitcoin buy is waiting now (the owner moved that money into Monad on 13 Dec). Ether dip-buy at {\u00a31068} kept at the owner's request (6.6% under Ether).",
    "Solana is now about 20.6% of the portfolio after the owner-approved dip-buy filled, just over the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Nothing within 3% of a take-profit (Bitcoin 8.8%, Solana 13.3% and 16.1%, Ether 0.468 lot 8.1%, Ether demo lot 13.0%, Hyperliquid 9.4% and 11.8%, Monad 15.7% below).",
+   "Nothing within 3% of a take-profit (Bitcoin 8.6%, Solana 13.0% and 15.8%, Ether 0.468 lot 7.7%, Ether demo lot 12.5%, Hyperliquid 9.0% and 11.4%, Monad 15.9% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
   ],
   "last24h": [
@@ -1141,7 +1145,7 @@
     "text": "Bought 51,800 Monad (MON) at $0.00683: 354.68 USDC including a 0.88 USDC fee (about {\u00a3274.88}). Bracket placed: take profit $0.007894 (about 15% after fees), stop $0.005123 (25% below the buy)."
    },
    {
-    "t": "2026-12-13T22:11:00Z",
+    "t": "2026-12-13T23:11:00Z",
     "text": "No fills, no changes since 18:10 on 13 Dec (the Monad buy and its bracket)."
    }
   ]
