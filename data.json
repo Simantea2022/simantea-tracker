@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-14T17:11:00Z",
+ "updated": "2026-12-14T18:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3210.42,
+ "total_gbp": 3205.75,
  "cash_gbp": 1062.57,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 36340.65,
-   "value_gbp": 537.95
+   "price_gbp": 36262.54,
+   "value_gbp": 536.8
   },
   {
    "asset": "ETH",
    "qty": 0.4745,
-   "price_gbp": 1124.53,
-   "value_gbp": 533.59
+   "price_gbp": 1120.29,
+   "value_gbp": 531.58
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 44.32,
-   "value_gbp": 662.54
+   "price_gbp": 44.19,
+   "value_gbp": 660.52
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 48.34,
-   "value_gbp": 413.77
+   "price_gbp": 48.4,
+   "value_gbp": 414.28
   },
   {
    "asset": "USDC",
    "qty": 0.017696,
-   "price_gbp": 0.77845,
+   "price_gbp": 0.77885,
    "value_gbp": 0.01
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36340.65,
-  "ETH": 1124.53,
-  "SOL": 44.32,
-  "HYPE": 48.34,
-  "USDC": 0.77845
+  "BTC": 36262.54,
+  "ETH": 1120.29,
+  "SOL": 44.19,
+  "HYPE": 48.4,
+  "USDC": 0.77885
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.53,
-   "gbp": 226.42,
+   "price": 53.56,
+   "gbp": 226.54,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -113,8 +113,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 52.36,
-   "gbp": 225.63,
+   "price": 52.39,
+   "gbp": 225.74,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -1189,36 +1189,32 @@
   {
    "t": "2026-12-14T17:11:00Z",
    "v": 3210.42
+  },
+  {
+   "t": "2026-12-14T18:11:00Z",
+   "v": 3205.75
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2846,
-  "at": "2026-12-14T17:11:00Z",
+  "usd_per_gbp": 1.2839,
+  "at": "2026-12-14T18:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-14T17:11:00Z",
+  "checked_at": "2026-12-14T18:11:00Z",
   "rebalanced_at": "2026-12-14T00:00:57Z",
-  "next_at": "2026-12-14T18:10:00Z",
+  "next_at": "2026-12-14T19:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "New owner-approved guidance (14 Dec, valid until 00:32 on 16 Dec): keep all resting buy orders in place; only a new official security alert naming Bitcoin or Ethereum signatures would cancel the top buy rung. This run found no such alert. The owner had the Bitcoin buy cancelled at 18:09 on 13 Dec to fund a Monad trade, then had Monad sold and the Bitcoin buy reinstated at midnight; all buys stay.",
-   "Bitcoin {\u00a336341}; its reinstated buy at {\u00a335168.27} is 3.2% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (5.0% under Ether).",
+   "Bitcoin {\u00a336263}; its reinstated buy at {\u00a335168.27} is 3.0% below, so no rule-5 move. Ether dip-buy at {\u00a31068} kept at the owner's request (4.7% under Ether).",
    "Solana is now about 20.6% of the portfolio after the owner-approved dip-buy filled, just over the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Nothing within 3% of a take-profit (Bitcoin 10.7%, Solana 13.7% and 16.6%, Ether 0.468 lot 9.5%, Ether demo lot 14.4%, Hyperliquid 8.3% and 10.7% below).",
+   "Nothing within 3% of a take-profit (Bitcoin 10.9%, Solana 14.1% and 16.9%, Ether 0.468 lot 9.9%, Ether demo lot 14.8%, Hyperliquid 8.2% and 10.7% below).",
    "News: no confirmed major negative news in the last few hours (search results were older items)."
   ],
   "last24h": [
-   {
-    "t": "2026-12-13T18:09:00Z",
-    "text": "Owner call: Bitcoin buy of {\u00a3275} at {\u00a335168.27} cancelled; {\u00a3275} swapped into 354.83 USDC (fee almost nil)."
-   },
-   {
-    "t": "2026-12-13T18:09:56Z",
-    "text": "Bought 51,800 Monad (MON) at $0.00683: 354.68 USDC including a 0.88 USDC fee (about {\u00a3274.88}). Bracket placed: take profit $0.007894 (about 15% after fees), stop $0.005123 (25% below the buy)."
-   },
    {
     "t": "2026-12-14T00:00:00Z",
     "text": "Owner call: Monad bracket cancelled and all 51,800 MON sold at an average $0.0067369 (347.23 USDC after a 1.75 USDC fee), a loss of {\u00a36.06}. 349 USDC swapped back to {\u00a3270.19}."
@@ -1228,7 +1224,7 @@
     "text": "Bitcoin dip-buy reinstated: 0.0077 BTC at {\u00a335168.27} ({\u00a3270.24} including the fee), with a sell at {\u00a338879.01} planned if it fills."
    },
    {
-    "t": "2026-12-14T17:11:00Z",
+    "t": "2026-12-14T18:11:00Z",
     "text": "No fills, no changes since 00:01 on 14 Dec (Monad sold, Bitcoin buy reinstated)."
    }
   ]
