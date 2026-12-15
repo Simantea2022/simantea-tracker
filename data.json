@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-15T16:11:00Z",
+ "updated": "2026-12-15T17:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3145.22,
+ "total_gbp": 3150.74,
  "cash_gbp": 0.04,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 35012.17,
-   "value_gbp": 786.66
+   "price_gbp": 34967.6,
+   "value_gbp": 785.66
   },
   {
    "asset": "ETH",
    "qty": 1.2145,
-   "price_gbp": 1076.36,
-   "value_gbp": 1307.24
+   "price_gbp": 1077.99,
+   "value_gbp": 1309.21
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 43.02,
-   "value_gbp": 643.11
+   "price_gbp": 43.18,
+   "value_gbp": 645.5
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 47.68,
-   "value_gbp": 408.17
+   "price_gbp": 47.94,
+   "value_gbp": 410.33
   },
   {
    "asset": "USDC",
    "qty": 0.017696,
-   "price_gbp": 0.77875,
+   "price_gbp": 0.77825,
    "value_gbp": 0.01
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 35012.17,
-  "ETH": 1076.36,
-  "SOL": 43.02,
-  "HYPE": 47.68,
-  "USDC": 0.77875
+  "BTC": 34967.6,
+  "ETH": 1077.99,
+  "SOL": 43.18,
+  "HYPE": 47.94,
+  "USDC": 0.77825
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 53.55,
-   "gbp": 226.51,
+   "price": 53.52,
+   "gbp": 226.36,
    "tp": null,
    "quote": "USDC",
    "price_quote": 68.77,
@@ -104,8 +104,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 52.38,
-   "gbp": 225.71,
+   "price": 52.35,
+   "gbp": 225.57,
    "tp": null,
    "quote": "USDC",
    "price_quote": 67.26,
@@ -1299,25 +1299,29 @@
   {
    "t": "2026-12-15T16:11:00Z",
    "v": 3145.22
+  },
+  {
+   "t": "2026-12-15T17:11:00Z",
+   "v": 3150.74
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2841,
-  "at": "2026-12-15T16:11:00Z",
+  "usd_per_gbp": 1.2849,
+  "at": "2026-12-15T17:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-15T16:11:00Z",
+  "checked_at": "2026-12-15T17:11:00Z",
   "rebalanced_at": "2026-12-14T23:11:00Z",
-  "next_at": "2026-12-15T17:10:00Z",
+  "next_at": "2026-12-15T18:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "Owner-approved guidance (14 Dec, valid until 00:32 on 16 Dec): keep all resting buy orders in place; only a new official security alert naming Bitcoin or Ethereum signatures would cancel the top buy rung. No such alert was found (the post-quantum warning headlines date from 3 Dec).",
-   "Bitcoin {\u00a335012}. Both waiting dip-buys filled in the sharp drop at 22:47 on 14 Dec (Ether at {\u00a31068}, Bitcoin at {\u00a335168.27}), so no buy orders are resting and cash is about {\u00a30.03}; no new buys possible until something sells.",
-   "Solana is about 20.4% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Nothing within 3% of a take-profit (Bitcoin 11.0% and 14.9%, Ether new lot 9.7%, Ether 0.468 lot 14.4%, Ether demo lot 19.5%, Solana 17.2% and 20.1%, Hyperliquid 9.8% and 12.3% below).",
+   "Bitcoin {\u00a334968}. Both waiting dip-buys filled in the sharp drop at 22:47 on 14 Dec (Ether at {\u00a31068}, Bitcoin at {\u00a335168.27}), so no buy orders are resting and cash is about {\u00a30.03}; no new buys possible until something sells.",
+   "Solana is about 20.5% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
+   "Nothing within 3% of a take-profit (Bitcoin 11.2% and 15.0%, Ether new lot 9.5%, Ether 0.468 lot 14.2%, Ether demo lot 19.3%, Solana 16.7% and 19.6%, Hyperliquid 9.2% and 11.6% below).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak. No stop is near."
   ],
   "last24h": [
@@ -1334,7 +1338,7 @@
     "text": "Take-profit sells placed: 0.74 ETH at {\u00a31180.69} (net {\u00a3871.96}, +{\u00a379.66}) and 0.0077 BTC at {\u00a338879.01} (net {\u00a3297.41}, +{\u00a327.17}), each about 10% after fees."
    },
    {
-    "t": "2026-12-15T16:11:00Z",
+    "t": "2026-12-15T17:11:00Z",
     "text": "No fills, no changes since 23:11 on 14 Dec (Ether and Bitcoin dip-buys filled, sells placed)."
    }
   ]
