@@ -80,7 +80,7 @@
    "side": "SELL",
    "qty": 0.468,
    "price": 1292.76,
-   "gbp": 603.5,
+   "gbp": 602.59,
    "tp": null,
    "stop": 837.39,
    "kind": "bracket",
@@ -134,7 +134,7 @@
    "side": "SELL",
    "qty": 0.74,
    "price": 1301.71,
-   "gbp": 960.86,
+   "gbp": 959.41,
    "tp": null,
    "then": "Bracket: take profit at {\u00a31301.71}, profit-locking stop at {\u00a31162.98} (Ether passed its {\u00a31180.69} floor at 21:00 on 18 Dec). Next floor {\u00a31239.72}: once Ether trades above it, the stop rises to {\u00a31221.12} and the target to {\u00a31366.80}.",
    "floor": 1180.69,
@@ -1632,7 +1632,7 @@
   "rebalanced_at": "2026-12-18T22:11:00Z",
   "next_at": "2026-12-18T23:10:00Z",
   "made": [
-   "Ether rose to {\u00a31203.94} in the 21:00 hour. 0.74 ETH lot: it traded above its {\u00a31180.69} floor and came within 3% of its {\u00a31239.72} target, so the plain sell was replaced by a bracket: take profit at {\u00a31301.71} (net about {\u00a3960.86}, +21.3% on the {\u00a3792.30} cost) and a profit-locking stop at {\u00a31162.98} (would net about {\u00a3856.31}, +8.1%, before slippage).",
+   "Ether rose to {\u00a31203.94} in the 21:00 hour. 0.74 ETH lot: it traded above its {\u00a31180.69} floor and came within 3% of its {\u00a31239.72} target, so the plain sell was replaced by a bracket: take profit at {\u00a31301.71} (net about {\u00a3959.41}, +21.1% on the {\u00a3792.30} cost) and a profit-locking stop at {\u00a31162.98} (would net about {\u00a3856.31}, +8.1%, before slippage).",
    "0.468 ETH lot: target lifted from {\u00a31231.20} to {\u00a31292.76} (net about {\u00a3603.50}, +14.9% on the {\u00a3525.14} cost); the owner\u2019s {\u00a3837.39} stop stays until Ether trades above the new {\u00a31231.20} floor, then it rises to {\u00a31212.73}."
   ],
   "considered": [
