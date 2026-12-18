@@ -89,6 +89,8 @@ h3{font-size:19px;color:var(--sub)}
 .legk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .legk span{display:inline-flex;align-items:center;gap:6px}.legk i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .legk i.net{height:3px;width:16px;border-radius:2px;background:var(--ink)}
+.legk i.hatch{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 5px);outline:1px solid var(--mute);outline-offset:-1px}
+.legk i.solid{background:var(--mute)}
 /* tables */
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -197,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="sec" id="pl"><div class="wrap grid2">
  <div class="card">
   <div class="hd"><h2>Profit and loss by coin</h2><span class="note" id="plUpd"></span></div>
-  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Trading fees</span><span><i class="net"></i>Net</span></div>
+  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Trading fees</span><span><i class="net"></i>Net</span><span><i class="hatch"></i>Striped: not yet banked, still moving</span><span><i class="solid"></i>Solid: banked, fixed</span></div>
   <div class="sog" id="sog" role="status"><span id="sogT"></span></div>
   <div class="fig"><svg id="plChart" role="img" aria-label="Profit and loss by coin since the start, split into price change and trading fees"></svg><div class="tip" id="plTip"></div></div>
   <p class="note" id="plNote"></p>
@@ -475,17 +477,19 @@ const drawPL = () => {
   /* coin names turn vertical when they would not fit side by side (phones) */
   const slot0 = (W - 30) / rows.length, maxL = Math.max(...rows.map(r => (r.ax || r.name).length)), rot = rows.some(r => (r.ax || r.name).length * 6.4 > slot0 - 8);
   const fh = rot ? "340px" : ""; if (plSvg.parentElement.style.height !== fh) { plSvg.parentElement.style.height = fh; return; }
-  const m = {l: 8, r: 8, t: 8, b: rot ? maxL * 7.2 + 16 : 26}, ph = H - m.t - m.b;
+  const m = {l: 8, r: 8, t: 46, b: rot ? maxL * 7.2 + 16 : 26}, ph = H - m.t - m.b;
   const y = v => m.t + (hi - v) / (hi - lo) * ph, y0 = y(0);
   const n = rows.length, gap = 14, slot = (W - m.l - m.r - gap) / n, bw = Math.min(44, slot * 0.34), lf = slot < 110 ? 12 : 14;
   const cx = i => m.l + slot * i + slot * 0.32 + (rows[i].k === "ALL" ? gap : 0);
   const seg = (x, a, b, fill) => { const yt = y(Math.max(a, b)), yb = y(Math.min(a, b)), h = yb - yt; return h > 0.5 ? `<rect x="${(x - bw / 2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 1).toFixed(1)}" rx="3" fill="${fill}" stroke="var(--card)" stroke-width="2"/>` : ""; };
-  let out = `<line x1="${m.l}" x2="${W - m.r}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".45"/>`;
-  if (rows[n - 1].k === "ALL") { const xs = (cx(n - 2) + cx(n - 1)) / 2; out += `<line x1="${xs}" x2="${xs}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="3 4"/>`; }
+  let out = `<defs><pattern id="plHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="var(--card)" opacity=".6"/></pattern></defs><line x1="${m.l}" x2="${W - m.r}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".45"/>`;
   rows.forEach((r, i) => {
     const x = cx(i);
     out += r.price >= 0 ? seg(x, 0, r.price, "var(--up)") + seg(x, 0, r.fee, "var(--c-x)")
                         : seg(x, 0, r.price, "var(--down)") + seg(x, r.price, r.price + r.fee, "var(--c-x)");
+    /* stripes = not banked: open trades, X-Rate and the total still move; only completed trades are solid */
+    if (r.k !== "DONE") out += r.price >= 0 ? seg(x, 0, r.price, "url(#plHatch)") + seg(x, 0, r.fee, "url(#plHatch)")
+                                            : seg(x, 0, r.price, "url(#plHatch)") + seg(x, r.price, r.price + r.fee, "url(#plHatch)");
     const yn = y(r.net), lab = susd(r.net);
     out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
     /* if this label would run into the next coin's net line at a similar height, lift it to sit just above its own line */
@@ -496,10 +500,27 @@ const drawPL = () => {
                : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
   });
-  plSvg.innerHTML = out;
+  /* group headers: open trades (unrealised) | banked | X-Rate (variable) | total */
+  const grpOf = k => k === "DONE" ? "done" : k === "FX" ? "fx" : k === "ALL" ? "all" : "open";
+  const GH = {open: ["Open trades", "unrealised, move with price"], done: ["Banked", "fixed", "Banked"], fx: ["X-Rate", "variable", "Varies"], all: ["Total", "moving", "Moving"]};
+  const grps = []; rows.forEach((r, i) => { const g = grpOf(r.k); if (grps.length && grps[grps.length - 1].g === g) grps[grps.length - 1].b = i; else grps.push({g, a: i, b: i}); });
+  const left = i => m.l + slot * i + (rows[i].k === "ALL" ? gap : 0), right = i => left(i) + slot;
+  let hd = "";
+  grps.forEach((G, gi) => {
+    const x1 = left(G.a) + 3, x2 = right(G.b) - 3, w = x2 - x1, mid = (x1 + x2) / 2, [t1, t2] = GH[G.g];
+    if (gi > 0) hd += `<line x1="${left(G.a).toFixed(1)}" x2="${left(G.a).toFixed(1)}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+    hd += `<path d="M${x1.toFixed(1)} ${m.t - 2}V${m.t - 7}H${x2.toFixed(1)}V${m.t - 2}" fill="none" stroke="currentColor" opacity=".35"/>`;
+    const f1 = w < 70 ? 11 : 13, f2 = 11;
+    /* phones: a one-bar group gets one short bold word, so neighbours do not collide */
+    if (w < 50 && GH[G.g][2]) { hd += `<text x="${mid.toFixed(1)}" y="${m.t - 14}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${esc(GH[G.g][2])}</text>`; return; }
+    if (t1.length * f1 * 0.58 <= w + 14) hd += `<text x="${mid.toFixed(1)}" y="${m.t - 28}" text-anchor="middle" font-size="${f1}" font-weight="700" fill="currentColor">${esc(t1)}</text>`;
+    if (t2.length * f2 * 0.55 <= w + 12) hd += `<text x="${mid.toFixed(1)}" y="${m.t - 13}" text-anchor="middle" font-size="${f2}" fill="currentColor" opacity=".7">${esc(t2)}</text>`;
+  });
+  plSvg.innerHTML = hd + out; /* headers and dividers first, so bars and labels sit on top */
   plSvg.querySelectorAll("rect[data-i]").forEach(el => {
     el.onpointermove = () => { const r = rows[+el.dataset.i];
-      plTip.innerHTML = `<b>${esc(r.name)}</b><br>Price change ${esc(susd(r.price))}<br>Trading fees ${esc(susd(r.fee))}<br>Net ${esc(susd(r.net))}`;
+      const st = r.k === "DONE" ? "Banked: fixed, will not change" : r.k === "FX" ? "Variable: moves with the pound/dollar rate" : r.k === "ALL" ? "Still moving: includes open trades and X-Rate" : "Open trade: unrealised, moves with the price";
+      plTip.innerHTML = `<b>${esc(r.name)}</b><br><i>${esc(st)}</i><br>Price change ${esc(susd(r.price))}<br>Trading fees ${esc(susd(r.fee))}<br>Net ${esc(susd(r.net))}`;
       plTip.style.left = Math.min(Math.max(cx(+el.dataset.i) - plTip.offsetWidth / 2, 0), W - plTip.offsetWidth) + "px"; plTip.style.top = "0px"; plTip.style.opacity = 1; };
     el.onpointerleave = () => plTip.style.opacity = 0;
   });
