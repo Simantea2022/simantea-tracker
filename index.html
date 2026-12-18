@@ -104,6 +104,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .gg .bx{position:absolute;top:1px;height:12px;border:1.5px solid var(--ink);border-radius:3px;background:light-dark(rgba(29,50,87,.12),rgba(241,232,236,.15))}
 .gg .wk{position:absolute;top:6.5px;height:1.5px;background:var(--ink);opacity:.7}
 .gg .tk{position:absolute;top:0;width:2px;height:14px;background:var(--ink);border-radius:1px}
+.gg .bx.lk{border-color:var(--up);background:light-dark(rgba(31,122,90,.14),rgba(95,211,164,.18))}
+.gg .tk.lk{background:var(--up)}
+.gg .tk.sl{background:var(--down);width:3px;top:-2px;height:18px}
+.gg .sz{position:absolute;left:0;top:1px;height:12px;border:1.5px dashed var(--down);border-right:0;border-radius:3px 0 0 3px;background:light-dark(rgba(196,18,79,.12),rgba(255,111,159,.16))}
 .gg .end{position:absolute;right:-1px;top:0;width:3px;height:14px;border-radius:1px}
 .gnote{margin-top:10px}
 td.wh{white-space:normal;min-width:260px;font-size:15px;line-height:1.35}
@@ -214,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="sec" id="orders"><div class="wrap">
  <div class="hd"><h2>Orders waiting to fill</h2><span class="note">Buys wait below the market, sells take profit above it</span></div>
  <div class="tw"><table class="stack"><thead><tr><th>Order</th><th class="r">Amount</th><th class="r">Limit price</th><th class="r">Value</th><th class="r">How close to filling</th><th>What happens</th></tr></thead><tbody id="oBody"></tbody></table></div>
- <p class="note gnote">Prices read low to high from left to right. Each bar fills as the price moves toward the order (the coloured end mark) and is full when the order is about to fill: a sell bar grows rightwards as the price rises to it, a buy bar grows leftwards as the price falls to it. Bars start filling within 20% of the order. On sells that have locked in a gain, the outlined box runs from the profit-locking stop to the floor.</p>
+ <p class="note gnote">Prices read low to high from left to right. Each bar fills as the price moves toward the order (the coloured end mark) and is full when the order is about to fill: a sell bar grows rightwards as the price rises to it, a buy bar grows leftwards as the price falls to it. Bars start filling within 20% of the order; a sell with a stop further away shows a longer scale so the stop fits. Every live stop is drawn: a green box running from the profit-locking stop to the floor (a gain locked in), or a red mark with a pale red zone for a stop-loss (the price at which the lot is sold to cap a loss). A plain dark tick is a floor whose lock is not yet active.</p>
 </div></section>
 
 <section class="sec" id="coins"><div class="wrap">
@@ -340,14 +344,20 @@ $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
 /* orders */
 const GW = 20; /* % window over which a gauge fills */
 const gauge = (o, mk) => {
-  const sell = o.side === "SELL", t = o.price, far = sell ? t * (1 - GW / 100) : t * (1 + GW / 100);
+  const sell = o.side === "SELL", t = o.price;
+  /* a sell's scale normally starts 20% below its target; if it has a stop further down, the scale widens so the stop is on it */
+  let far = sell ? t * (1 - GW / 100) : t * (1 + GW / 100);
+  if (sell && o.stop && o.stop < far) far = o.stop * 0.92;
+  const lock = sell && o.stop && (o.stop_type ? o.stop_type === "lock" : !!o.floor); /* profit lock (above cost) vs stop-loss */
   const pos = v => Math.max(0, Math.min(1, (v - far) / (t - far))) * 100; /* far end = 0, trigger = 100 */
   const c = sell ? "var(--pink)" : "var(--teal)";
   /* price reads low to high, left to right: sells fill rightwards up to the target at the right end; buys fill leftwards down to the buy price at the left end */
   let h = `<span class="tr"></span><span class="fl" style="${sell ? "left:0" : "left:auto;right:0"};width:${pos(mk).toFixed(1)}%;background:${c}"></span><span class="end" style="${sell ? "" : "right:auto;left:-1px;"}background:${c}"></span>`;
-  if (sell && o.stop && o.floor) { const a = pos(o.stop), w = Math.max(pos(o.floor) - a, 10); h += `<span class="bx" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></span><span class="wk" style="left:${(a + w).toFixed(1)}%;right:0"></span>`; }
+  if (lock && o.floor) { const a = pos(o.stop), w = Math.max(pos(o.floor) - a, 10); h += `<span class="bx lk" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></span><span class="wk" style="left:${(a + w).toFixed(1)}%;right:0"></span>`; }
+  else if (lock) h += `<span class="tk lk" style="left:${pos(o.stop).toFixed(1)}%"></span>`;
+  else if (sell && o.stop) h += `<span class="sz" style="width:${pos(o.stop).toFixed(1)}%"></span><span class="tk sl" style="left:${pos(o.stop).toFixed(1)}%"></span>` + (o.floor ? `<span class="tk" style="left:${pos(o.floor).toFixed(1)}%"></span>` : "");
   else if (sell && o.floor) h += `<span class="tk" style="left:${pos(o.floor).toFixed(1)}%"></span>`;
-  const tip = `Price ${uprice(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · stop ${opx(o, "stop")}` : "");
+  const tip = `Price ${uprice(mk)} · ${sell ? "sells" : "buys"} at ${opx(o, "price")}` + (o.floor ? ` · floor ${opx(o, "floor")}` : "") + (o.stop ? ` · ${lock ? "profit-locking stop" : "stop-loss"} ${opx(o, "stop")}` : "");
   return `<span class="gg" role="img" aria-label="${esc(tip)}" title="${esc(tip)}">${h}</span>`;
 };
 const what = o => {
