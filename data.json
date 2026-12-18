@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-17T22:11:00Z",
+ "updated": "2026-12-18T00:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3317.97,
+ "total_gbp": 3249.06,
  "cash_gbp": 0.04,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 35787.32,
-   "value_gbp": 804.07
+   "price_gbp": 35278.93,
+   "value_gbp": 792.65
   },
   {
    "asset": "ETH",
    "qty": 1.2145,
-   "price_gbp": 1162.26,
-   "value_gbp": 1411.56
+   "price_gbp": 1132.33,
+   "value_gbp": 1375.21
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 45.09,
-   "value_gbp": 674.13
+   "price_gbp": 44.13,
+   "value_gbp": 659.7
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 50.02,
-   "value_gbp": 428.17
+   "price_gbp": 49.24,
+   "value_gbp": 421.46
   },
   {
    "asset": "USDC",
    "qty": 0.017696,
-   "price_gbp": 0.78175,
+   "price_gbp": 0.78195,
    "value_gbp": 0.01
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 35787.32,
-  "ETH": 1162.26,
-  "SOL": 45.09,
-  "HYPE": 50.02,
-  "USDC": 0.78175
+  "BTC": 35278.93,
+  "ETH": 1132.33,
+  "SOL": 44.13,
+  "HYPE": 49.24,
+  "USDC": 0.78195
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 56.45,
-   "gbp": 238.87,
+   "price": 56.46,
+   "gbp": 238.93,
    "tp": null,
    "quote": "USDC",
    "price_quote": 72.21,
@@ -108,8 +108,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.32,
-   "price": 55.21,
-   "gbp": 238.02,
+   "price": 55.22,
+   "gbp": 238.08,
    "tp": null,
    "quote": "USDC",
    "price_quote": 70.62,
@@ -1525,25 +1525,29 @@
   {
    "t": "2026-12-17T22:11:00Z",
    "v": 3317.97
+  },
+  {
+   "t": "2026-12-18T00:11:00Z",
+   "v": 3249.06
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2792,
-  "at": "2026-12-17T22:11:00Z",
+  "usd_per_gbp": 1.2789,
+  "at": "2026-12-18T00:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-17T22:11:00Z",
+  "checked_at": "2026-12-18T00:11:00Z",
   "rebalanced_at": "2026-12-17T15:11:00Z",
-  "next_at": "2026-12-17T23:10:00Z",
+  "next_at": "2026-12-18T01:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "Owner-approved guidance from 14 Dec expired at 00:32 on 16 Dec and no new guidance has been approved, so the standing rules alone apply. No official security alert naming Bitcoin or Ethereum signatures was found.",
-   "Bitcoin {\u00a335787}. Both waiting dip-buys filled in the sharp drop at 22:47 on 14 Dec (Ether at {\u00a31068}, Bitcoin at {\u00a335168.27}), so no buy orders are resting and cash is about {\u00a30.03}; no new buys possible until something sells.",
+   "Bitcoin {\u00a335279}. Both waiting dip-buys filled in the sharp drop at 22:47 on 14 Dec (Ether at {\u00a31068}, Bitcoin at {\u00a335168.27}), so no buy orders are resting and cash is about {\u00a30.03}; no new buys possible until something sells.",
    "Solana is about 20.3% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 8.6% and 12.4%, Ether 0.74 lot (lifted to {\u00a31239.72} at 15:11 on 17 Dec) 6.7%, Ether 0.468 lot 5.9%, Ether demo lot 10.7%, Solana 11.8% and 14.6%, Hyperliquid sells lifted earlier today to $70.62 and $72.21 (floors $67.26 and $68.77 not yet reached), 10.4% and 12.9% above).",
+   "Take-profit distances (Bitcoin 10.2% and 14.0%, Ether 0.74 lot (lifted to {\u00a31239.72} at 15:11 on 17 Dec) 9.5%, Ether 0.468 lot 8.7%, Ether demo lot 13.6%, Solana 14.2% and 17.1%, Hyperliquid sells lifted on 17 Dec to $70.62 and $72.21 (floors $67.26 and $68.77 not yet reached), 12.2% and 14.7% above).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak. No stop is near."
   ],
   "last24h": [
@@ -1560,7 +1564,7 @@
     "text": "Ether 0.74 lot: take-profit lifted from {\u00a31180.69} to {\u00a31239.72} (net about {\u00a3915.56}, +15.6%); {\u00a31180.69} becomes the floor, profit-locking stop {\u00a31162.98} once Ether trades above it."
    },
    {
-    "t": "2026-12-17T22:11:00Z",
+    "t": "2026-12-18T00:11:00Z",
     "text": "No fills, no changes since 03:11 on 17 Dec (Hyperliquid 4.24 lot take-profit lifted to $72.21)."
    }
   ]
