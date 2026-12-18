@@ -281,15 +281,20 @@ const NAMES = {BTC: "Bitcoin", ETH: "Ether", SOL: "Solana", HYPE: "Hyperliquid",
 const COL = {GBP: "var(--c-cash)", BTC: "var(--c-btc)", ETH: "var(--c-eth)", SOL: "var(--c-sol)", HYPE: "var(--c-hype)", MON: "var(--c-mon)", USDC: "var(--c-usdc)"};
 const col = a => COL[a] || "var(--c-x)";
 
+/* Starting value is fixed in US dollars: the 19:18 5 Dec value (£3,079.27) at that minute's USDC-GBP close 0.7718 = $3,989.73.
+   Set START_USD_OVERRIDE (e.g. 4000) to fix a round number instead; the X-Rate bar then absorbs the difference. */
+const START_USD_OVERRIDE = null;
+const startUSD = () => START_USD_OVERRIDE || +(S.baseline.usd) || S.baseline.gbp / 0.7718;
+const B0 = () => startUSD() / FX; /* the start in today's pounds, so usd(B0()) is always the fixed dollar start */
 const render = () => {
 /* hero */
-const pnl = S.total_gbp - S.baseline.gbp, pp = pnl / S.baseline.gbp * 100;
+const pnl = S.total_gbp - B0(), pp = pnl / B0() * 100;
 $("pnl").textContent = susd(pnl, 2); $("pnl").classList.toggle("pos", pnl >= 0);
 $("pnlpct").textContent = pct(pp) + " since " + ukT(S.baseline.at);
 $("kTotal").textContent = usd(S.total_gbp);
-$("kBase").textContent = usd(S.baseline.gbp);
+$("kBase").textContent = usd(B0());
 /* the start is in pounds; also show what it was in dollars on the day, so the two figures are not confused */
-{ const f0 = +S.baseline.usd_per_gbp || 1.2954; $("kBaseL").innerHTML = `Starting value at today's rate<br>(about $${esc(Math.round(S.baseline.gbp * f0).toLocaleString("en-US"))} at the ${esc(new Date(S.baseline.at).toLocaleDateString("en-GB", {day: "numeric", month: "short"}))} rate)`; }
+$("kBaseL").textContent = "Starting value, " + new Date(S.baseline.at).toLocaleDateString("en-GB", {day: "numeric", month: "short"});
 $("kCash").textContent = usd(S.cash_gbp);
 $("kCrypto").textContent = usd(S.total_gbp - S.cash_gbp);
 const R = S.review || {};
@@ -394,8 +399,8 @@ $("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<t
 
 /* method */
 $("updated").textContent = "Positions updated " + ukT(S.updated) + (LIVE ? " · priced live" : "") + " · UK time";
-$("mBase").textContent = "The starting value is the portfolio's total worth when the current strategy began: " + usd(S.baseline.gbp) + " at " + ukT(S.baseline.at) + " UK time. Gains and losses are measured from that point, not from when money was first put in.";
-$("fxNote").textContent = "The account is held in pounds. Bitcoin, Ether and Solana are traded against GBP; other coins are bought by first swapping pounds into USDC, so some cash is held as USDC and those orders are priced in USDC (shown here at their pound value). Every figure here is converted to US dollars at one rate, $" + FX.toFixed(4) + " per £1, from Coinbase's " + (S.fx ? S.fx.pair : "") + " market at " + (S.fx ? ukT(S.fx.at) : "") + " UK time (USDC is a dollar stablecoin). Past values and the starting value use the same latest rate, so the gain or loss reflects trading only, not swings in the pound.";
+$("mBase").textContent = "The starting value is the portfolio's total worth when the current strategy began, " + ukT(S.baseline.at) + " UK time: £" + S.baseline.gbp.toLocaleString("en-GB", {minimumFractionDigits: 2}) + ", fixed in dollars at that moment's rate as $" + startUSD().toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ". Gains and losses are measured from that point, not from when money was first put in. Starting value plus the gain or loss always equals the value now.";
+$("fxNote").textContent = "The account is held in pounds. Bitcoin, Ether and Solana are traded against GBP; other coins are bought by first swapping pounds into USDC, so some cash is held as USDC and those orders are priced in USDC (shown here at their pound value). Every figure here is converted to US dollars at one rate, $" + FX.toFixed(4) + " per £1, from Coinbase's " + (S.fx ? S.fx.pair : "") + " market at " + (S.fx ? ukT(S.fx.at) : "") + " UK time (USDC is a dollar stablecoin). Past values use the same latest rate. Because the account is in pounds, a move in the pound against the dollar changes the dollar value even when no trade happens; that effect is shown separately as the X-Rate bar in the profit and loss chart, so the coin bars show trading results only.";
 $("foot").textContent = "$" + FX.toFixed(4) + " per £1 · not investment advice";
 
 if (svg.clientWidth) draw();
@@ -409,19 +414,19 @@ const draw = () => {
   const pts = S.history.concat(LIVE ? [{t: LIVE.at, v: S.total_gbp}] : []).map(p => ({t: +new Date(p.t), v: +p.v}));
   const narrow = W < 520, m = {l: narrow ? 6 : 70, r: 10, t: 14, b: 26};
   const t0 = pts[0].t, t1 = pts[pts.length - 1].t > t0 ? pts[pts.length - 1].t : t0 + 36e5;
-  const vs = pts.map(p => p.v).concat(S.baseline.gbp);
-  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * 0.25, S.baseline.gbp * 0.01); lo -= pad; hi += pad;
+  const vs = pts.map(p => p.v).concat(B0());
+  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * 0.25, B0() * 0.01); lo -= pad; hi += pad;
   const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
   const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const by = y(S.baseline.gbp), last = pts[pts.length - 1];
+  const by = y(B0()), last = pts[pts.length - 1];
   const line = pts.map((p, i) => (i ? "L" : "M") + x(p.t).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
   const area = line + `L${x(last.t).toFixed(1)},${by.toFixed(1)}L${x(t0).toFixed(1)},${by.toFixed(1)}Z`;
   const ticks = narrow ? [] : [lo + pad, hi - pad].filter(v => Math.abs(y(v) - by) > 16);
   svg.innerHTML =
     ticks.map(v => `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${esc(usd(v, 0))}</text>`).join("") +
     `<line x1="${m.l}" x2="${W - m.r}" y1="${by}" y2="${by}" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"/>` +
-    `<text x="${narrow ? W - m.r : m.l - 8}" y="${narrow ? by - 6 : by + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".8">Start ${esc(usd(S.baseline.gbp, 0))}</text>` +
-    `<path d="${area}" fill="${last.v >= S.baseline.gbp ? "var(--cyan)" : "var(--pink)"}" opacity=".18"/>` +
+    `<text x="${narrow ? W - m.r : m.l - 8}" y="${narrow ? by - 6 : by + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".8">Start ${esc(usd(B0(), 0))}</text>` +
+    `<path d="${area}" fill="${last.v >= B0() ? "var(--cyan)" : "var(--pink)"}" opacity=".18"/>` +
     `<path d="${line}" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/>` +
     pts.map(p => `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="3.5" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/>`).join("") +
     `<text x="${m.l}" y="${H - 4}" font-size="13" fill="currentColor" opacity=".6">${esc(ukT(pts[0].t))}</text>` +
@@ -431,7 +436,7 @@ const draw = () => {
   hit.onpointermove = e => {
     const r = svg.getBoundingClientRect(), mx = e.clientX - r.left;
     const p = pts.reduce((a, b) => Math.abs(x(b.t) - mx) < Math.abs(x(a.t) - mx) ? b : a);
-    tip.textContent = ukT(p.t) + ": " + usd(p.v) + " (" + susd(p.v - S.baseline.gbp) + ")";
+    tip.textContent = ukT(p.t) + ": " + usd(p.v) + " (" + susd(p.v - B0()) + ")";
     tip.style.left = Math.min(Math.max(x(p.t) - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + "px";
     tip.style.top = Math.max(y(p.v) - 40, 0) + "px"; tip.style.opacity = 1;
   };
@@ -455,6 +460,8 @@ const plData = () => {
   const realised = coinsK.reduce((a, k) => a + (+C[k].realised_gbp || 0), 0);
   const allFees = coinsK.reduce((a, k) => a + feesOf(k), 0), cFee = Math.max(allFees - openFees, 0);
   if ((S.closed || []).length || Math.abs(realised) >= 0.005) rows.push({k: "DONE", name: "Completed trades", ax: "Completed", net: realised, fee: -cFee, price: realised + cFee});
+  /* X-Rate: the effect of the pound/dollar rate on the starting pounds (start fixed in dollars) */
+  { const xr = S.baseline.gbp - B0(); rows.push({k: "FX", name: "Exchange rate (pound vs dollar)", ax: "X-Rate", net: xr, fee: 0, price: xr}); }
   if (rows.length > 1) rows.push({k: "ALL", name: "Whole portfolio", ax: "Portfolio", net: rows.reduce((a, r) => a + r.net, 0), fee: rows.reduce((a, r) => a + r.fee, 0), price: rows.reduce((a, r) => a + r.price, 0)});
   return rows;
 };
@@ -498,15 +505,15 @@ const drawPL = () => {
   });
   const all = rows[rows.length - 1];
   /* Sea-of-Green banner: every coin (not USDC cash) in profit */
-  const coins = rows.filter(r => r.k !== "ALL" && r.k !== "DONE" && r.k !== "USDC"), green = coins.length > 0 && coins.every(r => r.net > 0);
+  const coins = rows.filter(r => r.k !== "ALL" && r.k !== "DONE" && r.k !== "FX" && r.k !== "USDC"), green = coins.length > 0 && coins.every(r => r.net > 0);
   $("sog").classList.toggle("on", green);
   if (green && !$("sogT").textContent) $("sogT").textContent = ("Sea-of-Green: every coin is up \u00a0\u2022\u00a0 ").repeat(8);
   $("plUpd").textContent = LIVE ? "Live prices, " + ukH(LIVE.at) : "Coinbase prices, " + ukH(S.updated);
-  { const head = S.total_gbp - S.baseline.gbp, diff = all.net - head, done = rows.find(r => r.k === "DONE");
+  { const head = S.total_gbp - B0(), diff = all.net - head, done = rows.find(r => r.k === "DONE");
     const cl = (S.closed || []).reduce((a, c) => a + (+c.profit_gbp || 0), 0), other = done ? done.net - cl : 0;
     $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Each coin bar is the gain or loss on what is still held (value now against its cost, fees included). "Completed trades" is everything already banked by selling` +
       (done ? `: ${susd(cl)} from ${(S.closed || []).length} completed trade${(S.closed || []).length === 1 ? "" : "s"}` + (Math.abs(other) >= 0.005 ? ` and ${susd(other)} from selling Bitcoin held before the start below its starting value` : "") : "") +
-      `. Together ${susd(all.net)}` + (Math.abs(diff) < 0.05 ? `, the same as the headline${Math.abs(diff) >= 0.005 ? " (to within a penny of rounding in the hourly figures)" : ""}.` : `; the headline is ${susd(head)}, a gap of ${susd(diff, 2)} not yet explained.`) +
+      `. "X-Rate" (${susd(S.baseline.gbp - B0())}) is the effect of the pound moving against the dollar on the starting £${Math.round(S.baseline.gbp).toLocaleString("en-GB")}, because the start is fixed in dollars. Together ${susd(all.net)}` + (Math.abs(diff) < 0.05 ? `, the same as the headline${Math.abs(diff) >= 0.005 ? " (to within a penny of rounding in the hourly figures)" : ""}.` : `; the headline is ${susd(head)}, a gap of ${susd(diff, 2)} not yet explained.`) +
       ` Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`; }
 };
 new ResizeObserver(drawPL).observe(plSvg);
