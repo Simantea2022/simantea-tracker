@@ -283,7 +283,7 @@ const col = a => COL[a] || "var(--c-x)";
 
 /* Starting value is fixed in US dollars: the 19:18 5 Dec value (£3,079.27) at that minute's USDC-GBP close 0.7718 = $3,989.73.
    Set START_USD_OVERRIDE (e.g. 4000) to fix a round number instead; the X-Rate bar then absorbs the difference. */
-const START_USD_OVERRIDE = null;
+const START_USD_OVERRIDE = 4000; /* David, 18 Dec: the $4,000 sent in; the $10.27 lost converting it sits in X-Rate */
 const startUSD = () => START_USD_OVERRIDE || +(S.baseline.usd) || S.baseline.gbp / 0.7718;
 const B0 = () => startUSD() / FX; /* the start in today's pounds, so usd(B0()) is always the fixed dollar start */
 const render = () => {
@@ -399,7 +399,7 @@ $("tBody").innerHTML = S.trades.length ? S.trades.slice().reverse().map(t => `<t
 
 /* method */
 $("updated").textContent = "Positions updated " + ukT(S.updated) + (LIVE ? " · priced live" : "") + " · UK time";
-$("mBase").textContent = "The starting value is the portfolio's total worth when the current strategy began, " + ukT(S.baseline.at) + " UK time: £" + S.baseline.gbp.toLocaleString("en-GB", {minimumFractionDigits: 2}) + ", fixed in dollars at that moment's rate as $" + startUSD().toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ". Gains and losses are measured from that point, not from when money was first put in. Starting value plus the gain or loss always equals the value now.";
+$("mBase").textContent = "The starting value is the portfolio's total worth when the current strategy began, " + ukT(S.baseline.at) + " UK time: £" + S.baseline.gbp.toLocaleString("en-GB", {minimumFractionDigits: 2}) + ". In dollars the start is set at $" + startUSD().toLocaleString("en-US") + (START_USD_OVERRIDE ? ", the amount sent in (worth $" + (S.baseline.gbp / 0.7718).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " at that moment's rate; the difference, lost to exchange fees, is counted in X-Rate)" : "") + ". Gains and losses are measured from that point, not from when money was first put in. Starting value plus the gain or loss always equals the value now.";
 $("fxNote").textContent = "The account is held in pounds. Bitcoin, Ether and Solana are traded against GBP; other coins are bought by first swapping pounds into USDC, so some cash is held as USDC and those orders are priced in USDC (shown here at their pound value). Every figure here is converted to US dollars at one rate, $" + FX.toFixed(4) + " per £1, from Coinbase's " + (S.fx ? S.fx.pair : "") + " market at " + (S.fx ? ukT(S.fx.at) : "") + " UK time (USDC is a dollar stablecoin). Past values use the same latest rate. Because the account is in pounds, a move in the pound against the dollar changes the dollar value even when no trade happens; that effect is shown separately as the X-Rate bar in the profit and loss chart, so the coin bars show trading results only.";
 $("foot").textContent = "$" + FX.toFixed(4) + " per £1 · not investment advice";
 
@@ -513,7 +513,7 @@ const drawPL = () => {
     const cl = (S.closed || []).reduce((a, c) => a + (+c.profit_gbp || 0), 0), other = done ? done.net - cl : 0;
     $("plNote").textContent = `Since ${ukT(S.baseline.at)}. Each coin bar is the gain or loss on what is still held (value now against its cost, fees included). "Completed trades" is everything already banked by selling` +
       (done ? `: ${susd(cl)} from ${(S.closed || []).length} completed trade${(S.closed || []).length === 1 ? "" : "s"}` + (Math.abs(other) >= 0.005 ? ` and ${susd(other)} from selling Bitcoin held before the start below its starting value` : "") : "") +
-      `. "X-Rate" (${susd(S.baseline.gbp - B0())}) is the effect of the pound moving against the dollar on the starting £${Math.round(S.baseline.gbp).toLocaleString("en-GB")}, because the start is fixed in dollars. Together ${susd(all.net)}` + (Math.abs(diff) < 0.05 ? `, the same as the headline${Math.abs(diff) >= 0.005 ? " (to within a penny of rounding in the hourly figures)" : ""}.` : `; the headline is ${susd(head)}, a gap of ${susd(diff, 2)} not yet explained.`) +
+      `. "X-Rate" (${susd(S.baseline.gbp - B0())}) is the effect of exchange rates: the pound moving against the dollar on the starting £${Math.round(S.baseline.gbp).toLocaleString("en-GB")}, plus about $10 lost converting the original $4,000 into pounds. Together ${susd(all.net)}` + (Math.abs(diff) < 0.05 ? `, the same as the headline${Math.abs(diff) >= 0.005 ? " (to within a penny of rounding in the hourly figures)" : ""}.` : `; the headline is ${susd(head)}, a gap of ${susd(diff, 2)} not yet explained.`) +
       ` Bitcoin held before the start counts at its price in the starting value. Fees on future sales are not yet included.`; }
 };
 new ResizeObserver(drawPL).observe(plSvg);
