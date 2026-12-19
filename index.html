@@ -14,7 +14,7 @@
    LAYOUT: plum hero with logo, result and review status; allocation and review cards; orders; coins; trades; method folded away. */
 :root{color-scheme:light dark;--navy:#1D3257;--teal:#337795;--pink:#E51869;--cyan:#00B3C8;--sand:#E6E5DD;--plum:#1D0014;
 --bg:light-dark(#ffffff,#14000e);--card:light-dark(#F3F2EE,#250a1c);--ink:light-dark(#1D3257,#F1E8EC);--mute:light-dark(#5a6b85,#bfaab5);--line:light-dark(#dedcd3,#3d2234);--sub:light-dark(#337795,#5fc3d8);
---up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-hype:light-dark(#C98100,#F2B33D);--c-usdc:light-dark(#7B5EA7,#A98BD6);--c-mon:light-dark(#A0522D,#D98A63);--c-x:#9C8A95}
+--up:light-dark(#1f7a5a,#5fd3a4);--down:light-dark(#c4124f,#ff6f9f);--c-cash:light-dark(#337795,#5fc3d8);--c-btc:#E51869;--c-eth:light-dark(#00A3B6,#00C8DF);--c-sol:light-dark(#1D3257,#E6E5DD);--c-hype:light-dark(#C98100,#F2B33D);--c-usdc:light-dark(#7B5EA7,#A98BD6);--c-mon:light-dark(#A0522D,#D98A63);--c-x:#9C8A95;--c-port:light-dark(#1F63C6,#5B9DF5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans Semi Condensed",system-ui,sans-serif;overflow-x:clip}
@@ -88,6 +88,8 @@ h3{font-size:19px;color:var(--sub)}
 .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s}
 .legk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .legk span{display:inline-flex;align-items:center;gap:6px}.legk i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legk i.ln{height:3px;width:18px;border-radius:2px}.legk i.dash{height:0;width:18px;border-top:2px dashed var(--mute);border-radius:0}
+.vs{margin:0 0 8px;font-size:16px;font-weight:600}.vs b{color:var(--up)}.vs b.dn{color:var(--down)}.vfig{height:300px}
 .legk i.net{height:3px;width:16px;border-radius:2px;background:var(--ink)}
 .legk i.hatch{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 5px);outline:1px solid var(--mute);outline-offset:-1px}
 .legk i.solid{background:var(--mute)}
@@ -214,7 +216,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="sec" id="value"><div class="wrap">
  <div class="card">
   <div class="hd"><h2>Value over time</h2><span class="note" id="updated"></span></div>
-  <div class="fig"><svg id="chart" role="img" aria-label="Portfolio value over time against the starting value"></svg><div class="tip" id="tip"></div></div>
+  <div class="legk"><span><i class="ln" style="background:var(--c-port)"></i>Our portfolio</span><span><i class="ln" style="background:var(--c-btc)"></i>Bitcoin, if simply held instead</span><span><i class="ln dash"></i>Start ($4,000 sent in)</span></div>
+  <p class="vs" id="vsNote"></p>
+  <div class="fig vfig"><svg id="chart" role="img" aria-label="Portfolio value over time against simply holding Bitcoin, in US dollars"></svg><div class="tip" id="tip"></div></div>
+  <p class="note" id="vsFoot"></p>
  </div>
 </div></section>
 
@@ -411,38 +416,83 @@ drawPL();
 
 /* chart */
 const svg = $("chart"), tip = $("tip");
+/* Bitcoin "just held" comparison: hourly BTC-GBP closes from Coinbase since the start */
+let HOLD = null;
+const loadHold = async () => {
+  if (!S) return;
+  try {
+    const st = Math.floor(+new Date(S.baseline.at) / 36e5) * 36e5, end = Date.now(), step = 250 * 36e5, parts = [];
+    for (let a = st; a < end; a += step) parts.push([a, Math.min(a + step, end)]);
+    const res = await Promise.all(parts.map(([a, b]) => fetch(`https://api.exchange.coinbase.com/products/BTC-GBP/candles?granularity=3600&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`).then(r => r.ok ? r.json() : [])));
+    const c = new Map(); res.flat().forEach(k => c.set(k[0] * 1000, k)); const ks = [...c.values()].sort((p, q) => p[0] - q[0]);
+    if (ks.length < 2) { HOLD = null; return; }
+    /* price at the start minute: between the open and close of the hour it falls in */
+    const t0 = +new Date(S.baseline.at), f0 = ks[0], w = Math.min(Math.max((t0 - f0[0] * 1000) / 36e5, 0), 1);
+    const p0 = +f0[3] + (+f0[4] - +f0[3]) * w;
+    HOLD = {p0, pts: [{t: t0, p: p0}].concat(ks.map(k => ({t: k[0] * 1000 + 36e5, p: +k[4]})).filter(q => q.t > t0 && q.t <= end))};
+  } catch (e) { HOLD = null; }
+  if (svg.clientWidth) draw();
+};
+const niceStep = r => { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; };
 const draw = () => {
   const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
   const pts = S.history.concat(LIVE ? [{t: LIVE.at, v: S.total_gbp}] : []).map(p => ({t: +new Date(p.t), v: +p.v}));
-  const narrow = W < 520, m = {l: narrow ? 6 : 70, r: 10, t: 14, b: 26};
-  const t0 = pts[0].t, t1 = pts[pts.length - 1].t > t0 ? pts[pts.length - 1].t : t0 + 36e5;
-  const vs = pts.map(p => p.v).concat(B0());
-  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * 0.25, B0() * 0.01); lo -= pad; hi += pad;
+  const last = pts[pts.length - 1];
+  /* Bitcoin held: the starting pounds kept in Bitcoin, valued at each hour's price; ends at the current price */
+  let hp = null;
+  if (HOLD) { hp = HOLD.pts.filter(q => q.t < last.t).map(q => ({t: q.t, v: S.baseline.gbp * q.p / HOLD.p0}));
+    if (+S.prices.BTC > 0) hp.push({t: last.t, v: S.baseline.gbp * +S.prices.BTC / HOLD.p0}); if (hp.length < 2) hp = null; }
+  const narrow = W < 520, m = {l: narrow ? 8 : 58, r: narrow ? 50 : 64, t: 12, b: 26};
+  const t0 = pts[0].t, t1 = last.t > t0 ? last.t : t0 + 36e5;
+  const vs = pts.map(p => p.v).concat(B0(), hp ? hp.map(p => p.v) : []);
+  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * 0.08, B0() * 0.005); lo -= pad; hi += pad;
   const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
   const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const by = y(B0()), last = pts[pts.length - 1];
-  const line = pts.map((p, i) => (i ? "L" : "M") + x(p.t).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
+  const path = a => a.map((p, i) => (i ? "L" : "M") + x(p.t).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
+  const by = y(B0()), line = path(pts);
   const area = line + `L${x(last.t).toFixed(1)},${by.toFixed(1)}L${x(t0).toFixed(1)},${by.toFixed(1)}Z`;
-  const ticks = narrow ? [] : [lo + pad, hi - pad].filter(v => Math.abs(y(v) - by) > 16);
-  svg.innerHTML =
-    ticks.map(v => `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${esc(usd(v, 0))}</text>`).join("") +
-    `<line x1="${m.l}" x2="${W - m.r}" y1="${by}" y2="${by}" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"/>` +
-    `<text x="${narrow ? W - m.r : m.l - 8}" y="${narrow ? by - 6 : by + 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".8">Start ${esc(usd(B0(), 0))}</text>` +
-    `<path d="${area}" fill="${last.v >= B0() ? "var(--cyan)" : "var(--pink)"}" opacity=".18"/>` +
-    `<path d="${line}" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/>` +
-    pts.map(p => `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="3.5" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/>`).join("") +
-    `<text x="${m.l}" y="${H - 4}" font-size="13" fill="currentColor" opacity=".6">${esc(ukT(pts[0].t))}</text>` +
-    `<text x="${W - m.r}" y="${H - 4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${esc(ukT(last.t))}</text>` +
+  /* gridlines at round dollar steps */
+  const st = niceStep((hi - lo) * FX / (narrow ? 3 : 4)), grid = [];
+  for (let u = Math.ceil(lo * FX / st) * st; u <= hi * FX; u += st) grid.push(u);
+  const gl = grid.map(u => { const yy = y(u / FX); return `<line x1="${m.l}" x2="${W - m.r}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="var(--line)"/>` +
+    (narrow ? `<text x="${m.l}" y="${(yy - 4).toFixed(1)}" font-size="11" fill="currentColor" opacity=".55">$${Math.round(u).toLocaleString("en-US")}</text>`
+            : `<text x="${m.l - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">$${Math.round(u).toLocaleString("en-US")}</text>`); }).join("");
+  /* day ticks along the bottom, thinned to fit */
+  const day = 864e5, d0 = new Date(t0); d0.setUTCHours(0, 0, 0, 0); const days = [];
+  for (let d = +d0 + day; d <= t1; d += day) days.push(d);
+  const every = Math.max(1, Math.ceil(days.length * 56 / (W - m.l - m.r)));
+  const dt = days.filter((d, i) => i % every === 0).map(d => `<line x1="${x(d).toFixed(1)}" x2="${x(d).toFixed(1)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="currentColor" opacity=".35"/><text x="${x(d).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${esc(new Date(d).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"}))}</text>`).join("");
+  /* end labels, nudged apart if they would overlap */
+  const ends = [{v: last.v, c: "var(--c-port)"}].concat(hp ? [{v: hp[hp.length - 1].v, c: "var(--c-btc)"}] : []).map(e => Object.assign(e, {y: y(e.v)}));
+  if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 15) { const mid = (ends[0].y + ends[1].y) / 2, up = ends[0].y <= ends[1].y ? 0 : 1; ends[up].ly = mid - 8; ends[1 - up].ly = mid + 8; }
+  const el = ends.map(e => `<circle cx="${x(last.t).toFixed(1)}" cy="${e.y.toFixed(1)}" r="4" fill="${e.c}" stroke="var(--card)" stroke-width="2"/><text x="${(x(last.t) + 8).toFixed(1)}" y="${((e.ly || e.y) + 4).toFixed(1)}" font-size="13" font-weight="700" fill="currentColor">${esc(usd(e.v))}</text>`).join("");
+  svg.innerHTML = gl +
+    `<line x1="${m.l}" x2="${W - m.r}" y1="${by}" y2="${by}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>` +
+    (narrow ? "" : `<text x="${W - m.r - 4}" y="${by + 15}" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">Start ${esc(usd(B0(), 0))}</text>`) +
+    `<path d="${area}" fill="var(--c-port)" opacity=".08"/>` +
+    (hp ? `<path d="${path(hp)}" fill="none" stroke="var(--c-btc)" stroke-width="2" stroke-linejoin="round"/>` : "") +
+    `<path d="${line}" fill="none" stroke="var(--c-port)" stroke-width="2.5" stroke-linejoin="round"/>` +
+    dt + el +
+    `<line id="vx" y1="${m.t}" y2="${H - m.b}" stroke="currentColor" opacity="0"/><circle id="vp" r="4.5" fill="var(--c-port)" stroke="var(--card)" stroke-width="2" opacity="0"/><circle id="vb" r="4.5" fill="var(--c-btc)" stroke="var(--card)" stroke-width="2" opacity="0"/>` +
     `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="hit"/>`;
-  const hit = svg.querySelector("#hit");
+  /* headline comparison */
+  if (hp) { const hv = hp[hp.length - 1].v, d = last.v - hv, pr = (last.v / S.baseline.gbp - 1) * 100, br = (hv / S.baseline.gbp - 1) * 100;
+    $("vsNote").innerHTML = d >= 0 ? `Beating Bitcoin by <b>${esc(usd(d))}</b> since the start` : `Behind Bitcoin by <b class="dn">${esc(usd(-d))}</b> since the start`;
+    $("vsFoot").textContent = `From the same starting £${Math.round(S.baseline.gbp).toLocaleString("en-GB")}: the portfolio is ${pct(pr)}, Bitcoin held would be ${pct(br)} (Coinbase BTC-GBP prices, hourly). Both lines are in dollars at today's rate, so the gap between them is trading alone; the start line is the $4,000 sent in.`;
+  } else { $("vsNote").textContent = ""; $("vsFoot").textContent = "Bitcoin comparison unavailable just now."; }
+  const hit = svg.querySelector("#hit"), vx = svg.querySelector("#vx"), vp = svg.querySelector("#vp"), vb = svg.querySelector("#vb");
   hit.onpointermove = e => {
     const r = svg.getBoundingClientRect(), mx = e.clientX - r.left;
-    const p = pts.reduce((a, b) => Math.abs(x(b.t) - mx) < Math.abs(x(a.t) - mx) ? b : a);
-    tip.textContent = ukT(p.t) + ": " + usd(p.v) + " (" + susd(p.v - B0()) + ")";
+    const near = a => a.reduce((p, q) => Math.abs(x(q.t) - mx) < Math.abs(x(p.t) - mx) ? q : p);
+    const p = near(pts), h = hp ? near(hp.filter(q => Math.abs(q.t - p.t) <= 2 * 36e5).concat(hp[0])) : null, hOk = h && Math.abs(h.t - p.t) <= 2 * 36e5;
+    vx.setAttribute("x1", x(p.t)); vx.setAttribute("x2", x(p.t)); vx.setAttribute("opacity", ".3");
+    vp.setAttribute("cx", x(p.t)); vp.setAttribute("cy", y(p.v)); vp.setAttribute("opacity", 1);
+    if (hOk) { vb.setAttribute("cx", x(p.t)); vb.setAttribute("cy", y(h.v)); vb.setAttribute("opacity", 1); } else vb.setAttribute("opacity", 0);
+    tip.innerHTML = `<b>${esc(ukT(p.t))}</b><br>Portfolio ${esc(usd(p.v))}` + (hOk ? `<br>Bitcoin held ${esc(usd(h.v))}<br>Difference ${esc(susd(p.v - h.v))}` : "");
     tip.style.left = Math.min(Math.max(x(p.t) - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + "px";
-    tip.style.top = Math.max(y(p.v) - 40, 0) + "px"; tip.style.opacity = 1;
+    tip.style.top = Math.max(Math.min(y(p.v), hOk ? y(h.v) : 1e9) - tip.offsetHeight - 12, 0) + "px"; tip.style.opacity = 1;
   };
-  hit.onpointerleave = () => tip.style.opacity = 0;
+  hit.onpointerleave = () => { tip.style.opacity = 0; vx.setAttribute("opacity", 0); vp.setAttribute("opacity", 0); vb.setAttribute("opacity", 0); };
 };
 /* profit and loss by coin: price change and fees as separate segments, net marked */
 const plSvg = $("plChart"), plTip = $("plTip");
@@ -576,7 +626,7 @@ const drawBTC = () => {
   hit.onpointerleave = () => { btcTip.style.opacity = 0; bx.setAttribute("opacity", "0"); };
 };
 new ResizeObserver(drawBTC).observe(btcSvg);
-loadBTC(); setInterval(loadBTC, 36e5);
+loadBTC(); setInterval(loadBTC, 36e5); setInterval(loadHold, 36e5);
 const ro = new ResizeObserver(() => S && draw()); ro.observe(svg);
 /* live prices */
 let BASE = null, loads = 0, SRC = "Coinbase";
@@ -624,6 +674,7 @@ const load = async () => {
   S = applyLive(BASE, px);
   FX = (S.fx && +S.fx.usd_per_gbp) || 1;
   render();
+  if (loads === 1) loadHold();
 };
 load();
 setInterval(load, 60000);
