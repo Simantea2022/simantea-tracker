@@ -531,8 +531,8 @@ const drawPL = () => {
   const fh = rot ? "340px" : ""; if (plSvg.parentElement.style.height !== fh) { plSvg.parentElement.style.height = fh; return; }
   const m = {l: 8, r: 8, t: 46, b: rot ? maxL * 7.2 + 16 : 26}, ph = H - m.t - m.b;
   const y = v => m.t + (hi - v) / (hi - lo) * ph, y0 = y(0);
-  const n = rows.length, gap = 14, slot = (W - m.l - m.r - gap) / n, bw = Math.min(44, slot * 0.34), lf = slot < 110 ? 12 : 14;
-  const cx = i => m.l + slot * i + slot * 0.32 + (rows[i].k === "ALL" ? gap : 0);
+  const n = rows.length, gap = 14, slot = (W - m.l - m.r - gap) / n, bw = Math.min(44, slot * 0.34), lf = slot < 46 ? 10.5 : slot < 110 ? 12 : 14;
+  const cx = i => m.l + slot * i + slot * 0.5 + (rows[i].k === "ALL" ? gap : 0);
   const seg = (x, a, b, fill) => { const yt = y(Math.max(a, b)), yb = y(Math.min(a, b)), h = yb - yt; return h > 0.5 ? `<rect x="${(x - bw / 2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 1).toFixed(1)}" rx="3" fill="${fill}" stroke="var(--card)" stroke-width="2"/>` : ""; };
   let out = `<defs><pattern id="plHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="var(--card)" opacity=".6"/></pattern></defs><line x1="${m.l}" x2="${W - m.r}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".45"/>`;
   rows.forEach((r, i) => {
@@ -544,15 +544,9 @@ const drawPL = () => {
     if (r.k !== "DONE" && r.k !== "FEES") out += r.price >= 0 ? seg(x, 0, r.price, "url(#plHatch)") + seg(x, 0, r.fee, "url(#plHatch)")
                                             : seg(x, 0, r.price, "url(#plHatch)") + seg(x, r.price, r.price + r.fee, "url(#plHatch)");
     const yn = y(r.net), lab = susd(r.net);
-    out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 6).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
-    /* if this label would run into the next coin's net line at a similar height, lift it to sit just above its own line */
-    const nx = i + 1 < n ? cx(i + 1) - bw / 2 - 6 : Infinity, lw = lab.length * lf * 0.55;
-    /* a side label that would run into the next bar (its body or its net line) moves to sit centred just past the end of its own bar */
-    let clash = false;
-    if (i + 1 < n && x + bw / 2 + 10 + lw > nx) { const q = rows[i + 1], ya = y(Math.max(0, q.price, q.net)) - 4, yb = y(Math.min(0, q.price, q.net)) + 4;
-      clash = (yn + 5 > ya && yn - 10 < yb) || Math.abs(y(q.net) - yn) < 16; }
-    out += clash ? `<text x="${x.toFixed(1)}" y="${(r.net >= 0 ? yn - 8 : yn + 18).toFixed(1)}" text-anchor="middle" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`
-                 : `<text x="${(x + bw / 2 + 10).toFixed(1)}" y="${(yn + 5).toFixed(1)}" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
+    out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 4).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+    /* value label centred above the bar (gains) or below it (losses), not beside it (David, 19 Dec) */
+    out += `<text x="${x.toFixed(1)}" y="${(r.net >= 0 ? yn - 8 : yn + 18).toFixed(1)}" text-anchor="middle" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
     out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`
                : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
