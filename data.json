@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-19T19:11:00Z",
+ "updated": "2026-12-19T20:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3444.68,
+ "total_gbp": 3446.58,
  "cash_gbp": 1471.63,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 36671.23,
-   "value_gbp": 823.93
+   "price_gbp": 36691.86,
+   "value_gbp": 824.4
   },
   {
    "asset": "ETH",
    "qty": 0.0065,
-   "price_gbp": 1209.16,
-   "value_gbp": 7.86
+   "price_gbp": 1208.15,
+   "value_gbp": 7.85
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 46.77,
-   "value_gbp": 699.24
+   "price_gbp": 46.72,
+   "value_gbp": 698.34
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 51.64,
-   "value_gbp": 442.02
+   "price_gbp": 51.91,
+   "value_gbp": 444.36
   },
   {
    "asset": "USDC",
    "qty": 0.017696,
-   "price_gbp": 0.78275,
+   "price_gbp": 0.78285,
    "value_gbp": 0.01
   },
   {
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 36671.23,
-  "ETH": 1209.16,
-  "SOL": 46.77,
-  "HYPE": 51.64,
-  "USDC": 0.78275
+  "BTC": 36691.86,
+  "ETH": 1208.15,
+  "SOL": 46.72,
+  "HYPE": 51.91,
+  "USDC": 0.78285
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 56.52,
-   "gbp": 239.18,
+   "price": 56.53,
+   "gbp": 239.21,
    "tp": null,
    "quote": "USDC",
    "price_quote": 72.21,
@@ -98,7 +98,7 @@
    "side": "SELL",
    "qty": 4.32,
    "price": 55.28,
-   "gbp": 238.32,
+   "gbp": 238.35,
    "tp": null,
    "quote": "USDC",
    "price_quote": 70.62,
@@ -130,19 +130,19 @@
    "pair": "ETH-GBP",
    "side": "BUY",
    "qty": 0.7735,
-   "price": 1160.03,
-   "gbp": 899.08,
-   "tp": 1282.4,
-   "then": "Dip-buy 5% below the {\u00a31221.08} stop sale. If it fills, the attached take-profit sells at {\u00a31282.40}, about 10% after fees, with the usual let-winners-run steps."
+   "price": 1158.5,
+   "gbp": 897.89,
+   "tp": 1280.75,
+   "then": "Buy-back below $1,480 (the owner\u2019s guidance after an Ether stop). If it fills, the attached take-profit sells at {\u00a31280.75}, about 10% after fees, with the usual let-winners-run steps."
   },
   {
    "pair": "ETH-GBP",
    "side": "BUY",
    "qty": 0.4904,
-   "price": 1162.65,
-   "gbp": 571.3,
-   "tp": 1285.3,
-   "then": "Buy-back 5% below the {\u00a31223.84} pre-maintenance sale. If it fills, the attached take-profit sells at {\u00a31285.30}, about 10% after fees, with the usual let-winners-run steps."
+   "price": 1158.5,
+   "gbp": 569.26,
+   "tp": 1280.75,
+   "then": "Buy-back below $1,480 (the owner\u2019s guidance after an Ether stop). If it fills, the attached take-profit sells at {\u00a31280.75}, about 10% after fees, with the usual let-winners-run steps."
   }
  ],
  "trades": [
@@ -1711,25 +1711,29 @@
   {
    "t": "2026-12-19T19:11:00Z",
    "v": 3444.68
+  },
+  {
+   "t": "2026-12-19T20:11:00Z",
+   "v": 3446.58
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2775,
-  "at": "2026-12-19T19:11:00Z",
+  "usd_per_gbp": 1.2774,
+  "at": "2026-12-19T20:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-19T19:11:00Z",
-  "rebalanced_at": "2026-12-19T14:24:00Z",
-  "next_at": "2026-12-19T20:10:00Z",
+  "checked_at": "2026-12-19T20:11:00Z",
+  "rebalanced_at": "2026-12-19T20:11:00Z",
+  "next_at": "2026-12-19T21:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Re-read the approved guidance of 19 Dec (expires 20 Dec 20:00): after an Ether stop, Ether may be re-bought only below $1,480. Both Ether buy-backs (at {\u00a31160.03} and {\u00a31162.65}, just above that) were cancelled and re-placed at {\u00a31158.50} (about $1,480 at today\u2019s rate): 0.7735 ETH ({\u00a3897.89}) and 0.4904 ETH ({\u00a3569.26}), each with a take-profit at {\u00a31280.75} (about 10% after fees)."
   ],
   "considered": [
-   "Owner-approved guidance (18 Dec, until 19:27 on 19 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news, and none was found. If a Bitcoin, Ether or Solana sell fills over the thin holiday weekend, its proceeds are only reinvested at least 5% below the sale price; if a Hyperliquid sell fills, the proceeds go straight into the best opportunity. No sells filled this hour.",
-   "Bitcoin {\u00a336671}. Both waiting dip-buys filled in the sharp drop at 22:47 on 14 Dec (Ether at {\u00a31068}, Bitcoin at {\u00a335168.27}), so no buy orders are resting and cash is about {\u00a30.03}; no new buys possible until something sells.",
+   "Owner-approved guidance (19 Dec, until 20:00 on 20 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news, and none was found. After a sale there is no rush to reinvest: proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default; after an Ether stop, Ether is only re-bought below $1,480.",
+   "Bitcoin {\u00a336692}. Cash of about {\u00a31471.62} from the two Ether sales on 19 Dec is held by two Ether buy-backs at {\u00a31158.50}, 4.1% below the current price.",
    "Solana is about 20.3% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 6.0% and 9.7%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; dip-buy at {\u00a31160.03} is 4.1% below, Ether 0.468 lot sold 14:16 before maintenance; buy-back at {\u00a31162.65} is 3.8% below, Ether demo lot 6.4%, Solana 7.8% and 10.4%, Hyperliquid sells lifted on 17 Dec to $70.62 and $72.21 (floors $67.26 and $68.77 not yet reached), 7.0% and 9.5% above).",
+   "Take-profit distances (Bitcoin 6.0% and 9.6%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-backs at {\u00a31158.50} are 4.1% below, Ether demo lot 6.5%, Solana 7.9% and 10.6%, Hyperliquid sells lifted on 17 Dec to $70.62 and $72.21 (floors $67.26 and $68.77 not yet reached), 6.5% and 8.9% above).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak. No stop is near."
   ],
   "last24h": [
@@ -1766,8 +1770,8 @@
     "text": "Buy-back placed: 0.4904 ETH at {\u00a31162.65} (5% below the sale), take-profit {\u00a31285.30} attached."
    },
    {
-    "t": "2026-12-19T19:11:00Z",
-    "text": "No fills, no changes since 14:16 on 19 Dec (Ether 0.468 lot sold before maintenance; buy-backs waiting)."
+    "t": "2026-12-19T20:11:00Z",
+    "text": "Ether buy-backs moved from {\u00a31160.03}/{\u00a31162.65} to {\u00a31158.50} (below $1,480, per the 19 Dec guidance); take-profits {\u00a31280.75}."
    }
   ]
  },
