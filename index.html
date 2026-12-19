@@ -82,6 +82,9 @@ h3{font-size:19px;color:var(--sub)}
 .ch li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--pink)}
 .ch.d li::before{background:var(--teal)}.ch.d .tm{font-weight:600;margin-right:6px;white-space:nowrap}
 .ch.c li::before{background:transparent;border:2px solid var(--c-x)}
+details.cons{background:none;border-radius:0;padding:0}details.cons summary{min-height:40px;list-style:none;gap:8px}details.cons summary::-webkit-details-marker{display:none}
+details.cons summary::after{content:"Show";font-size:14px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}details.cons[open] summary::after{content:"Hide"}
+#rvConsN{font-weight:400;color:var(--mute);font-size:16px}
 /* chart */
 .fig{position:relative;height:260px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -193,15 +196,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <ul class="ch" id="rvMade"></ul>
   <h3>Last 24 hours</h3>
   <ul class="ch d" id="rv24"></ul>
-  <h3>Considered, not done</h3>
-  <ul class="ch c" id="rvCons"></ul>
+  <details class="cons"><summary><h3>Considered, not done <span id="rvConsN"></span></h3></summary>
+  <ul class="ch c" id="rvCons"></ul></details>
  </div>
 </div></section>
 
 <section class="sec" id="pl"><div class="wrap grid2">
  <div class="card">
   <div class="hd"><h2>Profit and loss by coin</h2><span class="note" id="plUpd"></span></div>
-  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Fees (all trading fees)</span><span><i class="net"></i>Net</span><span><i class="hatch"></i>Striped: still moving</span><span><i class="solid"></i>Solid: fixed</span></div>
+  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Fees (all trading fees)</span><span><i class="hatch"></i>Striped: still moving</span><span><i class="solid"></i>Solid: fixed</span></div>
   <div class="sog" id="sog" role="status"><span id="sogT"></span></div>
   <div class="fig"><svg id="plChart" role="img" aria-label="Profit and loss by coin since the start, split into price change and trading fees"></svg><div class="tip" id="plTip"></div></div>
   <p class="note" id="plNote"></p>
@@ -355,6 +358,7 @@ $("rvNext").textContent = R.next_at ? ukT(R.next_at) : "—";
   $("rv24").innerHTML = d24.length ? d24.map(e => `<li><span><span class="tm">${esc(ukT(e.t))}</span>${esc(money(e.text))}</span></li>`).join("") : `<li><span>No trades or changes in the last 24 hours.</span></li>`; }
 $("rvMade").innerHTML = li(R.made, "No changes at the last check.");
 $("rvCons").innerHTML = li(R.considered, "Nothing else considered.");
+$("rvConsN").textContent = (R.considered || []).length ? "(" + R.considered.length + ")" : "";
 
 /* orders */
 const GW = 20; /* % window over which a gauge fills */
@@ -545,9 +549,8 @@ const drawPL = () => {
     if (r.k !== "DONE" && r.k !== "FEES") out += r.price >= 0 ? seg(x, 0, r.price, "url(#plHatch)") + seg(x, 0, r.fee, "url(#plHatch)")
                                             : seg(x, 0, r.price, "url(#plHatch)") + seg(x, r.price, r.price + r.fee, "url(#plHatch)");
     const yn = y(r.net), lab = susd(r.net);
-    out += `<line x1="${(x - bw / 2 - 4).toFixed(1)}" x2="${(x + bw / 2 + 4).toFixed(1)}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
     /* value label centred above the bar (gains) or below it (losses), not beside it (David, 19 Dec) */
-    out += `<text x="${x.toFixed(1)}" y="${(r.net >= 0 ? yn - 8 : yn + 18).toFixed(1)}" text-anchor="middle" font-size="${lf}" font-weight="600" fill="currentColor">${esc(lab)}</text>`;
+    out += `<text x="${x.toFixed(1)}" y="${(r.net >= 0 ? yn - 6 : yn + 17).toFixed(1)}" text-anchor="middle" font-size="${lf + 1}" font-weight="800" fill="currentColor">${esc(lab)}</text>`;
     out += rot ? `<text transform="translate(${(x + 5).toFixed(1)},${(H - m.b + 10).toFixed(1)}) rotate(-90)" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`
                : `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">${esc(r.ax || r.name)}</text>`;
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
