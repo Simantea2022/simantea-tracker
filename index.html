@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="sec" id="pl"><div class="wrap grid2">
  <div class="card">
   <div class="hd"><h2>Profit and loss by coin</h2><span class="note" id="plUpd"></span></div>
-  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Fees (all trading fees)</span><span><i class="net"></i>Net</span><span><i class="hatch"></i>Striped: not yet banked, still moving</span><span><i class="solid"></i>Solid: banked, fixed</span></div>
+  <div class="legk"><span><i style="background:var(--up)"></i>Price rise</span><span><i style="background:var(--down)"></i>Price fall</span><span><i style="background:var(--c-x)"></i>Fees (all trading fees)</span><span><i class="net"></i>Net</span><span><i class="hatch"></i>Striped: still moving</span><span><i class="solid"></i>Solid: fixed</span></div>
   <div class="sog" id="sog" role="status"><span id="sogT"></span></div>
   <div class="fig"><svg id="plChart" role="img" aria-label="Profit and loss by coin since the start, split into price change and trading fees"></svg><div class="tip" id="plTip"></div></div>
   <p class="note" id="plNote"></p>
@@ -511,11 +511,12 @@ const plData = () => {
   const coinsK = Object.keys(C).filter(k => k !== "note");
   const realised = coinsK.reduce((a, k) => a + (+C[k].realised_gbp || 0), 0);
   const allFees = coinsK.reduce((a, k) => a + feesOf(k), 0), cFee = Math.max(allFees - openFees, 0);
-  if ((S.closed || []).length || Math.abs(realised) >= 0.005) rows.push({k: "DONE", name: "Completed trades", ax: "Completed", net: realised + cFee, fee: 0, price: realised + cFee});
   /* X-Rate: the effect of the pound/dollar rate on the starting pounds (start fixed in dollars) */
   { const xr = S.baseline.gbp - B0(); rows.push({k: "FX", name: "Exchange rate (pound vs dollar)", ax: "X-Rate", net: xr, fee: 0, price: xr}); }
   /* every trading fee since the start, in one bar (David, 19 Dec) */
   { const tf = openFees + cFee; if (tf >= 0.005) rows.push({k: "FEES", name: "Trading fees", ax: "Fees", net: -tf, fee: 0, price: -tf}); }
+  /* completed trades sit right of fees: the fixed group (David, 19 Dec) */
+  if ((S.closed || []).length || Math.abs(realised) >= 0.005) rows.push({k: "DONE", name: "Completed trades", ax: "Completed", net: realised + cFee, fee: 0, price: realised + cFee});
   if (rows.length > 1) rows.push({k: "ALL", name: "Whole portfolio", ax: "Portfolio", net: rows.reduce((a, r) => a + r.net, 0), fee: rows.reduce((a, r) => a + r.fee, 0), price: rows.reduce((a, r) => a + r.price, 0)});
   return rows;
 };
@@ -552,8 +553,9 @@ const drawPL = () => {
     out += `<rect x="${(m.l + slot * i + (r.k === "ALL" ? gap : 0)).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}"/>`;
   });
   /* group headers: open trades (unrealised) | banked | X-Rate (variable) | total */
-  const grpOf = k => k === "DONE" ? "done" : k === "FX" ? "fx" : k === "FEES" ? "fees" : k === "ALL" ? "all" : "open";
-  const GH = {open: ["Open trades", "unrealised, move with price"], done: ["Banked", "fixed", "Banked"], fx: ["X-Rate", "variable", "Varies"], fees: ["Fees", "paid", "Paid"], all: ["Total", "moving", "Moving"]};
+  /* two groups by nature: still moving (open trades, X-Rate) and fixed (fees paid, profits banked), then the total */
+  const grpOf = k => k === "DONE" || k === "FEES" ? "fixed" : k === "ALL" ? "all" : "moving";
+  const GH = {moving: ["Still moving", "open trades and exchange rate"], fixed: ["Fixed", "paid or banked"], all: ["Total", "", "Total"]};
   const grps = []; rows.forEach((r, i) => { const g = grpOf(r.k); if (grps.length && grps[grps.length - 1].g === g) grps[grps.length - 1].b = i; else grps.push({g, a: i, b: i}); });
   const left = i => m.l + slot * i + (rows[i].k === "ALL" ? gap : 0), right = i => left(i) + slot;
   let hd = "";
