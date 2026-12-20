@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-20T03:11:00Z",
+ "updated": "2026-12-20T04:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3423.15,
+ "total_gbp": 3434.07,
  "cash_gbp": 1694.85,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 36188.66,
-   "value_gbp": 813.09
+   "price_gbp": 36350.55,
+   "value_gbp": 816.73
   },
   {
    "asset": "ETH",
    "qty": 0.0065,
-   "price_gbp": 1202.84,
-   "value_gbp": 7.82
+   "price_gbp": 1210.55,
+   "value_gbp": 7.87
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 46.14,
-   "value_gbp": 689.82
+   "price_gbp": 46.5,
+   "value_gbp": 695.13
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 51.31,
-   "value_gbp": 217.57
+   "price_gbp": 51.77,
+   "value_gbp": 219.49
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 36188.66,
-  "ETH": 1202.84,
-  "SOL": 46.14,
-  "HYPE": 51.31,
+  "BTC": 36350.55,
+  "ETH": 1210.55,
+  "SOL": 46.5,
+  "HYPE": 51.77,
   "USDC": 0.78305
  },
  "orders": [
@@ -1752,26 +1752,29 @@
   {
    "t": "2026-12-20T03:11:00Z",
    "v": 3423.15
+  },
+  {
+   "t": "2026-12-20T04:11:00Z",
+   "v": 3434.07
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2771,
-  "at": "2026-12-20T03:11:00Z",
+  "at": "2026-12-20T04:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-20T03:11:00Z",
+  "checked_at": "2026-12-20T04:11:00Z",
   "rebalanced_at": "2026-12-20T03:11:00Z",
-  "next_at": "2026-12-20T04:10:00Z",
+  "next_at": "2026-12-20T05:10:00Z",
   "made": [
-   "At 02:30 the 4.32 HYPE lot\u2019s profit-locking stop sold it at $66.25 (taker fee 1.14 USDC): net 285.06 USDC ({\u00a3223.21}), +33.05 USDC (+13.1%) on its 252.01 USDC cost. Hyperliquid then fell to $65.51.",
-   "Under the approved guidance (hold proceeds, dip-buy about 5% below the sale), placed a post-only buy of 4.51 HYPE at $62.94 (284.43 USDC incl fee) with a take-profit at $72.74 (+15% after fees) attached."
+   "No fills and no order changes this hour."
   ],
   "considered": [
    "Owner-approved guidance (19 Dec, until 20:00 on 20 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news, and none was found. After a sale there is no rush to reinvest: proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default; after an Ether stop, Ether is only re-bought below $1,480.",
-   "Bitcoin {\u00a336189}. Cash of about {\u00a31471.62} from the two Ether sales on 19 Dec is held by two Ether buy-backs at {\u00a31158.50}, 3.7% below the current price.",
+   "Bitcoin {\u00a336351}. Cash of about {\u00a31471.62} from the two Ether sales on 19 Dec is held by two Ether buy-backs at {\u00a31158.50}, 4.3% below the current price.",
    "Solana is about 20.2% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 7.4% and 11.2%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-backs at {\u00a31158.50} are 3.7% below, Ether demo lot 7.0%, Solana 9.2% and 12.0%, Hyperliquid 4.32 lot sold 02:30 on 20 Dec by its stop at $66.25; dip-buy at $62.94 is 4.0% below; 4.24 lot sell $72.21 10.2% above (floor $68.77 not yet reached)).",
+   "Take-profit distances (Bitcoin 7.0% and 10.7%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-backs at {\u00a31158.50} are 4.3% below, Ether demo lot 6.3%, Solana 8.4% and 11.1%, Hyperliquid 4.32 lot sold 02:30 on 20 Dec by its stop at $66.25; dip-buy at $62.94 is 4.8% below; 4.24 lot sell $72.21 9.2% above (floor $68.77 not yet reached)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
@@ -1814,6 +1817,10 @@
    {
     "t": "2026-12-20T03:11:00Z",
     "text": "Dip-buy placed: 4.51 HYPE at $62.94 ({\u00a349.29}), 5% below the sale, 284.43 USDC, take-profit $72.74 attached (+15% after fees)."
+   },
+   {
+    "t": "2026-12-20T04:11:00Z",
+    "text": "No fills, no changes since 03:11 on 20 Dec (Hyperliquid dip-buy at $62.94 placed after the 02:30 stop sale)."
    }
   ]
  },
