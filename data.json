@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-20T00:11:00Z",
+ "updated": "2026-12-20T01:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3454.68,
+ "total_gbp": 3460.52,
  "cash_gbp": 1471.63,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 36740.39,
-   "value_gbp": 825.49
+   "price_gbp": 36797.21,
+   "value_gbp": 826.76
   },
   {
    "asset": "ETH",
    "qty": 0.0065,
-   "price_gbp": 1221.48,
-   "value_gbp": 7.94
+   "price_gbp": 1225.46,
+   "value_gbp": 7.97
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 47.07,
-   "value_gbp": 703.65
+   "price_gbp": 47.17,
+   "value_gbp": 705.14
   },
   {
    "asset": "HYPE",
    "qty": 8.56,
-   "price_gbp": 52.1,
-   "value_gbp": 445.97
+   "price_gbp": 52.46,
+   "value_gbp": 449.02
   },
   {
    "asset": "USDC",
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 36740.39,
-  "ETH": 1221.48,
-  "SOL": 47.07,
-  "HYPE": 52.1,
+  "BTC": 36797.21,
+  "ETH": 1225.46,
+  "SOL": 47.17,
+  "HYPE": 52.46,
   "USDC": 0.78315
  },
  "orders": [
@@ -98,15 +98,18 @@
    "side": "SELL",
    "qty": 4.32,
    "price": 55.31,
-   "gbp": 238.45,
+   "gbp": 237.97,
    "tp": null,
    "quote": "USDC",
    "price_quote": 70.62,
-   "net_quote": 304.47,
+   "net_quote": 303.86,
    "floor_quote": 67.26,
    "floor": 52.66,
-   "kind": "lifted",
-   "then": "Floor {\u00a352.66}: once Hyperliquid trades above it, this becomes a bracket with take-profit {\u00a355.29} and a profit-locking stop at {\u00a351.87}."
+   "kind": "bracket",
+   "then": "Bracket: take profit at {\u00a355.31}, profit-locking stop at {\u00a351.88}.",
+   "stop_quote": 66.25,
+   "stop_type": "lock",
+   "stop": 51.88
   },
   {
    "pair": "SOL-GBP",
@@ -328,7 +331,7 @@
   "BTC": "Bitcoin was sold on 7 Dec: its profit-locking stop filled at 11:46 at {\u00a336439.10}, for a {\u00a363.46} profit (8.45%) on the last 0.0225 BTC. The first of two buys waiting below the market filled at 22:44 on 10 Dec: 0.0148 BTC at {\u00a336387.85} ({\u00a3540.00} including the fee). It has its own sell at {\u00a340227.27}, about 10% after fees, with the usual let-winners-run steps. The second buy, reinstated at midnight on 14 Dec, filled in a sharp drop at 22:47 that evening: 0.0077 BTC at {\u00a335168.27} ({\u00a3270.24} including the fee). That lot has its own sell at {\u00a338879.01}, about 10% after fees, with the usual let-winners-run steps.",
   "ETH": "Ether is back in the portfolio at the owner's call. The first lot (0.7359 ETH bought at {\u00a31006.30}) was sold by its profit-locking stop at 13:37 on 6 Dec for a {\u00a356.64} profit (7.6%). On the owner's instruction, the deep buy at {\u00a3885.54} was cancelled at 17:21 and 0.468 ETH was bought straight away at {\u00a31116.52} (cost {\u00a3525.14} including the fee). It has a bracket sell: take profit at {\u00a31231.20} (about $1,590, roughly 9.5% after fees), or a stop at {\u00a3837.39}, 25% below the buy, to limit the loss. If Ether gets within 3% of the target, the usual let-winners-run steps apply. A further dip-buy of 0.74 ETH filled at {\u00a31068} at 22:47 on 14 Dec ({\u00a3792.30} including the fee); it has its own sell at {\u00a31180.69}, about 10% after fees, with the usual let-winners-run steps. A small demo buy of 0.0065 ETH at {\u00a31110.34} ({\u00a37.25}) was made at the owner's request at 19:37 on 6 Dec; it has its own sell at {\u00a31286.50}, about 15% after fees, with the usual let-winners-run steps. At 22:11 on 18 Dec Ether reached {\u00a31203.94}: the 0.74 lot passed its {\u00a31180.69} floor, so it became a bracket with take-profit {\u00a31301.71} and a profit-locking stop at {\u00a31162.98} (locks about {\u00a364} after fees); the 0.468 lot target was lifted to {\u00a31292.76}, keeping the owner\u2019s {\u00a3837.39} stop until Ether trades above {\u00a31231.20}. At 06:11 on 19 Dec Ether traded at {\u00a31234.23}, above the 0.468 lot\u2019s {\u00a31231.20} floor, so its stop was raised from {\u00a3837.39} to a profit-locking {\u00a31212.73} (locks about {\u00a339.58} after fees); its target stays {\u00a31292.76}. At 08:11 on 19 Dec Ether reached {\u00a31240.00}, past the 0.74 lot\u2019s {\u00a31239.72} floor, so its bracket was ratcheted: target {\u00a31366.80}, profit-locking stop {\u00a31221.12} (locks about {\u00a3106.81} after fees). At 08:53 on 19 Dec Ether dipped to {\u00a31219.60} and the 0.74 lot\u2019s profit-locking stop sold it at {\u00a31221.08} for a {\u00a3107.68} profit (13.6%). A dip-buy of 0.7735 ETH now waits at {\u00a31160.03}, 5% below that sale, with a take-profit at {\u00a31282.40}. At 14:16 on 19 Dec, with Coinbase maintenance due from 15:00 and Ether only 0.8% above the 0.468 lot\u2019s stop, the owner\u2019s pre-maintenance rule sold it at {\u00a31223.84} for a {\u00a346.47} profit (8.8%). Buy-backs wait at {\u00a31162.65} (0.4904 ETH) and {\u00a31160.03} (0.7735 ETH), each with a 10% take-profit attached.",
   "SOL": "Solana is the high-volatility bet, bought on the owner's view that crypto has hit a bottom. 8.825 SOL was bought at {\u00a343.62} (about $500), with a take-profit sell at {\u00a350.41}, about 15% higher after fees. The owner-approved dip-buy filled at 23:00 on 10 Dec: 6.124 SOL at {\u00a344.70} ({\u00a3274.43} including the fee), with its own sell at {\u00a351.66}, about 15% after fees. Solana is now about 21% of the portfolio, just over the 20% one-coin cap, so no new Solana buys while it stays above that. It swings more than Bitcoin in both directions and has no stop-loss.",
-  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second lot of 4.32 HYPE was bought at $58.19 on 7 Dec (about {\u00a3195}, after the buy was raised from $54.50 under the uptrend rule); it has its own sell at $67.26, about 15% after fees. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio. On 17 Dec the 4.32 HYPE sell was lifted under the let-winners-run rule from $67.26 to $70.62 (about 21% above cost after fees); $67.26 is now its floor, with a profit-locking stop at $66.25 once the price trades above it. At 03:11 the 4.24 HYPE sell was lifted the same way from $68.77 to $72.21; $68.77 is its floor, with a profit-locking stop at $67.74 once the price trades above it.",
+  "HYPE": "Hyperliquid (HYPE) is the second high-volatility bet, added once the owner allowed any coin, reached by swapping pounds into USDC (the swap cost almost nothing). It was chosen because it has held up better than most large coins in the sell-off (down about 23% over six weeks against 35-45% for Solana, Sui and Bittensor) and its exchange earns real fees that fund token buybacks. 4.24 HYPE was bought at $59.50 (about {\u00a3195}), with a take-profit sell at $68.77, about 15% higher after fees (raised from 10% because it swings around 10% a day). A second lot of 4.32 HYPE was bought at $58.19 on 7 Dec (about {\u00a3195}, after the buy was raised from $54.50 under the uptrend rule); it has its own sell at $67.26, about 15% after fees. The monthly team token unlock lands around 6 December and could still push the price down into that buy. No stop-loss; capped under 20% of the portfolio. On 17 Dec the 4.32 HYPE sell was lifted under the let-winners-run rule from $67.26 to $70.62 (about 21% above cost after fees); $67.26 is now its floor, with a profit-locking stop at $66.25 once the price trades above it. At 03:11 the 4.24 HYPE sell was lifted the same way from $68.77 to $72.21; $68.77 is its floor, with a profit-locking stop at $67.74 once the price trades above it. On 20 Dec at 01:11 Hyperliquid traded at $67.49, above the 4.32 lot\u2019s $67.26 floor, so that lot\u2019s sell became a bracket: take-profit $70.62 and a profit-locking stop at $66.25 (locks about +13% after fees, before slippage).",
   "MON": "Monad (MON) was a short owner-chosen punt. 51,800 MON was bought at $0.00683 at 18:09 on 13 Dec (354.68 USDC including the fee, about {\u00a3274.88}). At the owner's request it was sold at midnight at an average $0.0067369 (347.23 USDC after a 1.75 USDC fee), a loss of {\u00a36.06} (-2.2%). The money went back into pounds and the Bitcoin dip-buy at {\u00a335168.27} was reinstated."
  },
  "history": [
@@ -1731,26 +1734,30 @@
   {
    "t": "2026-12-20T00:11:00Z",
    "v": 3454.68
+  },
+  {
+   "t": "2026-12-20T01:11:00Z",
+   "v": 3460.52
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2769,
-  "at": "2026-12-20T00:11:00Z",
+  "at": "2026-12-20T01:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-20T00:11:00Z",
-  "rebalanced_at": "2026-12-19T20:11:00Z",
-  "next_at": "2026-12-20T01:10:00Z",
+  "checked_at": "2026-12-20T01:11:00Z",
+  "rebalanced_at": "2026-12-20T01:11:00Z",
+  "next_at": "2026-12-20T02:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Hyperliquid traded at $67.49 shortly after 01:00, above the 4.32 HYPE lot\u2019s $67.26 floor, so its plain sell was replaced by a bracket: take-profit $70.62 (net about 303.86 USDC, {\u00a3237.97}, +20.6% on the 252.01 USDC cost) and a profit-locking stop at $66.25 (would net about 284.77 USDC, {\u00a3223.02}, +13.0%, before slippage)."
   ],
   "considered": [
    "Owner-approved guidance (19 Dec, until 20:00 on 20 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news, and none was found. After a sale there is no rush to reinvest: proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default; after an Ether stop, Ether is only re-bought below $1,480.",
-   "Bitcoin {\u00a336740}. Cash of about {\u00a31471.62} from the two Ether sales on 19 Dec is held by two Ether buy-backs at {\u00a31158.50}, 5.2% below the current price.",
+   "Bitcoin {\u00a336797}. Cash of about {\u00a31471.62} from the two Ether sales on 19 Dec is held by two Ether buy-backs at {\u00a31158.50}, 5.5% below the current price.",
    "Solana is about 20.4% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 5.8% and 9.5%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-backs at {\u00a31158.50} are 5.2% below, Ether demo lot 5.3%, Solana 7.1% and 9.8%, Hyperliquid sells lifted on 17 Dec to $70.62 and $72.21 (floors $67.26 and $68.77 not yet reached), 6.2% and 8.5% above).",
-   "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak. No stop is near."
+   "Take-profit distances (Bitcoin 5.7% and 9.3%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-backs at {\u00a31158.50} are 5.5% below, Ether demo lot 5.0%, Solana 6.9% and 9.5%, Hyperliquid 4.32 lot now a bracket (take-profit $70.62, 5.4% above; profit-locking stop $66.25, 1.1% below), 4.24 lot sell $72.21 7.8% above (floor $68.77 not yet reached)).",
+   "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
    {
@@ -1782,8 +1789,8 @@
     "text": "Ether buy-backs moved from {\u00a31160.03}/{\u00a31162.65} to {\u00a31158.50} (below $1,480, per the 19 Dec guidance); take-profits {\u00a31280.75}."
    },
    {
-    "t": "2026-12-20T00:11:00Z",
-    "text": "No fills, no changes since 20:11 on 19 Dec (Ether buy-backs moved to {\u00a31158.50} per guidance)."
+    "t": "2026-12-20T01:11:00Z",
+    "text": "Hyperliquid 4.32 lot passed its $67.26 floor: sell replaced by a bracket, take-profit $70.62 ({\u00a355.31}), profit-locking stop $66.25 ({\u00a351.88}), locks about +13%."
    }
   ]
  },
