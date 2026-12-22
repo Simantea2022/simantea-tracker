@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-22T19:11:00Z",
+ "updated": "2026-12-22T20:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3362.93,
- "cash_gbp": 227.21,
+ "total_gbp": 3394.25,
+ "cash_gbp": 227.24,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.02246811,
-   "price_gbp": 35291.07,
-   "value_gbp": 792.92
+   "price_gbp": 35543.15,
+   "value_gbp": 798.59
   },
   {
    "asset": "ETH",
    "qty": 1.2704,
-   "price_gbp": 1149.25,
-   "value_gbp": 1460.01
+   "price_gbp": 1157.72,
+   "value_gbp": 1470.77
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 44.77,
-   "value_gbp": 669.27
+   "price_gbp": 45.37,
+   "value_gbp": 678.24
   },
   {
    "asset": "HYPE",
    "qty": 4.24,
-   "price_gbp": 50.36,
-   "value_gbp": 213.52
+   "price_gbp": 51.75,
+   "value_gbp": 219.41
   },
   {
    "asset": "USDC",
    "qty": 285.072896,
-   "price_gbp": 0.78135,
-   "value_gbp": 222.74
+   "price_gbp": 0.78145,
+   "value_gbp": 222.77
   },
   {
    "asset": "GBP",
@@ -45,11 +45,11 @@
   }
  ],
  "prices": {
-  "BTC": 35291.07,
-  "ETH": 1149.25,
-  "SOL": 44.77,
-  "HYPE": 50.36,
-  "USDC": 0.78135
+  "BTC": 35543.15,
+  "ETH": 1157.72,
+  "SOL": 45.37,
+  "HYPE": 51.75,
+  "USDC": 0.78145
  },
  "orders": [
   {
@@ -64,8 +64,8 @@
    "pair": "HYPE-USDC",
    "side": "SELL",
    "qty": 4.24,
-   "price": 56.42,
-   "gbp": 238.75,
+   "price": 56.43,
+   "gbp": 238.78,
    "tp": null,
    "quote": "USDC",
    "price_quote": 72.21,
@@ -116,7 +116,7 @@
    "side": "BUY",
    "qty": 4.51,
    "price": 49.18,
-   "gbp": 222.24,
+   "gbp": 222.27,
    "tp": 56.84,
    "quote": "USDC",
    "price_quote": 62.94,
@@ -2026,30 +2026,34 @@
   {
    "t": "2026-12-22T19:11:00Z",
    "v": 3362.93
+  },
+  {
+   "t": "2026-12-22T20:11:00Z",
+   "v": 3394.25
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2798,
-  "at": "2026-12-22T19:11:00Z",
+  "usd_per_gbp": 1.2797,
+  "at": "2026-12-22T20:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-22T19:11:00Z",
+  "checked_at": "2026-12-22T20:11:00Z",
   "rebalanced_at": "2026-12-21T13:20:27Z",
-  "next_at": "2026-12-22T20:10:00Z",
+  "next_at": "2026-12-22T21:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "Owner-approved guidance (22 Dec, until 19:16 on 23 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news (year-end loss headlines do not), and none was found. After any sale, proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default. Non-pound pairs go through USDC, not USDT.",
-   "Bitcoin {\u00a335291}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a34.47}, and 284 USDC is held by the Hyperliquid dip-buy.",
-   "Solana is about 19.9% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 10.2% and 14.0%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) sell at {\u00a31280.75}, 11.4% above, Ether demo lot 11.9%, Solana 12.6% and 15.4%, Hyperliquid 4.32 lot sold 02:30 on 20 Dec by its stop at $66.25; dip-buy at $62.94 is 2.3% below; 4.24 lot sell $72.21 12.0% above (floor $68.77 not yet reached)).",
+   "Bitcoin {\u00a335543}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a34.47}, and 284 USDC is held by the Hyperliquid dip-buy.",
+   "Solana is about 20.0% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
+   "Take-profit distances (Bitcoin 9.4% and 13.2%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) sell at {\u00a31280.75}, 10.6% above, Ether demo lot 11.1%, Solana 11.1% and 13.9%, Hyperliquid 4.32 lot sold 02:30 on 20 Dec by its stop at $66.25; dip-buy at $62.94 is 5.0% below; 4.24 lot sell $72.21 9.0% above (floor $68.77 not yet reached)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
    {
-    "t": "2026-12-22T19:11:00Z",
+    "t": "2026-12-22T20:11:00Z",
     "text": "No fills, no changes since 13:20 on 21 Dec (both Ether buy-backs filled at {\u00a31158.50}; take-profits at {\u00a31280.75} resting)."
    }
   ]
