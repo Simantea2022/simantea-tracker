@@ -380,7 +380,7 @@
    "protect": "No stop-loss. Profit-locking stops apply once a floor is passed."
   },
   "HYPE": {
-   "edge": "Our best performer: completed trades returned +14.8% and +15.8%. On the owner's instruction (23 Dec), the portfolio is being tilted towards it as good entries appear, up to a maximum of 50% of the portfolio.",
+   "edge": "Our best performer: completed trades returned +14.8% and +15.8%. On the owner's instruction (23 Dec), the portfolio is being tilted towards it as good entries appear, up to a maximum of 40% of the portfolio.",
    "buys": "Bought through USDC. After each profitable exit, it buys back about 5% below the sale. Proceeds from other coins can be moved into it on dips.",
    "sells": "About +15% after fees per lot, with let-winners-run steps. Its daily swings of around 10% often carry it to the profit lock.",
    "protect": "Profit-locking stops once a floor is passed, which is how both completed trades sold."
