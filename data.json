@@ -67,7 +67,7 @@
    "price": 1286.5,
    "gbp": 8.34,
    "tp": null,
-   "then": "Demo lot: take profit at {£1286.50}, about 15% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+   "then": "Demo lot: take profit at {\u00a31286.50}, about 15% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
   },
   {
    "pair": "BTC-GBP",
@@ -76,7 +76,7 @@
    "price": 40227.27,
    "gbp": 594.0,
    "tp": null,
-   "then": "Take profit for the Bitcoin lot bought at {£36387.85} on 10 Dec: about 10% after fees. If Bitcoin gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Bitcoin passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+   "then": "Take profit for the Bitcoin lot bought at {\u00a336387.85} on 10 Dec: about 10% after fees. If Bitcoin gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Bitcoin passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
   },
   {
    "pair": "SOL-GBP",
@@ -85,7 +85,7 @@
    "price": 51.66,
    "gbp": 315.57,
    "tp": null,
-   "then": "Take profit for the Solana dip-buy lot bought at {£44.70} on 10 Dec: about 15% after fees. If Solana gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Solana passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+   "then": "Take profit for the Solana dip-buy lot bought at {\u00a344.70} on 10 Dec: about 15% after fees. If Solana gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Solana passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
   },
   {
    "pair": "BTC-GBP",
@@ -94,7 +94,7 @@
    "price": 40822.96,
    "gbp": 312.28,
    "tp": null,
-   "then": "Floor {£38879.01}: once Bitcoin trades above it, this becomes a bracket with take-profit {£40822.96} and a profit-locking stop at {£38295.82}.",
+   "then": "Floor {\u00a338879.01}: once Bitcoin trades above it, this becomes a bracket with take-profit {\u00a340822.96} and a profit-locking stop at {\u00a338295.82}.",
    "floor": 38879.01,
    "kind": "lifted"
   },
@@ -109,7 +109,7 @@
    "price_quote": 62.94,
    "total_quote": 284.43,
    "tp_quote": 72.74,
-   "then": "Dip-buy 5% below the 20 Dec stop sale; take-profit at {£56.96} (+15% after fees) attached."
+   "then": "Dip-buy 5% below the 20 Dec stop sale; take-profit at {\u00a356.96} (+15% after fees) attached."
   },
   {
    "pair": "ETH-GBP",
@@ -118,7 +118,7 @@
    "price": 1280.75,
    "gbp": 986.7,
    "tp": null,
-   "then": "Take profit for the Ether buy-back lot bought at {£1158.50} on 21 Dec: about 10% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+   "then": "Take profit for the Ether buy-back lot bought at {\u00a31158.50} on 21 Dec: about 10% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
   },
   {
    "pair": "ETH-GBP",
@@ -127,7 +127,7 @@
    "price": 1280.75,
    "gbp": 625.57,
    "tp": null,
-   "then": "Take profit for the Ether buy-back lot bought at {£1158.50} on 21 Dec: about 10% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
+   "then": "Take profit for the Ether buy-back lot bought at {\u00a31158.50} on 21 Dec: about 10% after fees. If Ether gets within 3% of it, the target steps up 5% and the old level becomes a floor; once Ether passes the floor this becomes a bracket with a profit-locking stop 1.5% below it."
   },
   {
    "pair": "HYPE-USDC",
@@ -140,7 +140,7 @@
    "price_quote": 64.32,
    "total_quote": 286.15,
    "tp_quote": 74.34,
-   "then": "Dip-buy 5% below the 23 Dec stop sale; take-profit at {£58.12} (+15% after fees) attached."
+   "then": "Dip-buy 5% below the 23 Dec stop sale; take-profit at {\u00a358.12} (+15% after fees) attached."
   }
  ],
  "trades": [
@@ -386,7 +386,7 @@
    "protect": "Profit-locking stops once a floor is passed, which is how both completed trades sold."
   },
   "MON": {
-   "edge": "Closed. A short owner-chosen punt on 13 to 14 Dec, sold at the owner's request for −2.2%.",
+   "edge": "Closed. A short owner-chosen punt on 13 to 14 Dec, sold at the owner's request for \u22122.2%.",
    "sells": "Not traded now."
   }
  },
@@ -2130,27 +2130,27 @@
   ],
   "considered": [
    "Owner-approved guidance (22 Dec, until 19:16 on 23 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news (year-end loss headlines do not), and none was found. After any sale, proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default. Non-pound pairs go through USDC, not USDT.",
-   "Bitcoin {£36997}. The two Ether buy-backs at {£1158.50} filled at 13:20 on 21 Dec; pound cash is now about {£4.47}, and 284 USDC is held by the Hyperliquid dip-buy.",
+   "Bitcoin {\u00a336997}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a34.47}, and 284 USDC is held by the Hyperliquid dip-buy.",
    "Solana is about 19.8% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 10.3% (floor {£38879.01} 5.1% away) and 8.7%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) sell at {£1280.75}, 7.6% above, Ether demo lot 8.1%, Solana 9.1% and 11.8%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $64.32 (3.3% below) and $62.94 (5.3% below)).",
+   "Take-profit distances (Bitcoin 10.3% (floor {\u00a338879.01} 5.1% away) and 8.7%, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) sell at {\u00a31280.75}, 7.6% above, Ether demo lot 8.1%, Solana 9.1% and 11.8%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $64.32 (3.3% below) and $62.94 (5.3% below)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
    {
     "t": "2026-12-22T21:11:00Z",
-    "text": "Hyperliquid 4.24 lot passed its $68.77 floor: sell replaced by a bracket, take-profit $72.21 ({£56.43}), profit-locking stop $67.74 ({£52.94}), locks about +13%."
+    "text": "Hyperliquid 4.24 lot passed its $68.77 floor: sell replaced by a bracket, take-profit $72.21 ({\u00a356.43}), profit-locking stop $67.74 ({\u00a352.94}), locks about +13%."
    },
    {
     "t": "2026-12-22T22:11:00Z",
-    "text": "Bitcoin 0.007665 lot take-profit lifted from {£38879.01} to {£40822.96} (+15.6% after fees); {£38879.01} is now its floor."
+    "text": "Bitcoin 0.007665 lot take-profit lifted from {\u00a338879.01} to {\u00a340822.96} (+15.6% after fees); {\u00a338879.01} is now its floor."
    },
    {
     "t": "2026-12-23T00:11:41Z",
-    "text": "Hyperliquid 4.24 lot sold by its profit-locking stop at $67.71: net 285.92 USDC ({£223.46}), +13.1% on cost."
+    "text": "Hyperliquid 4.24 lot sold by its profit-locking stop at $67.71: net 285.92 USDC ({\u00a3223.46}), +13.1% on cost."
    },
    {
     "t": "2026-12-23T01:11:00Z",
-    "text": "New Hyperliquid dip-buy: 4.44 HYPE at $64.32 ({£50.29}), 5% below the sale, take-profit $74.34 attached."
+    "text": "New Hyperliquid dip-buy: 4.44 HYPE at $64.32 ({\u00a350.29}), 5% below the sale, take-profit $74.34 attached."
    },
    {
     "t": "2026-12-23T09:11:00Z",
