@@ -126,6 +126,7 @@ td.wh{white-space:normal;min-width:260px;font-size:15px;line-height:1.35}
 .coin .cp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .coin .cp b{font-size:22px;font-weight:600;white-space:nowrap}
 .coin p{margin:0;font-size:16px;line-height:1.45}
+.coin .edge{font-weight:600;margin-bottom:10px}.strat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px;line-height:1.4}.strat dt{font-weight:600;color:var(--mute)}.strat dd{margin:0}
 details{background:var(--card);border-radius:14px;padding:4px 22px}
 summary{cursor:pointer;font-weight:600;font-size:18px;min-height:48px;display:flex;align-items:center}
 details p{max-width:76ch;margin:0 0 12px}
@@ -356,11 +357,17 @@ const li = (a, empty) => (a && a.length ? a : [empty]).map(t => `<li><span>${esc
 $("rvChecked").textContent = R.checked_at ? ukT(R.checked_at) : "—";
 $("rvReb").textContent = R.rebalanced_at ? ukT(R.rebalanced_at) : "—";
 $("rvNext").textContent = R.next_at ? ukT(R.next_at) : "—";
-{ const now = Date.now(), d24 = (R.last24h || []).filter(e => now - new Date(e.t) <= 864e5 + 36e5).slice().reverse();
+{ const now = Date.now(), d24 = [];
+  /* the same status line repeated at each hourly check is shown once, with the span of checks it covers */
+  (R.last24h || []).filter(e => now - new Date(e.t) <= 864e5 + 36e5).slice().sort((a, b) => new Date(a.t) - new Date(b.t)).forEach(e => {
+    const prev = d24[d24.length - 1];
+    if (prev && prev.text.trim() === e.text.trim()) { prev.t = e.t; prev.n++; } else d24.push({t: e.t, t0: e.t, text: e.text, n: 1});
+  });
+  d24.reverse();
   /* actual trades (fills) stay in view; everything else folds away behind Show (David, 19 Dec) */
   const fills = (S.trades || []).map(t => +new Date(t.time));
-  const isTrade = e => !/^no fills/i.test(e.text) && (fills.some(f => Math.abs(f - new Date(e.t)) <= 6e5) || /\b(sold|bought|filled)\b/i.test(e.text));
-  const row = e => `<li><span><span class="tm">${esc(ukT(e.t))}</span>${esc(money(e.text))}</span></li>`;
+  const isTrade = e => !/^(no fills|last fill)/i.test(e.text) && (fills.some(f => Math.abs(f - new Date(e.t)) <= 6e5) || /\b(sold|bought|filled)\b/i.test(e.text));
+  const row = e => `<li><span><span class="tm">${esc(e.n > 1 ? ukT(e.t0) + " to " + ukH(e.t) : ukT(e.t))}</span>${esc(money(e.text))}${e.n > 1 ? ` <span class="note">(${e.n} hourly checks)</span>` : ""}</span></li>`;
   const tr = d24.filter(isTrade), rest = d24.filter(e => !isTrade(e));
   $("h24").hidden = !tr.length; $("rv24T").hidden = !tr.length;
   $("rv24T").innerHTML = tr.map(row).join("");
@@ -406,7 +413,7 @@ $("oBody").innerHTML = S.orders.length ? S.orders.slice().sort((a, b) => a.side.
 /* coins */
 $("sBody").innerHTML = Object.entries(S.strategies || {}).map(([k, v]) => {
   const h = S.holdings.find(x => x.asset === k), p = S.prices[k];
-  return `<article class="coin" style="--c:${col(k)}"><div class="cp"><h3 style="color:inherit">${esc(NAMES[k] || k)} <span class="note">${esc(k)}</span></h3><b>${p ? esc(uprice(p)) : ""}</b></div><p class="note" style="margin-bottom:8px">${h && h.value_gbp > 0.005 ? "Holding " + esc(qty(h.qty)) + " " + esc(k) + " worth " + esc(usd(h.value_gbp)) : "Not held yet"}</p><p>${esc(money(v))}</p></article>`;
+  return `<article class="coin" style="--c:${col(k)}"><div class="cp"><h3 style="color:inherit">${esc(NAMES[k] || k)} <span class="note">${esc(k)}</span></h3><b>${p ? esc(uprice(p)) : ""}</b></div><p class="note" style="margin-bottom:8px">${h && h.value_gbp > 0.005 ? "Holding " + esc(qty(h.qty)) + " " + esc(k) + " worth " + esc(usd(h.value_gbp)) : "Not held yet"}</p>${typeof v === "string" ? `<p>${esc(money(v))}</p>` : `<p class="edge">${esc(money(v.edge || ""))}</p><dl class="strat">` + [["Buys", v.buys], ["Sells", v.sells], ["Protection", v.protect]].filter(r => r[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(money(b))}</dd>`).join("") + `</dl>`}</article>`;
 }).join("");
 
 /* trades */
