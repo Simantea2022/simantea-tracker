@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-26T05:11:00Z",
+ "updated": "2026-12-26T06:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3553.91,
+ "total_gbp": 3560.09,
  "cash_gbp": 742.88,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 38248.42,
-   "value_gbp": 566.2
+   "price_gbp": 38313.07,
+   "value_gbp": 567.15
   },
   {
    "asset": "ETH",
    "qty": 1.2704,
-   "price_gbp": 1217.5,
-   "value_gbp": 1546.71
+   "price_gbp": 1219.97,
+   "value_gbp": 1549.85
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 46.7,
-   "value_gbp": 698.12
+   "price_gbp": 46.84,
+   "value_gbp": 700.21
   },
   {
    "asset": "HYPE",
    "qty": 0,
-   "price_gbp": 53.67,
+   "price_gbp": 53.95,
    "value_gbp": 0.0
   },
   {
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 38248.42,
-  "ETH": 1217.5,
-  "SOL": 46.7,
-  "HYPE": 53.67,
+  "BTC": 38313.07,
+  "ETH": 1219.97,
+  "SOL": 46.84,
+  "HYPE": 53.95,
   "USDC": 0.78225
  },
  "orders": [
@@ -129,15 +129,15 @@
   {
    "pair": "HYPE-USDC",
    "side": "BUY",
-   "qty": 4.44,
-   "price": 50.31,
-   "gbp": 223.84,
-   "tp": 58.15,
+   "qty": 4.24,
+   "price": 52.65,
+   "gbp": 223.66,
+   "tp": 60.84,
    "quote": "USDC",
-   "price_quote": 64.32,
-   "total_quote": 286.15,
-   "tp_quote": 74.34,
-   "then": "Dip-buy 5% below the 23 Dec stop sale; take-profit at {\u00a358.12} (+15% after fees) attached."
+   "price_quote": 67.3,
+   "total_quote": 285.92,
+   "tp_quote": 77.78,
+   "then": "Dip-buy raised 06:11 on 26 Dec from $64.32 (owner guidance: unfilled by 06:00, move to a sound level); just below the 24-hour low. Take-profit at {\u00a360.84} (+15% after fees) attached."
   },
   {
    "pair": "HYPE-USDC",
@@ -2414,25 +2414,30 @@
   {
    "t": "2026-12-26T05:11:00Z",
    "v": 3553.91
+  },
+  {
+   "t": "2026-12-26T06:11:00Z",
+   "v": 3560.09
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2784,
-  "at": "2026-12-26T05:11:00Z",
+  "at": "2026-12-26T06:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-26T05:11:00Z",
-  "rebalanced_at": "2026-12-26T04:11:00Z",
-  "next_at": "2026-12-26T06:10:00Z",
+  "checked_at": "2026-12-26T06:11:00Z",
+  "rebalanced_at": "2026-12-26T06:11:00Z",
+  "next_at": "2026-12-26T07:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Owner guidance item 4: neither older Hyperliquid dip-buy had filled by 06:00 UK, so that USDC could move to a better level. Hyperliquid has held a tight $68.49\u2013$70.64 range for 24 hours, leaving the $64.32 rung 6.7% below market.",
+   "Cancelled the 4.44 HYPE buy at $64.32 and placed a post-only buy of 4.24 HYPE at $67.30 (2.4% under the $68.96 bid and just below the 24-hour low; $285.92 incl. fee) with a +15% take-profit at $77.78 attached. Ladder is now $67.30 / $65.23 / $62.94; Hyperliquid incl. open buys stays about 21%, under the 40% cap."
   ],
   "considered": [
    "Owner-approved guidance (25 Dec, until 21:36 on 26 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news (other headlines do not), and none was found. After any sale, proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default. Non-pound pairs go through USDC, not USDT. The two Hyperliquid dip-buys stay in place through the year-end options expiry; if neither fills by 06:00 UK on 26 Dec, that USDC may move to the best opportunity. Owner instruction (23 Dec): tilt towards Hyperliquid at good entries, with sale proceeds from other coins going to Hyperliquid dip-buys, up to 40% of the portfolio including open buys.",
-   "Bitcoin {\u00a338248}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 948 USDC is held by three Hyperliquid dip-buys.",
-   "Solana is about 19.6% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; lifted lot 10.4% (floor {\u00a340227.27} 5.2% away), Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) lifted to {\u00a31344.79}, 10.5% above (floor {\u00a31280.75} 5.2% away), Ether demo lot lifted to {\u00a31350.83}, 11.0%, Solana 7.9% and 10.6%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $65.23 (4.9% below), $64.32 (6.3% below) and $62.94 (8.3% below)).",
+   "Bitcoin {\u00a338313}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 948 USDC is held by three Hyperliquid dip-buys.",
+   "Solana is about 19.7% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
+   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; lifted lot 10.2% (floor {\u00a340227.27} 5.0% away), Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) lifted to {\u00a31344.79}, 10.2% above (floor {\u00a31280.75} 5.0% away), Ether demo lot lifted to {\u00a31350.83}, 10.7%, Solana 7.6% and 10.3%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $65.23 (5.4% below), $67.30 (2.4% below) and $62.94 (8.7% below)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
@@ -2457,8 +2462,8 @@
     "text": "Proceeds to Hyperliquid: 5.78 HYPE dip-buy at $65.23 (about 5% below market) with +15% take-profit at $75.39."
    },
    {
-    "t": "2026-12-26T05:11:00Z",
-    "text": "Last fill 03:55 on 26 Dec (Bitcoin 0.007665 lot stopped out at {\u00a338225.46}, +{\u00a321.59}); last change 04:11 on 26 Dec (5.78 HYPE dip-buy at $65.23)."
+    "t": "2026-12-26T06:11:00Z",
+    "text": "Hyperliquid dip-buy moved up: 4.44 HYPE at $64.32 replaced by 4.24 HYPE at $67.30 (take-profit $77.78), per owner guidance after no fill by 06:00."
    }
   ]
  },
