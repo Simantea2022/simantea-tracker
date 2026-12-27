@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-27T18:11:00Z",
+ "updated": "2026-12-27T19:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3639.44,
+ "total_gbp": 3639.6,
  "cash_gbp": 743.45,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 39297.64,
-   "value_gbp": 581.73
+   "price_gbp": 39249.35,
+   "value_gbp": 581.01
   },
   {
    "asset": "ETH",
    "qty": 1.2704,
-   "price_gbp": 1258.68,
-   "value_gbp": 1599.03
+   "price_gbp": 1259.6,
+   "value_gbp": 1600.2
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 47.84,
-   "value_gbp": 715.23
+   "price_gbp": 47.83,
+   "value_gbp": 714.94
   },
   {
    "asset": "HYPE",
    "qty": 0,
-   "price_gbp": 55.0,
+   "price_gbp": 54.99,
    "value_gbp": 0.0
   },
   {
@@ -45,10 +45,10 @@
   }
  ],
  "prices": {
-  "BTC": 39297.64,
-  "ETH": 1258.68,
-  "SOL": 47.84,
-  "HYPE": 55.0,
+  "BTC": 39249.35,
+  "ETH": 1259.6,
+  "SOL": 47.83,
+  "HYPE": 54.99,
   "USDC": 0.78285
  },
  "orders": [
@@ -2562,30 +2562,34 @@
   {
    "t": "2026-12-27T18:11:00Z",
    "v": 3639.44
+  },
+  {
+   "t": "2026-12-27T19:11:00Z",
+   "v": 3639.6
   }
  ],
  "fx": {
   "usd_per_gbp": 1.2774,
-  "at": "2026-12-27T18:11:00Z",
+  "at": "2026-12-27T19:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-27T18:11:00Z",
+  "checked_at": "2026-12-27T19:11:00Z",
   "rebalanced_at": "2026-12-26T06:11:00Z",
-  "next_at": "2026-12-27T19:10:00Z",
+  "next_at": "2026-12-27T20:10:00Z",
   "made": [
    "No fills and no order changes this hour."
   ],
   "considered": [
    "Owner-approved guidance (27 Dec, until 22:38 on 28 Dec): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news (other headlines do not), and none was found. After any sale, proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default. Non-pound pairs go through USDC, not USDT. Owner instruction (23 Dec): tilt towards Hyperliquid at good entries, with sale proceeds from other coins going to Hyperliquid dip-buys, up to 40% of the portfolio including open buys.",
-   "Bitcoin {\u00a339298}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 948 USDC is held by three Hyperliquid dip-buys.",
-   "Solana is about 19.7% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; lifted lot 7.5% (floor {\u00a340227.27} 2.4% away), Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) lifted to {\u00a31344.79}, 6.8% above (floor {\u00a31280.75} 1.8% away), Ether demo lot lifted to {\u00a31350.83}, 7.3%, Solana 5.4% and 8.0%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $65.23 (7.1% below), $67.30 (4.2% below) and $62.94 (10.4% below)).",
+   "Bitcoin {\u00a339249}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 948 USDC is held by three Hyperliquid dip-buys.",
+   "Solana is about 19.6% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
+   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; lifted lot 7.6% (floor {\u00a340227.27} 2.5% away), Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) lifted to {\u00a31344.79}, 6.8% above (floor {\u00a31280.75} 1.7% away), Ether demo lot lifted to {\u00a31350.83}, 7.2%, Solana 5.4% and 8.0%, Hyperliquid 4.24 lot sold 00:11 on 23 Dec by its stop at $67.71; dip-buys at $65.23 (7.1% below), $67.30 (4.2% below) and $62.94 (10.4% below)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
    {
-    "t": "2026-12-27T18:11:00Z",
+    "t": "2026-12-27T19:11:00Z",
     "text": "Last fill 03:55 on 26 Dec (Bitcoin 0.007665 lot stopped out at {\u00a338225.46}, +{\u00a321.59}); last change 06:11 on 26 Dec (HYPE dip-buy raised from $64.32 to $67.30)."
    }
   ]
