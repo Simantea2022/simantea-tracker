@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-31T12:11:00Z",
+ "updated": "2026-12-31T13:11:00Z",
  "baseline": {
   "gbp": 3079.27,
   "at": "2026-12-05T19:18:00Z"
  },
- "total_gbp": 3738.12,
- "cash_gbp": 224.96,
+ "total_gbp": 3751.47,
+ "cash_gbp": 224.98,
  "holdings": [
   {
    "asset": "BTC",
    "qty": 0.01480311,
-   "price_gbp": 40081.57,
-   "value_gbp": 593.33
+   "price_gbp": 40028.96,
+   "value_gbp": 592.55
   },
   {
    "asset": "ETH",
    "qty": 1.2704,
-   "price_gbp": 1288.06,
-   "value_gbp": 1636.35
+   "price_gbp": 1287.11,
+   "value_gbp": 1635.14
   },
   {
    "asset": "SOL",
    "qty": 14.949,
-   "price_gbp": 48.31,
-   "value_gbp": 722.19
+   "price_gbp": 49.19,
+   "value_gbp": 735.27
   },
   {
    "asset": "HYPE",
    "qty": 10.02,
-   "price_gbp": 56.02,
-   "value_gbp": 561.29
+   "price_gbp": 56.24,
+   "value_gbp": 563.53
   },
   {
    "asset": "USDC",
    "qty": 285.5988018,
-   "price_gbp": 0.78665,
-   "value_gbp": 224.67
+   "price_gbp": 0.78675,
+   "value_gbp": 224.69
   },
   {
    "asset": "GBP",
@@ -45,20 +45,23 @@
   }
  ],
  "prices": {
-  "BTC": 40081.57,
-  "ETH": 1288.06,
-  "SOL": 48.31,
-  "HYPE": 56.02,
-  "USDC": 0.78665
+  "BTC": 40028.96,
+  "ETH": 1287.11,
+  "SOL": 49.19,
+  "HYPE": 56.24,
+  "USDC": 0.78675
  },
  "orders": [
   {
    "pair": "SOL-GBP",
    "side": "SELL",
    "qty": 8.825,
-   "price": 50.41,
-   "gbp": 443.76,
-   "tp": null
+   "price": 52.93,
+   "gbp": 466.17,
+   "tp": null,
+   "floor": 50.41,
+   "kind": "lifted",
+   "then": "Let winners run: lifted from {\u00a350.41} on 31 Dec. {\u00a350.41} is now the floor; once Solana trades there this becomes a bracket with a profit-locking stop at {\u00a349.65}. Next lift at {\u00a351.39}: take profit {\u00a355.58}."
   },
   {
    "pair": "ETH-GBP",
@@ -99,9 +102,9 @@
    "pair": "HYPE-USDC",
    "side": "BUY",
    "qty": 4.51,
-   "price": 49.51,
-   "gbp": 223.75,
-   "tp": 57.22,
+   "price": 49.52,
+   "gbp": 223.78,
+   "tp": 57.23,
    "quote": "USDC",
    "price_quote": 62.94,
    "total_quote": 284.43,
@@ -139,7 +142,7 @@
    "side": "SELL",
    "qty": 4.24,
    "price": 61.19,
-   "gbp": 258.39,
+   "gbp": 258.42,
    "quote": "USDC",
    "price_quote": 77.78,
    "net_quote": 328.47,
@@ -151,7 +154,7 @@
    "side": "SELL",
    "qty": 5.78,
    "price": 59.31,
-   "gbp": 341.41,
+   "gbp": 341.46,
    "quote": "USDC",
    "price_quote": 75.39,
    "net_quote": 434.01,
@@ -2946,25 +2949,30 @@
   {
    "t": "2026-12-31T12:11:00Z",
    "v": 3738.12
+  },
+  {
+   "t": "2026-12-31T13:11:00Z",
+   "v": 3751.47
   }
  ],
  "fx": {
-  "usd_per_gbp": 1.2712,
-  "at": "2026-12-31T12:11:00Z",
+  "usd_per_gbp": 1.2711,
+  "at": "2026-12-31T13:11:00Z",
   "pair": "USDC-GBP"
  },
  "review": {
-  "checked_at": "2026-12-31T12:11:00Z",
-  "rebalanced_at": "2026-12-31T02:11:00Z",
-  "next_at": "2026-12-31T13:10:00Z",
+  "checked_at": "2026-12-31T13:11:00Z",
+  "rebalanced_at": "2026-12-31T13:11:00Z",
+  "next_at": "2026-12-31T14:10:00Z",
   "made": [
-   "No fills and no order changes this hour."
+   "Let winners run: Solana traded at {\u00a349.27} in the 12:00 hour, within 3% of the {\u00a350.41} take-profit on the 8.825 SOL lot (bought at {\u00a343.62} on 5 Dec, cost {\u00a3385.91}), so at 13:11 that sell was replaced one 5% step higher at {\u00a352.93}. Coinbase net {\u00a3466.17} after a {\u00a30.93} fee, +{\u00a380.26} (+20.8%) if it fills.",
+   "{\u00a350.41} is now the floor: once Solana trades there, the sell becomes a bracket with a profit-locking stop at {\u00a349.65} (floor less 1.5%, well above the {\u00a343.73} cost). Next lift if Solana reaches {\u00a351.39}: take profit {\u00a355.58}."
   ],
   "considered": [
    "Owner-approved guidance (31 Dec, until 21:36 on 1 Jan): only an official security alert naming Bitcoin or Ethereum signatures counts as major bad news (hawkish Fed and other headlines do not), and none was found. After any sale, proceeds wait for a good opportunity in any coin, with dip-buys about 5% below the sale as the default. Non-pound pairs go through USDC, not USDT. If the Hyperliquid dip-buy at $62.94 has not filled by noon UK on 1 Jan, its cash may move to the best opportunity. Owner instruction (23 Dec): tilt towards Hyperliquid at good entries, with sale proceeds from other coins going to Hyperliquid dip-buys, up to 40% of the portfolio including open buys.",
-   "Bitcoin {\u00a340082}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 286 USDC, of which 284.43 is held by the $62.94 Hyperliquid dip-buy.",
-   "Solana is about 19.3% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
-   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; bracket lot: take profit {\u00a342238.63} 5.4% above, profit-locking stop {\u00a339623.86} 1.1% below, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) in brackets: take profit {\u00a31412.03} 9.6% above (floor {\u00a31344.79}), stop {\u00a31261.54} 2.1% below; Ether demo lot bracket {\u00a31350.83} / stop {\u00a31267.20}, Solana 4.3% and 6.9%, Hyperliquid 4.24 lot bought 07:19 on 28 Dec at $67.30, take-profit $77.78 9.2% above; 5.78 lot bought 17:48 on 29 Dec at $65.23, take-profit $75.39 5.9% above; dip-buy at $62.94 (11.6% below)).",
+   "Bitcoin {\u00a340029}. The two Ether buy-backs at {\u00a31158.50} filled at 13:20 on 21 Dec; pound cash is now about {\u00a30.29}; about 286 USDC, of which 284.43 is held by the $62.94 Hyperliquid dip-buy.",
+   "Solana is about 19.6% of the portfolio, near the 20% cap for one coin; no new Solana buys while it is above 20%.",
+   "Take-profit distances (Bitcoin 0.007665 lot sold 03:55 on 26 Dec by its profit-locking stop; bracket lot: take profit {\u00a342238.63} 5.5% above, profit-locking stop {\u00a339623.86} 1.0% below, Ether 0.74 lot sold 08:53 on 19 Dec by its stop; , Ether 0.468 lot sold 14:16 before maintenance; buy-back lots (1.2639 ETH) in brackets: take profit {\u00a31412.03} 9.7% above (floor {\u00a31344.79}), stop {\u00a31261.54} 2.0% below; Ether demo lot bracket {\u00a31350.83} / stop {\u00a31267.20}, Solana 8.825 lot take profit {\u00a352.93} 7.6% above (floor {\u00a350.41}), 6.124 lot 5.0%, Hyperliquid 4.24 lot bought 07:19 on 28 Dec at $67.30, take-profit $77.78 8.8% above; 5.78 lot bought 17:48 on 29 Dec at $65.23, take-profit $75.39 5.5% above; dip-buy at $62.94 (12.0% below)).",
    "News: no confirmed major negative news in the last few hours. Spot Bitcoin ETFs took in about $571m in the week to 12 Dec, ending a six-week outflow streak."
   ],
   "last24h": [
@@ -2977,8 +2985,8 @@
     "text": "Ether buy-back brackets lifted at 02:11: take-profit {\u00a31344.79} to {\u00a31412.03} (+21.2% after fees), stop stays {\u00a31261.54}; stop rises to {\u00a31324.62} once Ether trades at {\u00a31344.79}."
    },
    {
-    "t": "2026-12-31T12:11:00Z",
-    "text": "Last fill 17:48 on 29 Dec (5.78 HYPE bought at $65.23; take-profit $75.39 live)."
+    "t": "2026-12-31T13:11:00Z",
+    "text": "Solana 8.825 lot take-profit lifted at 13:11: {\u00a350.41} to {\u00a352.93} (net {\u00a3466.17}, +20.8% after fees); {\u00a350.41} becomes the floor, stop {\u00a349.65} once Solana trades there."
    }
   ]
  },
