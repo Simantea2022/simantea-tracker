@@ -2991,7 +2991,7 @@
   "rebalanced_at": "2026-12-31T15:11:00Z",
   "next_at": "2026-12-31T16:10:00Z",
   "made": [
-   "Bitcoin bracket stop filled at 15:10: Bitcoin fell from about {\u00a340,260} to {\u00a339,616} after 14:00, so the profit-locking stop at {\u00a339623.86} sold the whole 0.01480311 BTC lot at an average {\u00a339616.17} (slipped {\u00a37.69} per BTC). Fee {\u00a32.35}, net {\u00a3584.10}. That lot cost {\u00a3540.00} on 10 Dec (at {\u00a336387.85}), so +{\u00a344.10} (+8.2%).",
+   "Bitcoin bracket stop filled at 15:10: Bitcoin fell from about {\u00a340259.68} to {\u00a339616.15} after 14:00, so the profit-locking stop at {\u00a339623.86} sold the whole 0.01480311 BTC lot at an average {\u00a339616.17} (slipped {\u00a37.69} per BTC). Fee {\u00a32.35}, net {\u00a3584.10}. That lot cost {\u00a3540.00} on 10 Dec (at {\u00a336387.85}), so +{\u00a344.10} (+8.2%).",
    "Rule 4b (Hyperliquid tilt) and owner guidance item 2: {\u00a3584.00} was swapped to 741.76 USDC at 0.7873, and a Hyperliquid dip-buy is now resting about 5% below market: 11.00 HYPE at $67.17 (740.35 USDC with fee), with a take-profit at $77.63 (+15% after fees) attached. Hyperliquid incl. open buys would be about 36.8% of the portfolio (cap 40%). No Bitcoin held now."
   ],
   "considered": [
